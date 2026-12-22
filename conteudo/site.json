@@ -1,0 +1,572 @@
+{
+ "slug": "centipede-chain",
+ "nome": "Centipede.chain",
+ "base": "Centipede",
+ "sufixo": ".chain",
+ "slogan": "Every link remembers.",
+ "num": 39,
+ "linha": "Code Fauna Studio",
+ "versao_css": 1,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f5f4ee"
+ },
+ "fontes": {
+  "google": "family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;700&family=JetBrains+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de blockchain grátis, sem programação · Centipede.chain",
+   "en": "Free blockchain course, no coding · Centipede.chain"
+  },
+  "desc": {
+   "pt": "Curso grátis para entender blockchain sem programar e sem investir, jogando: 10 mundos sobre registros, hash, blocos, cópias, consenso, chaves, criptomoedas, contratos inteligentes, casos reais e quando não usar blockchain. Em breve, em português e inglês.",
+   "en": "Free course to understand blockchain with no coding and no investing, played as a game: 10 worlds on ledgers, hashes, blocks, copies, consensus, keys, cryptocurrencies, smart contracts, real cases and when not to use blockchain. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "blockchain",
+   "hash",
+   "consenso",
+   "criptomoedas",
+   "contratos inteligentes",
+   "registros distribuídos",
+   "decisão tecnológica"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Blockchain para entender, sem programar nem investir",
+   "en": "Blockchain to understand, no coding or investing"
+  },
+  "lead": {
+   "pt": "Numa vila sem cartório, cada casa guarda uma cópia do livro de registros. Você confere os registros, vê o que acontece quando alguém mexe num bloco antigo e escolhe as regras de acordo. A centopeia cresce a cada bloco validado, mas nem todo problema precisa de uma corrente.",
+   "en": "In a village with no registry office, every house keeps a copy of the ledger. You check the records, see what happens when someone edits an old block and choose the agreement rules. The centipede grows with every validated block, but not every problem needs a chain."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Livro da vila · simulado",
+   "en": "Village ledger · simulated"
+  },
+  "linhas": [
+   {
+    "t": "#07",
+    "rotulo": "ALERTA",
+    "nivel": "alerta",
+    "pt": "a impressão digital não bate",
+    "en": "fingerprint doesn't match"
+   },
+   {
+    "t": "c3",
+    "rotulo": "ALERTA",
+    "nivel": "alerta",
+    "pt": "diverge das outras 4 casas",
+    "en": "differs from the other 4 houses"
+   },
+   {
+    "t": "§1",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "maioria confere e aceita",
+    "en": "majority checks and accepts"
+   },
+   {
+    "t": "§2",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "íntegro ≠ verdadeiro",
+    "en": "intact ≠ true"
+   },
+   {
+    "t": "§3",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "aqui, um banco auditado basta",
+    "en": "here, an audited database is enough"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Centipede.chain explica o que uma blockchain faz, o que ela não garante e como decidir se faz sentido usar. Sem moeda de verdade, sem chave de verdade e sem recomendação de investimento: é alfabetização tecnológica.",
+   "en": "Centipede.chain explains what a blockchain does, what it doesn't guarantee and how to decide whether it makes sense. No real money, no real keys and no investment advice: it's technology literacy."
+  },
+  "publico": {
+   "pt": "Qualquer pessoa, mesmo sem programação nem conhecimento financeiro. Um diagnóstico curto sobre confiança, cópias e registros ajusta o começo.",
+   "en": "Anyone, even with no coding or financial background. A short diagnostic on trust, copies and records sets the starting point."
+  },
+  "lugar": {
+   "pt": "Code Fauna Studio, experiência especial conceitual. Combina com Mantis.sec, Penguin.money, Elephant.gov e Heron.arch.",
+   "en": "Code Fauna Studio, a special conceptual experience. Pairs with Mantis.sec, Penguin.money, Elephant.gov and Heron.arch."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do livro da vila ao veredito",
+   "en": "Four acts, from the village ledger to the verdict"
+  },
+  "texto": {
+   "pt": "Cada capítulo traz um problema de confiança, manutenção ou governança. A centopeia ganha um segmento por bloco validado, e dá para rever qualquer missão.",
+   "en": "Each chapter brings a problem of trust, upkeep or governance. The centipede gains a segment for each validated block, and you can revisit any mission."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Registrar",
+    "en": "Record"
+   },
+   "desc": {
+    "pt": "Livro de registros, impressão digital (hash) e blocos encadeados.",
+    "en": "Ledgers, fingerprints (hashes) and chained blocks."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Concordar",
+    "en": "Agree"
+   },
+   "desc": {
+    "pt": "Cópias, participantes e regras de consenso.",
+    "en": "Copies, participants and consensus rules."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Possuir",
+    "en": "Own"
+   },
+   "desc": {
+    "pt": "Chaves e assinaturas, moedas digitais e contratos inteligentes.",
+    "en": "Keys and signatures, digital coins and smart contracts."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Julgar",
+    "en": "Judge"
+   },
+   "desc": {
+    "pt": "Casos reais e o veredito: usar ou não usar.",
+    "en": "Real cases and the verdict: use it or not."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Ledger",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Registro, autoridade, confiança e alternativas centralizadas",
+    "en": "Records, authority, trust and centralized alternatives"
+   },
+   "missao": {
+    "pt": "Organizar os registros da vila e comparar um guardião único com cópias.",
+    "en": "Organize the village records and compare a single keeper with copies."
+   },
+   "sabe": {
+    "pt": "Separar problema de dados de problema de confiança.",
+    "en": "Tell a data problem from a trust problem."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Fingerprint",
+   "ato": 1,
+   "icone": "lupa",
+   "comp": {
+    "pt": "Hash e mudança detectável do conteúdo",
+    "en": "Hashes and detectable content changes"
+   },
+   "missao": {
+    "pt": "Comparar impressões digitais simbólicas de dois registros.",
+    "en": "Compare symbolic fingerprints of two records."
+   },
+   "sabe": {
+    "pt": "Explicar por que mudar o conteúdo muda a referência, sem confundir hash com segredo.",
+    "en": "Explain why changing content changes the reference, without confusing hashing with secrecy."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Blocks",
+   "ato": 1,
+   "icone": "fila",
+   "comp": {
+    "pt": "Encadeamento, integridade e histórico",
+    "en": "Chaining, integrity and history"
+   },
+   "missao": {
+    "pt": "Montar blocos e ver o efeito de alterar um registro antigo.",
+    "en": "Build blocks and see the effect of changing an old record."
+   },
+   "sabe": {
+    "pt": "Entender que detectar alteração não prova que o dado é verdadeiro.",
+    "en": "Understand that detecting a change doesn't prove the data is true."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Copies",
+   "ato": 2,
+   "icone": "pessoas",
+   "comp": {
+    "pt": "Nós, replicação, redes abertas e permissionadas",
+    "en": "Nodes, replication, open and permissioned networks"
+   },
+   "missao": {
+    "pt": "Comparar cópias divergentes e quem pode participar.",
+    "en": "Compare diverging copies and who may take part."
+   },
+   "sabe": {
+    "pt": "Explicar papéis, acesso e governança.",
+    "en": "Explain roles, access and governance."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Agreement",
+   "ato": 2,
+   "icone": "balanca",
+   "comp": {
+    "pt": "Consenso, regras de aceitação, energia e compromissos",
+    "en": "Consensus, acceptance rules, energy and trade-offs"
+   },
+   "missao": {
+    "pt": "Simular regras de validação diferentes com casas falhando.",
+    "en": "Simulate different validation rules with failing houses."
+   },
+   "sabe": {
+    "pt": "Justificar os prós e contras e os limites do modelo.",
+    "en": "Justify the trade-offs and the model's limits."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Keys",
+   "ato": 3,
+   "icone": "cadeado",
+   "comp": {
+    "pt": "Chaves, assinaturas, custódia e recuperação",
+    "en": "Keys, signatures, custody and recovery"
+   },
+   "missao": {
+    "pt": "Verificar assinaturas fictícias e simular a perda de uma chave.",
+    "en": "Verify fictional signatures and simulate losing a key."
+   },
+   "sabe": {
+    "pt": "Não partilhar segredo e separar assinatura de identidade.",
+    "en": "Never share secrets and tell a signature from an identity."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Coins",
+   "ato": 3,
+   "icone": "dinheiro",
+   "comp": {
+    "pt": "Moedas digitais, Bitcoin, stablecoins, riscos e golpes",
+    "en": "Digital coins, Bitcoin, stablecoins, risks and scams"
+   },
+   "missao": {
+    "pt": "Classificar afirmações e sinais de golpe em cartões educativos.",
+    "en": "Sort claims and scam signs on learning cards."
+   },
+   "sabe": {
+    "pt": "Separar tecnologia, ativo e risco, sem negociar nada de verdade.",
+    "en": "Separate technology, asset and risk, with no real trading."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Contracts",
+   "ato": 3,
+   "icone": "engrenagem",
+   "comp": {
+    "pt": "Contratos inteligentes, tokens e dependências externas",
+    "en": "Smart contracts, tokens and external dependencies"
+   },
+   "missao": {
+    "pt": "Aplicar regras de liberação de bens fictícios e tratar exceções.",
+    "en": "Apply release rules for fictional goods and handle exceptions."
+   },
+   "sabe": {
+    "pt": "Reconhecer os limites da regra e do dado que vem de fora.",
+    "en": "Recognize the limits of the rule and of outside data."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Cases",
+   "ato": 4,
+   "icone": "megafone",
+   "comp": {
+    "pt": "Casos do Brasil e do exterior: resultados, recuos e alternativas",
+    "en": "Cases from Brazil and abroad: results, rollbacks and alternatives"
+   },
+   "missao": {
+    "pt": "Comparar casos atualizados sem confundir anúncio com adoção.",
+    "en": "Compare up-to-date cases without confusing announcement with adoption."
+   },
+   "sabe": {
+    "pt": "Citar fontes e datas e dizer se havia necessidade real.",
+    "en": "Cite sources and dates and say whether there was a real need."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Verdict",
+   "ato": 4,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Decisão de arquitetura e avaliação crítica",
+    "en": "Architecture decision and critical evaluation"
+   },
+   "missao": {
+    "pt": "Comparar blockchain, banco de dados comum e registro compartilhado.",
+    "en": "Compare a blockchain, a regular database and a shared ledger."
+   },
+   "sabe": {
+    "pt": "Escolher com base em confiança, governança, custo, privacidade e operação.",
+    "en": "Choose based on trust, governance, cost, privacy and operations."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Desconfiar",
+    "en": "Doubt"
+   },
+   "desc": {
+    "pt": "Entender quem precisa confiar em quem.",
+    "en": "Understand who needs to trust whom."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Conferir",
+    "en": "Check"
+   },
+   "desc": {
+    "pt": "Comparar registros, referências e cópias.",
+    "en": "Compare records, references and copies."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Acordar",
+    "en": "Agree"
+   },
+   "desc": {
+    "pt": "Aplicar a regra de validação do cenário.",
+    "en": "Apply the scenario's validation rule."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Testar",
+    "en": "Test"
+   },
+   "desc": {
+    "pt": "Mexer num bloco, derrubar uma casa, perder uma chave.",
+    "en": "Edit a block, take a house down, lose a key."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Julgar",
+    "en": "Judge"
+   },
+   "desc": {
+    "pt": "Decidir se a corrente vale a pena ou se outra coisa resolve.",
+    "en": "Decide whether the chain is worth it or something else does the job."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O registro da água",
+   "en": "The water ledger"
+  },
+  "cena": {
+   "pt": "As casas discordam sobre o estoque de água partilhado. Duas hipóteses: alguém mexeu no histórico depois da validação, ou uma informação falsa entrou no livro desde o começo.",
+   "en": "The houses disagree about the shared water stock. Two hypotheses: someone changed the history after validation, or false information went into the ledger from the start."
+  },
+  "acao": {
+   "pt": "Você compara as referências entre os blocos e as cópias de cada casa, aplica a regra de validação e percebe que um dado errado pode ser aceito se ninguém confere na fonte. Depois compara a rede com um banco de dados auditado.",
+   "en": "You compare references between blocks and each house's copies, apply the validation rule and realize a wrong entry can be accepted if nobody checks the source. Then you compare the network with an audited database."
+  },
+  "criterio": {
+   "pt": "Você acha a divergência, separa integridade de veracidade e justifica a arquitetura sem dizer que blockchain resolve fraude ou governança sozinha.",
+   "en": "You find the divergence, separate integrity from truth and justify the architecture without claiming blockchain solves fraud or governance by itself."
+  },
+  "transferencia": {
+   "pt": "E se a balança que mede a água estivesse errada desde o início? Que bloco perceberia isso?",
+   "en": "What if the scale measuring the water was wrong from the start? Which block would notice?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você na vila",
+  "en": "Who is with you in the village"
+ },
+ "personagens": [
+  {
+   "nome": "Centipede",
+   "arte": "p-centipede",
+   "cor": "#1d4a9c",
+   "papel": {
+    "pt": "Guia · centopeia, guardiã do livro da vila",
+    "en": "Guide · centipede, keeper of the village ledger"
+   },
+   "desc": {
+    "pt": "Cada segmento do corpo é um bloco preso ao anterior. Cresce devagar, só quando a vila concorda, e é a primeira a dizer quando uma corrente não é necessária.",
+    "en": "Each body segment is a block tied to the one before. She grows slowly, only when the village agrees, and is the first to say when a chain isn't needed."
+   }
+  },
+  {
+   "nome": "Caco",
+   "arte": "p-aprendiz",
+   "cor": "#2c5e9e",
+   "papel": {
+    "pt": "Aprendiz · caracol, escrivão da vila",
+    "en": "Apprentice · snail, village scribe"
+   },
+   "desc": {
+    "pt": "Deixa um rastro de tudo por onde passa e acha que isso basta para provar que é verdade. Os rastros dele abrem as missões.",
+    "en": "Leaves a trail wherever he goes and thinks that's enough to prove it's true. His trails open the missions."
+   }
+  },
+  {
+   "nome": "Mestre Ouri",
+   "arte": "p-mentor",
+   "cor": "#0e2a66",
+   "papel": {
+    "pt": "Mentor · ouriço, conselheiro da vila",
+    "en": "Mentor · hedgehog, village counsellor"
+   },
+   "desc": {
+    "pt": "Desconfiado por natureza, confere cada cópia antes de aceitar. Pergunta sempre: quem confia em quem aqui, e um caderno bem guardado não resolveria?",
+    "en": "Wary by nature, he checks every copy before accepting it. He always asks: who trusts whom here, and wouldn't a well-kept notebook do?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "O veredito da vila",
+   "en": "The village verdict"
+  },
+  "texto": {
+   "pt": "Receber um problema de rastreabilidade (documentos, logística ou registro comunitário) e entregar um parecer com participantes, necessidade de confiança, ameaças, alternativas, privacidade, custo, governança e a arquitetura escolhida. Pode concluir que não precisa de blockchain.",
+   "en": "Take a traceability problem (documents, logistics or a community registry) and deliver an opinion covering participants, need for trust, threats, alternatives, privacy, cost, governance and the chosen architecture. You may conclude no blockchain is needed."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Confiança",
+    "en": "Trust"
+   },
+   "ev": {
+    "pt": "Modelo de confiança e problema (25%).",
+    "en": "Trust model and problem (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Conceitos",
+    "en": "Concepts"
+   },
+   "ev": {
+    "pt": "Registros, consenso e limites (30%).",
+    "en": "Records, consensus and limits (30%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Alternativas",
+    "en": "Alternatives"
+   },
+   "ev": {
+    "pt": "Comparação de alternativas e riscos (25%).",
+    "en": "Comparison of alternatives and risks (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Justificativa",
+    "en": "Rationale"
+   },
+   "ev": {
+    "pt": "Justificativa e evidência verificável (20%).",
+    "en": "Rationale and verifiable evidence (20%)."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica de validade conceitual. É um certificado de conclusão de curso livre.",
+  "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical conceptual failure. It's a free-course completion certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 5: livro, impressão digital, blocos, cópias e consenso, todos num tabuleiro simulado.",
+   "en": "The first slice brings worlds 1 to 5: ledger, fingerprint, blocks, copies and consensus, all on a simulated board."
+  },
+  "mundos": [
+   "Ledger",
+   "Fingerprint",
+   "Blocks",
+   "Copies",
+   "Agreement"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Nem todo problema precisa de uma corrente",
+  "en": "Not every problem needs a chain"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Sem investimento",
+    "en": "No investing"
+   },
+   "d": {
+    "pt": "Nada de dinheiro real, chave real ou recomendação de ativo. O assunto é a tecnologia.",
+    "en": "No real money, real keys or asset advice. The subject is the technology."
+   }
+  },
+  {
+   "t": {
+    "pt": "Íntegro não é verdadeiro",
+    "en": "Intact isn't true"
+   },
+   "d": {
+    "pt": "Uma corrente mostra que nada mudou, não que o dado de origem estava certo.",
+    "en": "A chain shows nothing changed, not that the source data was right."
+   }
+  },
+  {
+   "t": {
+    "pt": "Errar faz parte",
+    "en": "Mistakes are part of it"
+   },
+   "d": {
+    "pt": "Sem vidas, sem prazo, sem bloqueio permanente. A dica começa com uma pergunta e você tenta de novo.",
+    "en": "No lives, no deadlines, no permanent lockout. Hints start with a question and you try again."
+   }
+  },
+  {
+   "t": {
+    "pt": "Para todo mundo",
+    "en": "For everyone"
+   },
+   "d": {
+    "pt": "Sem pré-requisito, com descrição em texto de cada bloco e uso pelo teclado.",
+    "en": "No prerequisites, with a text description of every block and keyboard use."
+   }
+  }
+ ]
+}
