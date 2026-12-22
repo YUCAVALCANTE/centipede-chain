@@ -1,0 +1,16 @@
+{
+  "name": "Centipede.chain · Code Fauna",
+  "short_name": "Centipede.chain",
+  "start_url": "/centipede-chain/",
+  "scope": "/centipede-chain/",
+  "display": "standalone",
+  "background_color": "#f5f4ee",
+  "theme_color": "#f5f4ee",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
