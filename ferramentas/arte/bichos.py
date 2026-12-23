@@ -57,10 +57,10 @@ def _antena(pts, w, d, conta):
     return s
 
 
-def cabeca(olho=True):
+def cabeca(olho=True, antenas=True):
     """Cabeça (200 x 150), virada para a direita; emenda no corpo em x = 26, eixo y = 92.
     A cápsula é baixa e arredondada, como um botão; as forcípulas são duas foices que nascem embaixo do primeiro segmento."""
-    s = _antena([(108, 76), (124, 48), (150, 28), (176, 26), (194, 38)], 5, .62, .2)
+    s = _antena([(108, 76), (124, 48), (150, 28), (176, 26), (194, 38)], 5, .62, .2) if antenas else ""
     # forcípula do outro lado
     s += forma([(86, 112), (102, 122), (120, 123), (133, 113), (138, 101), (142, 114), (133, 126), (114, 130), (92, 126)], .42, 2.4)
     # primeiro segmento, mais curto e largo que os outros: é dele que saem as forcípulas
@@ -82,7 +82,7 @@ def cabeca(olho=True):
             s += mancha([(x + (r + 1.5) * math.cos(k * math.pi / 4), y + (r + 1.5) * math.sin(k * math.pi / 4)) for k in range(8)], .05)
             s += mancha([(x + r * math.cos(k * math.pi / 4), y + r * math.sin(k * math.pi / 4)) for k in range(8)], 1)
         s += mancha([(106.5, 80.5), (110, 80.5), (110, 83.5), (106.5, 83.5)], 0)
-    return s + _antena([(98, 70), (108, 38), (130, 14), (158, 5), (182, 12)], 6, .94, .08)
+    return s + _antena([(98, 70), (108, 38), (130, 14), (158, 5), (182, 12)], 6, .94, .08) if antenas else s
 
 
 def retrato_centipede():
@@ -94,26 +94,11 @@ def retrato_centipede():
     return g(s + "".join(g(pata(), x, 134, 1.0) for x in (-62, -8, 46)), 40, 34, .84)
 
 
-def caracol():
-    """Caco (240 x 200), virado para a direita."""
-    s = ""
-    pe = [(14, 176), (40, 160), (84, 150), (130, 146), (164, 132), (184, 108), (204, 98), (222, 106), (226, 124), (214, 148), (200, 168), (178, 178), (100, 181), (40, 181)]
-    s += traco([(204, 100), (210, 74), (222, 54)], 6, .5, ponta=.5)                    # tentáculo de trás
-    s += mancha([(217, 50), (223, 45), (228, 51), (223, 57)], .9)
-    s += forma(pe, .16, 3.4)
-    s += recorte(pe, mancha([(10, 170), (100, 168), (190, 164), (214, 150), (210, 190), (10, 190)], .5, op=.8)
-                 + "".join(traco([(196 - k * 13, 128 + k * 3.4), (190 - k * 13, 137 + k * 3.2)], 2.2, .55) for k in range(12))
-                 + "".join(traco([(214 - k * 9, 120 + k * 5), (208 - k * 9, 128 + k * 5)], 2, .5) for k in range(6)))
-    s += contorno(pe, 3.2, .96)
-    s += "".join(traco([(34 + k * 15, 174), (40 + k * 15, 180)], 2, .8) for k in range(11))
-    # tentáculos da frente, com os olhos na ponta, e os dois de baixo
-    s += traco([(192, 104), (190, 74), (196, 44)], 7, .32, ponta=.55) + traco([(189, 103), (187, 74), (193, 46)], 2.4, .95, ponta=.4)
-    s += mancha([(190, 40), (196, 34), (203, 40), (197, 47)], 1) + mancha([(194, 37), (197, 37), (197, 40), (194, 40)], 0)
-    s += traco([(222, 122), (232, 126), (237, 134)], 4, .7, ponta=.4)
-    s += traco([(222, 130), (214, 136), (204, 137)], 2, .9)
+def concha():
+    """A concha do Caco, no lugar em que ela fica no desenho inteiro (240 x 200)."""
     # concha: globosa, com a boca virada para a frente, espiral deslocada e faixas
     con = [(40, 142), (28, 112), (34, 76), (62, 46), (100, 36), (138, 50), (158, 82), (160, 118), (148, 148), (112, 158), (70, 157)]
-    s += forma(con, .30, 3.8)
+    s = forma(con, .30, 3.8)
     cx, cy = 88, 96
     faixas = ""
     esp = [(cx + (2 + 3.62 * t) * math.cos(-t - .3) * 1.05, cy + (2 + 3.62 * t) * math.sin(-t - .3) * .96) for t in [k * .22 for k in range(74)]]
@@ -128,16 +113,50 @@ def caracol():
     return s
 
 
-def ourico():
-    """Mestre Ouri (260 x 200), virado para a direita."""
+def palpos(x, y):
+    """Os dois tentáculos de baixo, curtos, com que o caracol apalpa o chão: saem da frente da cabeça, por trás do corpo."""
+    dedo = [(-14, -4), (2, -4.5), (9, -3), (11.5, 0), (9, 3), (2, 4.5), (-14, 4)]
+    return "".join(g(forma(dedo, d, 2), x + dx, y + dy, 1, rot=a) for dx, dy, d, a in ((3, -5, .34, 26), (-3, 5, .16, 44)))
+
+
+def caracol():
+    """Caco (240 x 200), virado para a direita."""
     s = ""
-    # patas de trás do corpo
-    for x in (86, 172):
-        s += forma([(x, 150), (x + 20, 150), (x + 22, 174), (x + 38, 180), (x + 36, 186), (x - 2, 186)], .5, 2.6) + ''.join(traco([(x + 22 + j * 6, 179), (x + 27 + j * 6, 188)], 2.2, .95) for j in range(3))
+    pe = [(14, 176), (40, 160), (84, 150), (130, 146), (164, 132), (184, 108), (204, 98), (222, 106), (226, 124), (214, 148), (200, 168), (178, 178), (100, 181), (40, 181)]
+    s += traco([(204, 100), (210, 74), (222, 54)], 6, .5, ponta=.5)                    # tentáculo de trás
+    s += mancha([(217, 50), (223, 45), (228, 51), (223, 57)], .9)
+    s += palpos(222, 134) + forma(pe, .16, 3.4)
+    s += recorte(pe, mancha([(10, 170), (100, 168), (190, 164), (214, 150), (210, 190), (10, 190)], .5, op=.8)
+                 + "".join(traco([(196 - k * 13, 128 + k * 3.4), (190 - k * 13, 137 + k * 3.2)], 2.2, .55) for k in range(12))
+                 + "".join(traco([(214 - k * 9, 120 + k * 5), (208 - k * 9, 128 + k * 5)], 2, .5) for k in range(6)))
+    s += contorno(pe, 3.2, .96)
+    s += "".join(traco([(34 + k * 15, 174), (40 + k * 15, 180)], 2, .8) for k in range(11))
+    # tentáculos da frente, com os olhos na ponta, e os dois de baixo
+    s += traco([(192, 104), (190, 74), (196, 44)], 7, .32, ponta=.55) + traco([(189, 103), (187, 74), (193, 46)], 2.4, .95, ponta=.4)
+    s += mancha([(190, 40), (196, 34), (203, 40), (197, 47)], 1) + mancha([(194, 37), (197, 37), (197, 40), (194, 40)], 0)
+    s += traco([(222, 130), (214, 136), (204, 137)], 2, .9)
+    return s + concha()
+
+
+def _pata_ourico(x, d):
+    """Pata curta de ouriço: perna e pé comprido numa forma só, com as garras na ponta."""
+    p = [(x, 158), (x + 20, 158), (x + 20, 173), (x + 27, 179), (x + 34, 184), (x + 32, 190), (x + 14, 191), (x + 1, 189), (x - 2, 176)]
+    s = forma(p, d, 2.8) + recorte(p, mancha([(x - 6, 150), (x + 26, 150), (x + 26, 170), (x - 6, 172)], min(1, d + .18), op=.7))
+    return s + "".join(traco([(x + 20 + j * 5.5, 180 + j * 1.5), (x + 26 + j * 5.5, 184 + j), (x + 28 + j * 5.5, 191)], 2.6, .96, ponta=.3) for j in range(3))
+
+
+def ourico(rosto=0):
+    """Mestre Ouri (260 x 200), virado para a direita. rosto = giro da cabeça em graus (negativo levanta o focinho)."""
+    vira = lambda x: g(g(x, -172, -122), 172, 122, 1, rot=rosto) if rosto else x
+    s = ""
+    # as duas patas do lado de lá, na sombra da barriga
+    s += _pata_ourico(104, .34) + _pata_ourico(178, .34)
     corpo = [(30, 150), (28, 106), (52, 62), (102, 38), (150, 46), (184, 78), (196, 116), (190, 150), (150, 172), (80, 174), (44, 168)]
     s += forma(corpo, .55, 3)
     cara = [(168, 84), (190, 90), (212, 110), (236, 128), (246, 136), (240, 146), (216, 152), (186, 160), (166, 150), (156, 118)]
-    s += forma(cara, .10, 3.2)
+    # as duas patas de cá saem de baixo do corpo; o pelo da barriga cobre a raiz delas
+    s += _pata_ourico(60, .14) + _pata_ourico(138, .14)
+    s += vira(forma(cara, .10, 3.2))
     # barriga de pelo claro
     bar = [(56, 152), (100, 144), (150, 144), (180, 152), (160, 176), (90, 178), (62, 172)]
     s += forma(bar, .10, 2.4) + "".join(traco([(66 + k * 10, 152 + (k % 3) * 5), (62 + k * 10, 164 + (k % 3) * 4)], 1.8, .5) for k in range(11))
@@ -168,19 +187,17 @@ def ourico():
     for k in range(9):
         s += traco([(176 - k * 1.2, 86 + k * 5.5), (166 - k * 1.6, 82 + k * 6), (152 - k, 80 + k * 6.6)], 4, .95, ponta=.12)
     # orelha, pelo da cara, olho, focinho
-    s += forma([(166, 100), (168, 84), (180, 78), (190, 90), (186, 104)], .3, 2.6) + mancha([(172, 98), (174, 88), (181, 85), (184, 94), (181, 102)], .72)
-    s += ''.join(traco([(164 + k * 5, 104 - abs(k - 2) * 2), (160 + k * 5, 96 - abs(k - 2) * 3), (154 + k * 5, 90 - abs(k - 2) * 2)], 3, .95, ponta=.12) for k in range(3))
-    s += "".join(traco([(176 + k * 7, 122 + (k % 2) * 8), (168 + k * 7, 128 + (k % 2) * 8)], 1.8, .5) for k in range(6))
-    s += "".join(traco([(172 + k * 9, 144 + (k % 2) * 4), (164 + k * 9, 148 + (k % 2) * 4)], 1.8, .5) for k in range(5))
-    s += mancha([(204, 116), (210, 111), (217, 115), (216, 123), (208, 125), (203, 121)], 1) + mancha([(208, 115), (212, 115), (212, 118), (208, 118)], 0)
-    s += traco([(199, 111), (207, 106), (216, 108)], 2.2, .85)
-    s += mancha([(236, 126), (246, 124), (252, 131), (247, 140), (238, 138)], 1) + mancha([(241, 127), (246, 127), (245, 130), (241, 130)], .1)
-    s += traco([(238, 144), (224, 146), (210, 143)], 2.2, .9)
-    s += "".join(traco([(230, 138), (222 - k * 3, 133 + k * 6), (212 - k * 3, 130 + k * 9)], 1.1, .6) for k in range(3))
-    # patas da frente
-    for x in (62, 148):
-        s += forma([(x, 156), (x + 22, 156), (x + 24, 178), (x + 38, 184), (x - 2, 185)], .30, 2.8)
-        s += "".join(traco([(x + 20 + j * 7, 180), (x + 26 + j * 7, 189)], 2.8, .95) for j in range(3))
+    r_ = ""
+    r_ += forma([(166, 100), (168, 84), (180, 78), (190, 90), (186, 104)], .3, 2.6) + mancha([(172, 98), (174, 88), (181, 85), (184, 94), (181, 102)], .72)
+    r_ += ''.join(traco([(164 + k * 5, 104 - abs(k - 2) * 2), (160 + k * 5, 96 - abs(k - 2) * 3), (154 + k * 5, 90 - abs(k - 2) * 2)], 3, .95, ponta=.12) for k in range(3))
+    r_ += "".join(traco([(176 + k * 7, 122 + (k % 2) * 8), (168 + k * 7, 128 + (k % 2) * 8)], 1.8, .5) for k in range(6))
+    r_ += "".join(traco([(172 + k * 9, 144 + (k % 2) * 4), (164 + k * 9, 148 + (k % 2) * 4)], 1.8, .5) for k in range(5))
+    r_ += mancha([(204, 116), (210, 111), (217, 115), (216, 123), (208, 125), (203, 121)], 1) + mancha([(208, 115), (212, 115), (212, 118), (208, 118)], 0)
+    r_ += traco([(199, 111), (207, 106), (216, 108)], 2.2, .85)
+    r_ += mancha([(236, 126), (246, 124), (252, 131), (247, 140), (238, 138)], 1) + mancha([(241, 127), (246, 127), (245, 130), (241, 130)], .1)
+    r_ += traco([(238, 144), (224, 146), (210, 143)], 2.2, .9)
+    r_ += "".join(traco([(230, 138), (222 - k * 3, 133 + k * 6), (212 - k * 3, 130 + k * 9)], 1.1, .6) for k in range(3))
+    s += vira(r_)
     return s
 
 

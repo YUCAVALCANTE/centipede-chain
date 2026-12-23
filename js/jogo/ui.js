@@ -43,14 +43,20 @@ export const limpar = el => {
 };
 
 // Retratos: Centipede (lacraia-gigante, a guia), Caco (caracol aprendiz) e Mestre Ouri (ouriço mentor), cada um num azulejo.
+// Poses: feliz (acertou), susto (errou) e olha (examina a peça, nas bancadas); sem pose, o retrato de sempre.
 const QUEM = { centipede: ['Centipede', 'Centipede'], caco: ['Caco', 'Caco'], ouri: ['Mestre Ouri', 'Master Ouri'] };
-export function retrato(quem, classe = '') {
-  return h('img', { src: new URL(`../../img/arte/fala-${QUEM[quem] ? quem : 'centipede'}.webp`, import.meta.url).href, alt: '', width: 96, height: 96, class: `retrato retrato-${quem} ${classe}` });
+const enderecoRetrato = (quem, pose) => new URL(`../../img/arte/fala-${QUEM[quem] ? quem : 'centipede'}${pose ? `-${pose}` : ''}.webp`, import.meta.url).href;
+export function retrato(quem, pose = '', classe = '') {
+  return h('img', { src: enderecoRetrato(quem, pose), alt: '', width: 96, height: 96, class: `retrato retrato-${quem} ${classe}` });
 }
+// Troca a pose de um retrato que já está na tela
+export const posar = (el, quem, pose) => { if (el) el.src = enderecoRetrato(quem, pose); };
+// As reações chegam antes da resposta, para o retrato não piscar na hora de trocar
+export const preparar = quem => ['feliz', 'susto'].forEach(p => { new Image().src = enderecoRetrato(quem, p); });
 export const nomeQuem = q => L(...(QUEM[q] || QUEM.centipede));
 
-export function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+export function fala(quem, pose, ...conteudo) {
+  return h('div', { class: `fala fala-${quem}` }, retrato(quem, pose), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
 // Texto do conteúdo com **destaque** e _Fonte: ..._ (só negrito e nota de fonte; nada de HTML vindo do JSON)

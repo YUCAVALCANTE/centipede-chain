@@ -233,7 +233,7 @@ function telaCaderno() {
       // um livro aberto: à esquerda o lugar e as regras, à direita as palavras
       h('div', { class: 'caderno-pag' },
         h('div', { class: 'caderno-tira', 'aria-hidden': 'true' }, h('img', { src: `img/arte/${cena(m)}.webp`, alt: '', loading: 'lazy', width: 1440, height: 576 })),
-        h('h2', {}, rotuloMundo(m)),
+        h('p', { class: 'mundo-n' }, t('mundo', { n: m.numero })), h('h2', {}, tx(m.lugar)),
         h('ul', { class: 'regras' }, ids.map(id => C.licoes[id].diario).filter(Boolean).map(r => rico(r, 'li')))),
       h('div', { class: 'caderno-pag' }, termos.length ? h('dl', { class: 'termos' }, termos.flatMap(tm => [h('dt', {}, tx(tm.termo)), h('dd', {}, tx(tm.def))])) : null));
   });

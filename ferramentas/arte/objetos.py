@@ -1,6 +1,6 @@
 """Objetos das bancadas e das conquistas: as casas da rua, o terreno da rede, a comporta do moinho, a carta e as 13 peças
 de conquista. Cada um é pintado como o resto da parede; as camadas soltas (água, tábua, jorro) se movem no jogo."""
-from cenas import cipreste, janela, livro_aberto, monte, oliveira, parede, porta, roda, telhado, tufo
+from cenas import cipreste, janela, livro_aberto, monte, nuvem, oliveira, parede, passaros, porta, roda, telhado, tufo
 from ornato import folha
 from pincel import *  # noqa: F401,F403
 
@@ -54,8 +54,18 @@ def tabuas():
     return s
 
 
-def _leira(x, y, n, alto=30):
-    return "".join(traco([(x + j * 12, y), (x + j * 12 - 10, y + alto)], 3, .42) for j in range(n))
+def _horta(x, y, w, h):
+    """Um canteiro visto do alto: a terra com o contorno, os sulcos e uma fila de brotos em cada um."""
+    p = [(x + 8, y), (x + w, y + 2), (x + w - 7, y + h), (x, y + h - 2)]
+    s = forma(p, .3, 2.2, linha=.75, curva=False)
+    n = max(2, round(h / 14))
+    for k in range(n):
+        yy = y + (k + .62) * h / n
+        s += traco([(x + 8, yy + 3), (x + w * .5, yy + 4), (x + w - 8, yy + 3)], 2.4, .55)
+        for j in range(int(w // 14)):
+            xx = x + 13 + j * 13.5 - k * 1.5
+            s += traco([(xx, yy + 3), (xx - 1, yy - 1), (xx - 5, yy - 5)], 2.4, .9, ponta=.4) + traco([(xx, yy + 3), (xx + 1, yy - 1), (xx + 5, yy - 5)], 2.4, .9, ponta=.4)
+    return s
 
 
 def terreno(empe=False):
@@ -66,13 +76,13 @@ def terreno(empe=False):
     if empe:
         pastos = ((80, 6, 130), (60, 240, 150), (-30, 420, 120), (150, 440, 150))
         s += "".join(mancha([(x, y), (x + a * .5, y - 16), (x + a, y - 4), (x + a * .9, y + 44), (x + a * .3, y + 54)], .22, op=.5) for x, y, a in pastos)
-        s += cipreste(146, 80, 52) + cipreste(166, 84, 38) + oliveira(138, 338, .4, 3) + _leira(20, 506, 4, 26) + cipreste(282, 262, 46)
+        s += cipreste(146, 80, 52) + cipreste(166, 84, 38) + oliveira(138, 338, .4, 3) + _horta(12, 502, 50, 32) + cipreste(282, 262, 46)
         return s + tufo(24, 150, .5) + tufo(272, 440, .5) + tufo(24, 290, .5) + tufo(150, 430, .5) + tufo(122, 190, .45)
     pastos = ((90, 10, 180), (110, 180, 130), (260, 180, 140), (430, 210, 110), (440, 8, 190), (120, 380, 200), (330, 390, 180))
     s += "".join(mancha([(x, y), (x + a * .5, y - 18), (x + a, y - 4), (x + a * .9, y + 40), (x + a * .3, y + 50)], .22, op=.5) for x, y, a in pastos)
     s += cipreste(160, 76, 58) + cipreste(180, 80, 42) + oliveira(326, 82, .5, 3) + oliveira(500, 78, .54, 6) + oliveira(590, 74, .46, 2)
-    s += _leira(140, 206, 7) + _leira(146, 246, 7) + oliveira(326, 238, .5, 4) + _leira(446, 246, 6) + cipreste(614, 296, 48)
-    s += _leira(160, 398, 6, 26) + cipreste(336, 428, 44) + cipreste(318, 430, 34) + oliveira(478, 432, .38, 5)
+    s += _horta(128, 200, 78, 46) + oliveira(326, 238, .5, 4) + _horta(440, 222, 58, 42) + cipreste(614, 296, 48)
+    s += _horta(150, 394, 66, 30) + cipreste(336, 428, 44) + cipreste(318, 430, 34) + oliveira(478, 432, .38, 5)
     return s + "".join(tufo(x, y, .5) for x, y in ((30, 34), (420, 36), (26, 230), (300, 262), (372, 420), (20, 420), (606, 330), (290, 412)))
 
 
@@ -156,6 +166,63 @@ def lacre():
     b = [(48 + (36 + 3.2 * math.sin(k * 2.6)) * math.cos(k * math.pi / 9), 42 + (35 + 3.2 * math.cos(k * 3.1)) * math.sin(k * math.pi / 9)) for k in range(18)]
     s += forma(b, .8, 3.2) + contorno([(48 + 25 * math.cos(k * math.pi / 8), 42 + 25 * math.sin(k * math.pi / 8)) for k in range(16)], 2.4, .1)
     return s + "".join(folha(48 + 3 * math.cos(a), 42 + 3 * math.sin(a), a, 1.05, .06) for a in [k * math.pi / 3 for k in range(6)])
+
+
+def _roda(cx, cy, rx, ry, n=16, fase=0):
+    return [(cx + rx * math.cos(fase + k * 2 * math.pi / n), cy + ry * math.sin(fase + k * 2 * math.pi / n)) for k in range(n)]
+
+
+def _marca_rosa():
+    """Rosa: a flor aberta, com o miolo enrolado e duas folhas."""
+    s = "".join(folha(48, 44, a, 1.45, .1) for a in (.5, 2.6)) + "".join(mancha(_roda(48 + 10 * math.cos(a), 39 + 10 * math.sin(a), 9, 8, 8), .08) + contorno(_roda(48 + 10 * math.cos(a), 39 + 10 * math.sin(a), 9, 8, 8), 1.8, .9) for a in [k * 2 * math.pi / 5 - 1.57 for k in range(5)])
+    return s + mancha(_roda(48, 39, 9, 9, 10), .06) + traco([(48 + (1 + t * .62) * math.cos(t * .72), 39 + (1 + t * .62) * math.sin(t * .72)) for t in range(15)], 2.4, .92, ponta=.5)
+
+
+def _marca_bento():
+    """Bento: a laranja do armazém dele, com o cabinho e as folhas."""
+    s = mancha(_roda(48, 47, 16, 15), .08) + contorno(_roda(48, 47, 16, 15), 2, .9) + mancha([(52, 36), (63, 44), (58, 58), (46, 61), (56, 50)], .4)
+    return s + "".join(mancha(_roda(x, y, 1.3, 1.3, 6), .8) for x, y in ((41, 44), (46, 52), (39, 52), (48, 42))) + traco([(48, 33), (49, 26), (53, 21)], 3, .06) + folha(50, 28, -.35, 1.15, .06) + folha(47, 29, -2.7, 1.0, .06)
+
+
+def _marca_lina():
+    """Lina: uma andorinha de asas abertas."""
+    s = mancha([(28, 27), (42, 34), (49, 40), (58, 30), (71, 24), (62, 39), (54, 48), (61, 63), (51, 55), (44, 65), (45, 50), (36, 42)], .05) + mancha([(43, 37), (45, 30), (51, 28), (57, 31), (55, 38)], .05)
+    return s + traco([(31, 29), (43, 37), (48, 44)], 1.8, .85) + traco([(68, 27), (57, 37), (51, 45)], 1.8, .85) + mancha(_roda(50, 32, 1.6, 1.6, 6), .95)
+
+
+def _marca_associacao():
+    """Associação: a ponte que ela conserta, sobre a água."""
+    s = forma([(24, 50), (24, 40), (36, 32), (48, 29), (60, 32), (72, 40), (72, 50), (62, 50), (57, 42), (48, 39), (39, 42), (34, 50)], .06, 2, curva=False)
+    s += "".join(traco([(x, y), (x + dx, y + 7)], 1.6, .8) for x, y, dx in ((36, 34, 3), (48, 30, 0), (60, 34, -3)))
+    return s + "".join(traco([(26 + d, y), (36 + d, y - 3), (46 + d, y), (56 + d, y - 3), (66 + d, y)], 2.6, .06, ponta=.6) for d, y in ((0, 57), (4, 64)))
+
+
+def _marca_camara():
+    """Câmara: a torre do sino, de onde saem as decisões da vila."""
+    s = forma([(38, 62), (38, 38), (58, 38), (58, 62)], .06, 2, curva=False) + forma([(34, 38), (48, 24), (62, 38)], .1, 2, curva=False) + mancha([(43, 52), (44, 44), (48, 41), (52, 44), (53, 52)], .85)
+    return s + traco([(33, 63), (63, 63)], 3, .06, False, ponta=.8)
+
+
+def lacre_de(quem):
+    """O lacre de cada morador: a borda da cera, a fita e o desenho gravado mudam com o dono."""
+    fitas = {
+        "rosa": [[(32, 60), (20, 92), (33, 85), (42, 95), (49, 62)], [(48, 62), (56, 95), (64, 85), (77, 92), (64, 60)]],
+        "bento": [[(39, 66), (37, 95), (48, 87), (59, 95), (57, 66)]],
+        "lina": [[(40, 66), (22, 84), (30, 93), (50, 70)], [(47, 70), (66, 93), (74, 84), (56, 66)]],
+        "associacao": [[(34, 62), (24, 90), (34, 86), (41, 95), (50, 64)], [(46, 64), (55, 95), (62, 86), (72, 90), (62, 62)]],
+        "camara": [[(22, 56), (10, 86), (23, 82), (30, 92), (42, 64)], [(42, 66), (41, 96), (48, 89), (55, 96), (54, 66)], [(54, 64), (66, 92), (73, 82), (86, 86), (74, 56)]],
+    }[quem]
+    borda, curva = {
+        "rosa": (lambda: [(48 + (35 + 4 * (k % 2)) * math.cos(k * math.pi / 10), 41 + (34 + 4 * (k % 2)) * math.sin(k * math.pi / 10)) for k in range(20)], True),
+        "bento": (lambda: _roda(48, 43, 39, 38, 8, math.pi / 8), False),
+        "lina": (lambda: [(48, 80), (24, 67), (11, 44), (15, 16), (32, 9), (48, 12), (64, 9), (81, 16), (85, 44), (72, 67)], True),
+        "associacao": (lambda: _roda(48, 43, 41, 39, 6, 0), False),
+        "camara": (lambda: [(48 + (39 if k % 2 else 32) * math.cos(k * math.pi / 8), 42 + (39 if k % 2 else 32) * math.sin(k * math.pi / 8)) for k in range(16)], False),
+    }[quem]
+    b = borda()
+    s = "".join(forma(p, .28 + .16 * (k % 2), 2.6, curva=False) for k, p in enumerate(fitas)) + forma(b, .8, 3.2, curva=curva)
+    s += contorno([(48 + (x - 48) * .84, 42 + (y - 42) * .84) for x, y in b], 1.8, .12, curva)
+    return s + {"rosa": _marca_rosa, "bento": _marca_bento, "lina": _marca_lina, "associacao": _marca_associacao, "camara": _marca_camara}[quem]()
 
 
 # ---------- conquistas: uma peça com o objeto que dá o nome (144 x 144) ----------
@@ -253,6 +320,10 @@ OBJETOS |= {
     "tabuas": (150, 166, lambda: g(tabuas(), 0, 20), "bicho"), "terreno": (640, 440, terreno, "peca"), "terreno-pe": (300, 580, lambda: terreno(True), "peca"),
     "comporta": (300, 170, comporta_fundo, "peca"), "comporta-agua": (176, 130, comporta_agua, "bicho"), "comporta-tabua": (40, 150, comporta_tabua, "bicho"),
     "comporta-jorro": (130, 60, comporta_jorro, "bicho"), "comporta-frente": (300, 170, comporta_frente, "bicho"), "barco": (90, 72, barco, "bicho"), "bandeirinhas": (200, 40, bandeirinhas, "bicho"),
-    "lacre": (96, 96, lacre, "bicho"),
+    "lacre": (96, 96, lacre, "bicho"), **{f"lacre-{q}": (96, 96, lambda q=q: lacre_de(q), "bicho") for q in ("rosa", "bento", "lina", "associacao", "camara")},
+    # três céus para as telas largas, com nuvens e bandos próprios
+    "ceu": (720, 330, lambda: nuvem(540, 76, 1.1) + nuvem(170, 129, .85) + nuvem(424, 294, .7) + g(passaros(0, 0, 6), 290, 178, 1.35) + g(passaros(0, 0, 3), 70, 246, 1.1), "bicho"),
+    "ceu-1": (720, 330, lambda: nuvem(190, 85, 1.1) + nuvem(560, 170, .9) + g(passaros(3, 0, 4), 400, 60, 1.3) + g(passaros(5, 0, 5), 90, 230, 1.15), "bicho"),
+    "ceu-2": (720, 330, lambda: nuvem(360, 72, 1.05) + nuvem(120, 216, .75) + nuvem(590, 262, .8) + g(passaros(7, 0, 3), 540, 110, 1.3) + g(passaros(9, 0, 4), 250, 205, 1.25), "bicho"),
 }
 OBJETOS |= {f"conq-{n}": (144, 144, lambda fn=fn: _peca(fn()), "bicho") for n, fn in CONQUISTAS.items()}

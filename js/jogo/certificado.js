@@ -95,7 +95,7 @@ export function telaCertificado(C, raiz) {
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
-    h('div', { class: 'cert-bicho', 'aria-hidden': 'true' }, centopeia({ n: segmentosDe(1, 1), marcas: marcasDe(C, () => true), altura: 150, pos: .5 })),
+    h('div', { class: 'cert-bicho', 'aria-hidden': 'true' }, centopeia({ n: segmentosDe(1, 1), marcas: marcasDe(C, () => true), altura: 220, pos: .5, ergue: 1 })),
     h('p', { class: 'cert-marca' }, 'Code Fauna · Centipede.chain'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
