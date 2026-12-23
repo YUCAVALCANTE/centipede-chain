@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Quando usar blockchain: as três perguntas que decidem · Centipede.chain</title>
+<meta name="description" content="Três perguntas em ordem para decidir se um caso pede planilha, banco de dados auditado, rede permissionada ou rede aberta.">
+<link rel="canonical" href="https://yucavalcante.com/centipede-chain/aulas/quando-usar-blockchain/">
+<meta name="theme-color" content="#f5f4ee">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quando usar blockchain: as três perguntas que decidem">
+<meta property="og:description" content="Três perguntas em ordem para decidir se um caso pede planilha, banco de dados auditado, rede permissionada ou rede aberta.">
+<meta property="og:url" content="https://yucavalcante.com/centipede-chain/aulas/quando-usar-blockchain/">
+<meta property="og:image" content="https://yucavalcante.com/centipede-chain/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Quando usar blockchain: as três perguntas que decidem",
+  "description": "Três perguntas em ordem para decidir se um caso pede planilha, banco de dados auditado, rede permissionada ou rede aberta.",
+  "url": "https://yucavalcante.com/centipede-chain/aulas/quando-usar-blockchain/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Árvore de decisão"
+  ],
+  "image": "https://yucavalcante.com/centipede-chain/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de blockchain grátis, sem programar · Centipede.chain",
+   "url": "https://yucavalcante.com/centipede-chain/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Centipede.chain",
+    "item": "https://yucavalcante.com/centipede-chain/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Quando usar blockchain",
+    "item": "https://yucavalcante.com/centipede-chain/aulas/quando-usar-blockchain/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+    <a class="marca" href="../../"><img src="../../img/icone-96.png" alt="" width="32" height="32"><span>Centipede<i>.chain</i></span></a>
+    <a class="b-jogar" href="../../#/licao/precisa-de-blockchain">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <img class="cena" src="../../img/arte/m10.webp" alt="" width="1440" height="576">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Centipede.chain</a> › <a href="../../ementa/#jornada">Mundo 10 · <span lang="en">Verdict</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · O veredito da vila</p>
+    <h1>Quando usar blockchain: as três perguntas que decidem</h1>
+    <p class="lead">Três perguntas em ordem para decidir se um caso pede planilha, banco de dados auditado, rede permissionada ou rede aberta.</p>
+    <p><a class="cta" href="../../#/licao/precisa-de-blockchain">Praticar esta aula jogando: “Precisa mesmo de blockchain?”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Três perguntas, nesta ordem</h3>
+      <p>A Câmara não pergunta “blockchain é boa?”. Ela pergunta, nesta ordem: <strong>várias partes escrevem? Há um guardião aceito? As partes são conhecidas?</strong> A ordem importa.</p>
+      <h3>“Não” também é resposta</h3>
+      <p>Repare: em <strong>dois</strong> dos quatro finais a resposta é um sistema comum. Dizer “não precisa” é um bom resultado. Economiza anos.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Árvore de decisão</dt><dd><p>Perguntas em ordem em que cada resposta leva à próxima ou a uma conclusão.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Passe quatro pedidos pela árvore da Câmara.</p>
+      <p>Condomínio: vários moradores escrevem, e todos aceitam o síndico. Fim: central, com conselho fiscal.</p>
+      <p class="conclusao">Quatro casos, quatro respostas diferentes. Só um pedia rede aberta.</p>
+    </section>
+
+    <p class="aviso">A vila e as pessoas do jogo são inventadas, e as contas são simplificadas para ensinar uma ideia por vez. Nada aqui é recomendação de investimento.</p>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Pergunte em ordem: <strong>várias partes escrevem? há guardião aceito? são conhecidas?</strong> “Não precisa” é boa resposta.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê, mexe nos blocos, compara cópias e testa regras, com pistas em três degraus e a Centipede crescendo a cada peça pintada. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/precisa-de-blockchain">Jogar “Precisa mesmo de blockchain?”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: When to use blockchain: the three questions that decide</summary>
+      <div>
+        <p>Three questions in order to decide whether a case calls for a spreadsheet, an audited database, a permissioned network or an open one.</p>
+        <p>The Council doesn&#x27;t ask “is blockchain good?”. It asks, in this order: <strong>do several parties write? Is there an accepted keeper? Are the parties known?</strong> The order matters.</p>
+        <p>Notice: in <strong>two</strong> of the four endings the answer is an ordinary system. Saying “not needed” is a good result. It saves years.</p>
+        <p class="regra">Ask in order: <strong>do several parties write? is there an accepted keeper? are they known?</strong> “Not needed” is a good answer.</p>
+        <p><a href="../../?lang=en#/licao/precisa-de-blockchain">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Centipede.chain</h2>
+      <ol>
+        <li><a href="../o-que-e-ledger/">Mundo 01 · O que é um ledger (livro de registros)</a></li>
+        <li><a href="../quem-escreve-no-ledger/">Mundo 01 · Quem escreve no livro</a></li>
+        <li><a href="../problema-do-registro-centralizado/">Mundo 01 · O problema de um registro com uma cópia só</a></li>
+        <li><a href="../registro-append-only/">Mundo 01 · Registro que só cresce</a></li>
+        <li><a href="../o-que-e-hash/">Mundo 02 · O que é hash</a></li>
+        <li><a href="../hash-integridade-de-arquivo/">Mundo 02 · Hash e integridade</a></li>
+        <li><a href="../hash-nao-e-criptografia/">Mundo 02 · Hash não é criptografia</a></li>
+        <li><a href="../integridade-nao-e-veracidade/">Mundo 02 · Integridade não é verdade</a></li>
+        <li><a href="../o-que-e-um-bloco-na-blockchain/">Mundo 03 · O que é um bloco na blockchain e o que há dentro dele</a></li>
+        <li><a href="../como-os-blocos-se-ligam/">Mundo 03 · Como os blocos se ligam numa blockchain</a></li>
+        <li><a href="../o-que-acontece-se-mudar-um-bloco/">Mundo 03 · O que acontece se alguém mudar um bloco da blockchain</a></li>
+        <li><a href="../por-que-encadear-nao-basta/">Mundo 03 · Por que encadear blocos não basta para dar segurança</a></li>
+        <li><a href="../o-que-e-registro-distribuido/">Mundo 04 · Registro distribuído</a></li>
+        <li><a href="../como-a-rede-blockchain-se-atualiza/">Mundo 04 · Como uma novidade se espalha na rede blockchain</a></li>
+        <li><a href="../blockchain-disponibilidade-e-resistencia/">Mundo 04 · Disponibilidade</a></li>
+        <li><a href="../blockchain-publica-ou-permissionada/">Mundo 04 · Blockchain pública ou permissionada</a></li>
+        <li><a href="../o-que-e-consenso-na-blockchain/">Mundo 05 · O que é consenso na blockchain</a></li>
+        <li><a href="../tolerancia-a-falhas-blockchain/">Mundo 05 · Tolerância a falhas</a></li>
+        <li><a href="../o-que-e-prova-de-trabalho-mineracao/">Mundo 05 · O que é prova de trabalho e mineração, sem mistério</a></li>
+        <li><a href="../prova-de-participacao-e-energia/">Mundo 05 · Prova de participação</a></li>
+        <li><a href="../chave-publica-e-chave-privada/">Mundo 06 · Chave pública e chave privada explicadas sem matemática</a></li>
+        <li><a href="../assinatura-digital-como-funciona/">Mundo 06 · Assinatura digital</a></li>
+        <li><a href="../como-guardar-chave-custodia/">Mundo 06 · Custódia</a></li>
+        <li><a href="../blockchain-anonimato-e-identidade/">Mundo 06 · Blockchain é anônima? Chave, endereço e identidade</a></li>
+        <li><a href="../o-que-e-token-tipos/">Mundo 07 · O que é token</a></li>
+        <li><a href="../como-funciona-uma-transferencia-na-blockchain/">Mundo 07 · Como funciona uma transferência na blockchain, passo a passo</a></li>
+        <li><a href="../criptomoeda-preco-valor-risco-stablecoin/">Mundo 07 · Criptomoeda</a></li>
+        <li><a href="../como-reconhecer-golpe-criptomoeda/">Mundo 07 · Como reconhecer golpe com criptomoeda</a></li>
+        <li><a href="../o-que-e-contrato-inteligente/">Mundo 08 · O que é um contrato inteligente (smart contract), sem programar</a></li>
+        <li><a href="../o-que-e-oraculo-blockchain/">Mundo 08 · O que é um oráculo na blockchain</a></li>
+        <li><a href="../falha-em-contrato-inteligente/">Mundo 08 · Falhas em contrato inteligente</a></li>
+        <li><a href="../contrato-inteligente-tem-valor-legal/">Mundo 08 · Contrato inteligente e contrato de papel</a></li>
+        <li><a href="../pix-usa-blockchain-drex/">Mundo 09 · Pix usa blockchain? E o Drex? Casos reais com data e fonte</a></li>
+        <li><a href="../blockchain-no-governo-brasil-rbb/">Mundo 09 · Blockchain no governo</a></li>
+        <li><a href="../projetos-de-blockchain-que-falharam/">Mundo 09 · Projetos de blockchain que falharam</a></li>
+        <li><a href="../como-ler-noticia-sobre-blockchain/">Mundo 09 · Como ler uma notícia sobre blockchain sem cair em propaganda</a></li>
+        <li aria-current="page"><span>Mundo 10 · Quando usar blockchain</span></li>
+        <li><a href="../alternativas-a-blockchain/">Mundo 10 · Alternativas à blockchain</a></li>
+        <li><a href="../custos-e-riscos-de-um-projeto-blockchain/">Mundo 10 · Custos e riscos de um projeto de blockchain</a></li>
+        <li><a href="../como-escrever-parecer-tecnico-blockchain/">Mundo 10 · Como justificar a escolha de usar ou não usar blockchain</a></li>
+      </ol>
+      <p><a href="../../ementa/#jornada">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Centipede.chain faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

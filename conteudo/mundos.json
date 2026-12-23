@@ -1,0 +1,275 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Ledger",
+   "lugar": {
+    "pt": "Casa do Livro",
+    "en": "The Book House"
+   },
+   "titulo": {
+    "pt": "O livro da vila",
+    "en": "The village book"
+   },
+   "competencia": {
+    "pt": "Explicar o que é um livro de registros, quem escreve nele e quando um dono só vira problema.",
+    "en": "Explain what a ledger is, who writes in it and when having a single owner becomes a problem."
+   },
+   "abertura": {
+    "pt": "Toda vila tem um livro: quem pagou, quem deve, de quem é o quê. A primeira pergunta é simples: quem segura a caneta?",
+    "en": "Every village has a book: who paid, who owes, what belongs to whom. The first question is simple: who holds the pen?"
+   },
+   "licoes": [
+    "livro-de-registros",
+    "quem-escreve",
+    "uma-copia-so",
+    "so-acrescentar"
+   ],
+   "desafio": "livro-da-festa"
+  },
+  {
+   "numero": "02",
+   "nome": "Fingerprint",
+   "lugar": {
+    "pt": "Olaria",
+    "en": "The Tile Works"
+   },
+   "titulo": {
+    "pt": "A marca de cada peça",
+    "en": "The mark on each tile"
+   },
+   "competencia": {
+    "pt": "Usar a impressão digital (hash) para perceber mudanças e dizer o que ela não prova.",
+    "en": "Use a digital fingerprint (hash) to notice changes, and say what it does not prove."
+   },
+   "abertura": {
+    "pt": "Do forno da olaria, cada peça sai com um desenho só dela. Mude um risco no texto e o desenho é outro.",
+    "en": "Every tile leaves the kiln with a pattern of its own. Change one stroke in the text and the pattern is a different one."
+   },
+   "licoes": [
+    "impressao-digital",
+    "achar-a-mudanca",
+    "hash-nao-esconde",
+    "intacto-nao-e-verdade"
+   ],
+   "desafio": "documento-trocado"
+  },
+  {
+   "numero": "03",
+   "nome": "Blocks",
+   "lugar": {
+    "pt": "Aqueduto",
+    "en": "The Aqueduct"
+   },
+   "titulo": {
+    "pt": "Um arco apoiado no outro",
+    "en": "Each arch leans on the last"
+   },
+   "competencia": {
+    "pt": "Montar uma corrente de blocos, achar a adulteração e explicar por que só encadear não basta.",
+    "en": "Build a chain of blocks, find the tampering and explain why chaining alone is not enough."
+   },
+   "abertura": {
+    "pt": "No aqueduto, cada arco se apoia no anterior. Tire uma pedra do meio e a água para ali, à vista de todos.",
+    "en": "In the aqueduct every arch leans on the one before. Pull a stone from the middle and the water stops right there, in plain sight."
+   },
+   "licoes": [
+    "o-que-cabe-num-bloco",
+    "elo-com-o-anterior",
+    "adulterar-um-bloco",
+    "refazer-a-corrente"
+   ],
+   "desafio": "a-corrente-quebrada"
+  },
+  {
+   "numero": "04",
+   "nome": "Copies",
+   "lugar": {
+    "pt": "Rua das Casas",
+    "en": "House Row"
+   },
+   "titulo": {
+    "pt": "Cada casa com o seu livro",
+    "en": "A book in every house"
+   },
+   "competencia": {
+    "pt": "Comparar uma cópia central com muitas cópias: o que se ganha em resistência e o que se paga por isso.",
+    "en": "Compare one central copy with many copies: what you gain in resilience and what you pay for it."
+   },
+   "abertura": {
+    "pt": "E se cada casa guardasse o livro inteiro? Se uma pega fogo, as outras contam a história. Mas alguém precisa levar as novidades.",
+    "en": "What if every house kept the whole book? If one burns down, the others tell the story. But somebody has to carry the news."
+   },
+   "licoes": [
+    "muitas-copias",
+    "noticia-de-porta-em-porta",
+    "quando-uma-casa-cai",
+    "o-preco-de-copiar"
+   ],
+   "desafio": "copia-divergente"
+  },
+  {
+   "numero": "05",
+   "nome": "Agreement",
+   "lugar": {
+    "pt": "Praça do Coreto",
+    "en": "Bandstand Square"
+   },
+   "titulo": {
+    "pt": "A praça decide",
+    "en": "The square decides"
+   },
+   "competencia": {
+    "pt": "Explicar para que serve o consenso, quantas casas falhas cada regra aguenta e quanto custa cada mecanismo.",
+    "en": "Explain what consensus is for, how many faulty houses each rule can take and what each mechanism costs."
+   },
+   "abertura": {
+    "pt": "Duas casas anotaram coisas diferentes. Sem chefe para decidir, a praça precisa de uma regra que valha para todos.",
+    "en": "Two houses wrote different things. With no boss to decide, the square needs one rule that works for everyone."
+   },
+   "licoes": [
+    "duas-versoes",
+    "casas-que-falham",
+    "prova-de-trabalho",
+    "prova-de-participacao"
+   ],
+   "desafio": "registro-da-agua"
+  },
+  {
+   "numero": "06",
+   "nome": "Keys",
+   "lugar": {
+    "pt": "Portão do Chaveiro",
+    "en": "The Locksmith's Gate"
+   },
+   "titulo": {
+    "pt": "Quem tem a chave",
+    "en": "Whoever holds the key"
+   },
+   "competencia": {
+    "pt": "Conferir uma assinatura digital, escolher como guardar uma chave e reconhecer pedidos perigosos.",
+    "en": "Check a digital signature, choose how to keep a key and recognise dangerous requests."
+   },
+   "abertura": {
+    "pt": "Na rede não há balcão para pedir a segunda via. Quem tem a chave assina; quem perde a chave fica do lado de fora.",
+    "en": "There is no counter on the network to ask for a replacement. Whoever holds the key signs; whoever loses it stays outside."
+   },
+   "licoes": [
+    "par-de-chaves",
+    "assinar-e-conferir",
+    "guardar-a-chave",
+    "chave-nao-e-pessoa"
+   ],
+   "desafio": "o-pedido-suspeito"
+  },
+  {
+   "numero": "07",
+   "nome": "Coins",
+   "lugar": {
+    "pt": "Feira",
+    "en": "The Market"
+   },
+   "titulo": {
+    "pt": "Fichas, moedas e promessas",
+    "en": "Tokens, coins and promises"
+   },
+   "competencia": {
+    "pt": "Distinguir tipos de token, acompanhar uma transferência e reconhecer risco e golpe.",
+    "en": "Tell token types apart, follow a transfer and recognise risk and scams."
+   },
+   "abertura": {
+    "pt": "Na feira há moeda, ficha de caixote e papel com carimbo. Parecem iguais na mão. O que cada um vale depende de quem promete.",
+    "en": "At the market there are coins, crate tokens and stamped papers. They feel alike in the hand. What each is worth depends on who made the promise."
+   },
+   "licoes": [
+    "moeda-ficha-certificado",
+    "como-anda-uma-transferencia",
+    "preco-valor-e-risco",
+    "reconhecer-um-golpe"
+   ],
+   "desafio": "barraca-do-ganho-certo"
+  },
+  {
+   "numero": "08",
+   "nome": "Contracts",
+   "lugar": {
+    "pt": "Moinho",
+    "en": "The Mill"
+   },
+   "titulo": {
+    "pt": "A regra que gira sozinha",
+    "en": "The rule that turns by itself"
+   },
+   "competencia": {
+    "pt": "Ler uma regra automática, testar exceções e explicar o que acontece quando o dado de fora está errado.",
+    "en": "Read an automatic rule, test its exceptions and explain what happens when the outside data is wrong."
+   },
+   "abertura": {
+    "pt": "O moinho não pensa: se a água sobe, a roda gira. Um contrato inteligente é assim, para o bem e para o mal.",
+    "en": "The mill doesn't think: if the water rises, the wheel turns. A smart contract is like that, for better and for worse."
+   },
+   "licoes": [
+    "regra-automatica",
+    "o-mundo-de-fora",
+    "quando-a-regra-erra",
+    "papel-e-codigo"
+   ],
+   "desafio": "comporta-automatica"
+  },
+  {
+   "numero": "09",
+   "nome": "Cases",
+   "lugar": {
+    "pt": "Porto",
+    "en": "The Harbour"
+   },
+   "titulo": {
+    "pt": "Notícias de longe",
+    "en": "News from afar"
+   },
+   "competencia": {
+    "pt": "Analisar casos reais do Brasil e do mundo com data, fonte e resultado, sem propaganda.",
+    "en": "Analyse real cases from Brazil and abroad with date, source and outcome, without the hype."
+   },
+   "abertura": {
+    "pt": "Os navios trazem notícias: projetos que deram certo, que mudaram de rumo e que afundaram. Cada um chega com data e fonte.",
+    "en": "The ships bring news: projects that worked, that changed course and that sank. Each arrives with a date and a source."
+   },
+   "licoes": [
+    "casos-de-dinheiro",
+    "casos-de-governo",
+    "casos-de-empresa",
+    "ler-uma-noticia"
+   ],
+   "desafio": "mesa-dos-casos"
+  },
+  {
+   "numero": "10",
+   "nome": "Verdict",
+   "lugar": {
+    "pt": "Casa da Câmara",
+    "en": "The Council House"
+   },
+   "titulo": {
+    "pt": "O veredito da vila",
+    "en": "The village verdict"
+   },
+   "competencia": {
+    "pt": "Recomendar usar ou não usar blockchain num caso, com alternativas, riscos e justificativa.",
+    "en": "Recommend using or not using blockchain in a case, with alternatives, risks and reasons."
+   },
+   "abertura": {
+    "pt": "No alto da escadaria a pergunta muda. Não é mais “como funciona?”, e sim “esta vila precisa mesmo disto?”.",
+    "en": "At the top of the stairs the question changes. It is no longer “how does it work?” but “does this village really need it?”."
+   },
+   "licoes": [
+    "precisa-de-blockchain",
+    "alternativas",
+    "custos-e-riscos",
+    "defender-um-parecer"
+   ],
+   "desafio": "veredito-da-vila"
+  }
+ ]
+}

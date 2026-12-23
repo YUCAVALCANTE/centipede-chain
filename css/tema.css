@@ -1,5 +1,9 @@
 /* Centipede.chain · painel de azulejos azul e branco: esmalte, cobalto e rejunte
    Fundo #f5f4ee, cobalto #1d4a9c, azul-escuro #0e2a66 (GDD: painel de azulejos azuis e brancos). */
+@font-face { font-family: "Playfair Display"; src: url(../fontes/playfair-display-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(../fontes/source-sans-3-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(../fontes/source-sans-3-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(../fontes/jetbrains-mono-latin-600-normal.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 :root {
   --fundo: #f5f4ee;
   --painel: #fbfbf7;

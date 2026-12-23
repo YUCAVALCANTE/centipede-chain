@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>O que acontece se alguém mudar um bloco da blockchain · Centipede.chain</title>
+<meta name="description" content="Mude um bloco antigo e veja a corrente quebrar no lugar exato. Entenda o que quer dizer “evidente a adulteração”.">
+<link rel="canonical" href="https://yucavalcante.com/centipede-chain/aulas/o-que-acontece-se-mudar-um-bloco/">
+<meta name="theme-color" content="#f5f4ee">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="O que acontece se alguém mudar um bloco da blockchain">
+<meta property="og:description" content="Mude um bloco antigo e veja a corrente quebrar no lugar exato. Entenda o que quer dizer “evidente a adulteração”.">
+<meta property="og:url" content="https://yucavalcante.com/centipede-chain/aulas/o-que-acontece-se-mudar-um-bloco/">
+<meta property="og:image" content="https://yucavalcante.com/centipede-chain/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "O que acontece se alguém mudar um bloco da blockchain",
+  "description": "Mude um bloco antigo e veja a corrente quebrar no lugar exato. Entenda o que quer dizer “evidente a adulteração”.",
+  "url": "https://yucavalcante.com/centipede-chain/aulas/o-que-acontece-se-mudar-um-bloco/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Evidente a adulteração"
+  ],
+  "image": "https://yucavalcante.com/centipede-chain/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de blockchain grátis, sem programar · Centipede.chain",
+   "url": "https://yucavalcante.com/centipede-chain/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Centipede.chain",
+    "item": "https://yucavalcante.com/centipede-chain/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "O que acontece se alguém mudar um bloco da blockchain",
+    "item": "https://yucavalcante.com/centipede-chain/aulas/o-que-acontece-se-mudar-um-bloco/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+    <a class="marca" href="../../"><img src="../../img/icone-96.png" alt="" width="32" height="32"><span>Centipede<i>.chain</i></span></a>
+    <a class="b-jogar" href="../../#/licao/adulterar-um-bloco">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <img class="cena" src="../../img/arte/m03.webp" alt="" width="1440" height="576">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Centipede.chain</a> › <a href="../../ementa/#jornada">Mundo 03 · <span lang="en">Blocks</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Um arco apoiado no outro</p>
+    <h1>O que acontece se alguém mudar um bloco da blockchain</h1>
+    <p class="lead">Mude um bloco antigo e veja a corrente quebrar no lugar exato. Entenda o que quer dizer “evidente a adulteração”.</p>
+    <p><a class="cta" href="../../#/licao/adulterar-um-bloco">Praticar esta aula jogando: “Adulterar um bloco”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Imutável é exagero</h3>
+      <p>Todo mundo diz que a blockchain é “imutável”. Prefiro dizer: ela é <strong>difícil de mudar sem deixar marca</strong>. Vamos tentar mudar para ver.</p>
+      <h3>Onde a corrente quebra</h3>
+      <p>Se o bloco 2 muda, a impressão dele muda. O bloco 3 ainda guarda a <strong>antiga</strong>. O elo não fecha mais, e a quebra aparece bem ali.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Evidente a adulteração</dt><dd><p>Não impede que alguém mexa, mas mostra que mexeu e onde.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Mexa no bloco 2 e veja o que acontece com o resto da corrente.</p>
+      <p>Se o bloco 2 tinha 7F3A e agora tem 11C0, o bloco 3, que diz “Anterior 7F3A”, não encaixa mais.</p>
+      <p class="conclusao">A quebra aparece no elo seguinte ao bloco mexido.</p>
+    </section>
+
+    <p class="aviso">A vila e as pessoas do jogo são inventadas, e as contas são simplificadas para ensinar uma ideia por vez. Nada aqui é recomendação de investimento.</p>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Mudar um bloco <strong>quebra o elo seguinte</strong>. A corrente não impede a mexida: mostra onde foi.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê, mexe nos blocos, compara cópias e testa regras, com pistas em três degraus e a Centipede crescendo a cada peça pintada. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/adulterar-um-bloco">Jogar “Adulterar um bloco”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: What happens if someone changes a block in the blockchain</summary>
+      <div>
+        <p>Change an old block and watch the chain break at the exact spot. Understand what “tamper evident” means.</p>
+        <p>Everyone says blockchain is “immutable”. I&#x27;d rather say: it is <strong>hard to change without leaving a mark</strong>. Let&#x27;s try changing it and see.</p>
+        <p>If block 2 changes, its fingerprint changes. Block 3 still holds the <strong>old</strong> one. The link no longer closes, and the break shows right there.</p>
+        <p class="regra">Changing a block <strong>breaks the next link</strong>. The chain doesn&#x27;t prevent tampering: it shows where it happened.</p>
+        <p><a href="../../?lang=en#/licao/adulterar-um-bloco">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Centipede.chain</h2>
+      <ol>
+        <li><a href="../o-que-e-ledger/">Mundo 01 · O que é um ledger (livro de registros)</a></li>
+        <li><a href="../quem-escreve-no-ledger/">Mundo 01 · Quem escreve no livro</a></li>
+        <li><a href="../problema-do-registro-centralizado/">Mundo 01 · O problema de um registro com uma cópia só</a></li>
+        <li><a href="../registro-append-only/">Mundo 01 · Registro que só cresce</a></li>
+        <li><a href="../o-que-e-hash/">Mundo 02 · O que é hash</a></li>
+        <li><a href="../hash-integridade-de-arquivo/">Mundo 02 · Hash e integridade</a></li>
+        <li><a href="../hash-nao-e-criptografia/">Mundo 02 · Hash não é criptografia</a></li>
+        <li><a href="../integridade-nao-e-veracidade/">Mundo 02 · Integridade não é verdade</a></li>
+        <li><a href="../o-que-e-um-bloco-na-blockchain/">Mundo 03 · O que é um bloco na blockchain e o que há dentro dele</a></li>
+        <li><a href="../como-os-blocos-se-ligam/">Mundo 03 · Como os blocos se ligam numa blockchain</a></li>
+        <li aria-current="page"><span>Mundo 03 · O que acontece se alguém mudar um bloco da blockchain</span></li>
+        <li><a href="../por-que-encadear-nao-basta/">Mundo 03 · Por que encadear blocos não basta para dar segurança</a></li>
+        <li><a href="../o-que-e-registro-distribuido/">Mundo 04 · Registro distribuído</a></li>
+        <li><a href="../como-a-rede-blockchain-se-atualiza/">Mundo 04 · Como uma novidade se espalha na rede blockchain</a></li>
+        <li><a href="../blockchain-disponibilidade-e-resistencia/">Mundo 04 · Disponibilidade</a></li>
+        <li><a href="../blockchain-publica-ou-permissionada/">Mundo 04 · Blockchain pública ou permissionada</a></li>
+        <li><a href="../o-que-e-consenso-na-blockchain/">Mundo 05 · O que é consenso na blockchain</a></li>
+        <li><a href="../tolerancia-a-falhas-blockchain/">Mundo 05 · Tolerância a falhas</a></li>
+        <li><a href="../o-que-e-prova-de-trabalho-mineracao/">Mundo 05 · O que é prova de trabalho e mineração, sem mistério</a></li>
+        <li><a href="../prova-de-participacao-e-energia/">Mundo 05 · Prova de participação</a></li>
+        <li><a href="../chave-publica-e-chave-privada/">Mundo 06 · Chave pública e chave privada explicadas sem matemática</a></li>
+        <li><a href="../assinatura-digital-como-funciona/">Mundo 06 · Assinatura digital</a></li>
+        <li><a href="../como-guardar-chave-custodia/">Mundo 06 · Custódia</a></li>
+        <li><a href="../blockchain-anonimato-e-identidade/">Mundo 06 · Blockchain é anônima? Chave, endereço e identidade</a></li>
+        <li><a href="../o-que-e-token-tipos/">Mundo 07 · O que é token</a></li>
+        <li><a href="../como-funciona-uma-transferencia-na-blockchain/">Mundo 07 · Como funciona uma transferência na blockchain, passo a passo</a></li>
+        <li><a href="../criptomoeda-preco-valor-risco-stablecoin/">Mundo 07 · Criptomoeda</a></li>
+        <li><a href="../como-reconhecer-golpe-criptomoeda/">Mundo 07 · Como reconhecer golpe com criptomoeda</a></li>
+        <li><a href="../o-que-e-contrato-inteligente/">Mundo 08 · O que é um contrato inteligente (smart contract), sem programar</a></li>
+        <li><a href="../o-que-e-oraculo-blockchain/">Mundo 08 · O que é um oráculo na blockchain</a></li>
+        <li><a href="../falha-em-contrato-inteligente/">Mundo 08 · Falhas em contrato inteligente</a></li>
+        <li><a href="../contrato-inteligente-tem-valor-legal/">Mundo 08 · Contrato inteligente e contrato de papel</a></li>
+        <li><a href="../pix-usa-blockchain-drex/">Mundo 09 · Pix usa blockchain? E o Drex? Casos reais com data e fonte</a></li>
+        <li><a href="../blockchain-no-governo-brasil-rbb/">Mundo 09 · Blockchain no governo</a></li>
+        <li><a href="../projetos-de-blockchain-que-falharam/">Mundo 09 · Projetos de blockchain que falharam</a></li>
+        <li><a href="../como-ler-noticia-sobre-blockchain/">Mundo 09 · Como ler uma notícia sobre blockchain sem cair em propaganda</a></li>
+        <li><a href="../quando-usar-blockchain/">Mundo 10 · Quando usar blockchain</a></li>
+        <li><a href="../alternativas-a-blockchain/">Mundo 10 · Alternativas à blockchain</a></li>
+        <li><a href="../custos-e-riscos-de-um-projeto-blockchain/">Mundo 10 · Custos e riscos de um projeto de blockchain</a></li>
+        <li><a href="../como-escrever-parecer-tecnico-blockchain/">Mundo 10 · Como justificar a escolha de usar ou não usar blockchain</a></li>
+      </ol>
+      <p><a href="../../ementa/#jornada">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Centipede.chain faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -6,13 +6,10 @@
  "slogan": "Every link remembers.",
  "num": 39,
  "linha": "Code Fauna Studio",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "light",
  "cores": {
   "fundo": "#f5f4ee"
- },
- "fontes": {
-  "google": "family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;700&family=JetBrains+Mono:wght@400;600"
  },
  "seo": {
   "titulo": {
@@ -20,8 +17,8 @@
    "en": "Free blockchain course, no coding · Centipede.chain"
   },
   "desc": {
-   "pt": "Curso grátis para entender blockchain sem programar e sem investir, jogando: 10 mundos sobre registros, hash, blocos, cópias, consenso, chaves, criptomoedas, contratos inteligentes, casos reais e quando não usar blockchain. Em breve, em português e inglês.",
-   "en": "Free course to understand blockchain with no coding and no investing, played as a game: 10 worlds on ledgers, hashes, blocks, copies, consensus, keys, cryptocurrencies, smart contracts, real cases and when not to use blockchain. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis para entender blockchain sem programar e sem investir, jogando: 10 mundos sobre registros, hash, blocos, cópias, consenso, chaves, criptomoedas, contratos inteligentes, casos reais e quando não usar blockchain. Em português e inglês, com certificado.",
+   "en": "Free course to understand blockchain with no coding and no investing, played as a game: 10 worlds on ledgers, hashes, blocks, copies, consensus, keys, cryptocurrencies, smart contracts, real cases and when not to use blockchain. In Portuguese and English, with a certificate."
   },
   "ensina": [
    "blockchain",
@@ -512,15 +509,20 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz os mundos 1 a 5: livro, impressão digital, blocos, cópias e consenso, todos num tabuleiro simulado.",
-   "en": "The first slice brings worlds 1 to 5: ledger, fingerprint, blocks, copies and consensus, all on a simulated board."
+   "pt": "Quarenta lições e dez desafios, do livro de registros ao veredito. Tudo roda no navegador, num tabuleiro simulado: nenhuma moeda, carteira ou chave de verdade.",
+   "en": "Forty lessons and ten challenges, from the ledger to the verdict. It all runs in your browser, on a simulated board: no real coins, wallets or keys."
   },
   "mundos": [
    "Ledger",
    "Fingerprint",
    "Blocks",
    "Copies",
-   "Agreement"
+   "Agreement",
+   "Keys",
+   "Coins",
+   "Contracts",
+   "Cases",
+   "Verdict"
   ]
  },
  "principios_titulo": {
