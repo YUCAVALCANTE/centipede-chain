@@ -31,4 +31,11 @@ test('o parecer final aceita mais de uma recomendação e barra erro grave', () 
   assert.equal(avaliarParecer(d, bom).total, 100);
   assert.equal(avaliarParecer(d, { ...bom, guarda: ['leit', 'cpf'] }).passou, false);
   assert.equal(avaliarParecer(d, { ...bom, risco: ['zero'] }).passou, false);
+  // nota alta não salva parecer sem comparação ou sem motivo ligado ao caso
+  const perm = { rec: ['perm'], quem: ['cada'], guarda: ['leit', 'impr'], risco: ['med', 'acesso'], comp: ['outra'], just: ['nenhuma'] };
+  assert.equal(avaliarParecer(d, perm).passou, true);
+  assert.equal(avaliarParecer(d, { ...perm, comp: ['nada'] }).passou, false);
+  assert.ok(avaliarParecer(d, { ...perm, just: ['moderno'] }).total >= d.minimo);
+  assert.equal(avaliarParecer(d, { ...perm, just: ['moderno'] }).passou, false);
+  assert.equal(avaliarParecer(d, { ...perm, comp: ['nada'], just: ['moderno'] }).passou, false);
 });

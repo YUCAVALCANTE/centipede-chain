@@ -69,7 +69,7 @@ LICOES = [
                    ("Rede, cadastro e lacre: três usos diferentes do mesmo conjunto de ideias.", "Network, register and seal: three different uses of the same set of ideas.")),
               num(("A pesquisa TIC Governo Eletrônico mostrou que o uso de blockchain em órgãos federais e estaduais passou de 13% em 2021 para 18% em 2025. Quantos pontos percentuais subiu?", "Brazil's TIC Government survey found that blockchain use in federal and state bodies went from 13% in 2021 to 18% in 2025. By how many percentage points did it rise?"),
                   5, [("É uma subtração.", "It's a subtraction."), ("18 menos 13.", "18 minus 13."), ("Num caso parecido: de 20% para 26% são 6 pontos.", "In a similar case: from 20% to 26% is 6 points.")],
-                  ("5 pontos em quatro anos. Cresceu, e mais de 80% ainda não usam. Os dois lados são verdade. (Cetic.br, 2025)", "5 points in four years. It grew, and over 80% still don't use it. Both sides are true. (Cetic.br, 2025)"),
+                  ("5 pontos em quatro anos. Cresceu, e 78% disseram não usar. Os dois lados são verdade. (Cetic.br, 2025)", "5 points in four years. It grew, and 78% said they don't use it. Both sides are true. (Cetic.br, 2025)"),
                   erros=[(31, "Você somou. A pergunta é quanto subiu.", "You added. The question is how much it rose."), (38, "Esse é o crescimento relativo, em por cento. Aqui são pontos.", "That's the relative growth, in per cent. Here it's points.")],
                   unidade=("pontos", "points"), quem="caco"),
               esc(("A Estônia guarda só as impressões, e não os prontuários de saúde. Por que essa escolha é boa?", "Estonia stores only fingerprints, not the health records. Why is that a good choice?"), [
@@ -90,8 +90,8 @@ LICOES = [
                      "**TradeLens**, by Maersk and IBM, wanted a network for shipping documents worldwide. On **29 Nov 2022** it announced its end: the technology existed, but **full industry collaboration was missing**. Rivals didn't want a competitor's network. _Source: Maersk._",
                      ("A rede do concorrente", "The competitor's network"),
                      termo=("Efeito de rede", "Network effect", "Um serviço que só vale a pena quando muita gente já está nele.", "A service that is only worthwhile when many people are already on it.")),
-              cartao("A **bolsa da Austrália** (ASX) tentou trocar o sistema CHESS por um com blockchain. Cancelou em **novembro de 2022**, com perdas perto de **250 milhões de dólares australianos**. O substituto que entrou no ar em 2026 é um sistema comum. _Fonte: iTnews, 2022 a 2026._",
-                     "The **Australian stock exchange** (ASX) tried to replace its CHESS system with a blockchain one. It cancelled in **November 2022**, with losses of around **250 million Australian dollars**. The replacement that went live in 2026 is a conventional system. _Source: iTnews, 2022 to 2026._",
+              cartao("A **bolsa da Austrália** (ASX) tentou trocar o sistema CHESS por um com blockchain. Cancelou em **novembro de 2022**, com perdas perto de **250 milhões de dólares australianos**. A primeira parte do substituto, um sistema comum, entrou no ar em **abril de 2026**; o resto está previsto para 2029. _Fontes: iTnews, 2022, e IT Brief, abr. 2026._",
+                     "The **Australian stock exchange** (ASX) tried to replace its CHESS system with a blockchain one. It cancelled in **November 2022**, with losses of around **250 million Australian dollars**. The first part of the replacement, a conventional system, went live in **April 2026**; the rest is planned for 2029. _Sources: iTnews, 2022, and IT Brief, Apr 2026._",
                      ("O sistema que já funcionava", "The system that already worked"), quem="ouri"),
           ],
           [
@@ -99,7 +99,7 @@ LICOES = [
                    classificar([("trade", "TradeLens", "TradeLens"), ("asx", "Bolsa da Austrália", "Australian exchange")], [
                        ("Os concorrentes não quiseram entrar na rede", "Competitors didn't want to join the network", "trade", "A rede era de uma das empresas do setor.", "The network belonged to one of the industry's companies."),
                        ("Um dono só trocando o próprio sistema, que já funcionava", "A single owner replacing its own system, which already worked", "asx", "Com um dono só, a blockchain resolvia pouco e custava muito.", "With a single owner, blockchain solved little and cost a lot."),
-                       ("Terminou com um sistema comum no lugar", "Ended with a conventional system instead", "asx", "O substituto entrou no ar em 2026.", "The replacement went live in 2026."),
+                       ("Terminou com um sistema comum no lugar", "Ended with a conventional system instead", "asx", "A primeira parte do substituto entrou no ar em abril de 2026.", "The first part of the replacement went live in April 2026."),
                        ("A tecnologia funcionava; a adesão, não", "The technology worked; adoption didn't", "trade", "Foi o motivo dado no anúncio do fim.", "That was the reason given in the closing announcement.")]),
                    [("Um era uma rede entre rivais; o outro, um sistema de uma empresa só.", "One was a network among rivals; the other, one company's system."), ("Adesão é problema de quem precisa dos outros.", "Adoption is a problem for those who need others."), ("Um jantar cooperativo falha se ninguém vem. Uma reforma falha se a casa já era boa.", "A potluck fails if nobody comes. A renovation fails if the house was already fine.")],
                    ("Um naufrágio por falta de adesão, outro por falta de necessidade.", "One sank for lack of adoption, the other for lack of need.")),
