@@ -1,0 +1,45 @@
+/* Centipede.chain · páginas de aula e 404: a mesma parede de azulejos do jogo, em formato de leitura. */
+@font-face { font-family: Playfair; src: url(../fontes/playfair-display-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Playfair; src: url(../fontes/playfair-display-latin-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: Fonte; src: url(../fontes/source-sans-3-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Fonte; src: url(../fontes/source-sans-3-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --esmalte: #f5f4ee; --cobalto: #1d4a9c; --fundo: #0e2a66; --tinta: #14213d; --tinta2: #3b4a68; --barro: #a3472a; }
+* { box-sizing: border-box; }
+html { font: 400 19px/1.6 Fonte, "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: var(--tinta); background: var(--esmalte); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--esmalte) url(../img/arte/parede.webp) 50% 0 / 288px; }
+h1, h2, h3 { font-family: Playfair, Georgia, serif; color: var(--fundo); line-height: 1.18; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); margin: .2em 0 .4em; overflow-wrap: break-word; }
+h2 { font-size: 1.6rem; margin: 2.2em 0 .5em; } h3 { font-size: 1.2rem; margin: 1.4em 0 .3em; }
+p { margin: 0 0 1em; } a { color: var(--cobalto); text-underline-offset: .18em; } img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--fundo); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.pular { position: absolute; left: -999px; } .pular:focus { left: 8px; top: 8px; z-index: 9; background: #fff; padding: .7em 1em; }
+.topo { position: relative; background: var(--esmalte); padding-bottom: 14px; }
+.topo::after { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: url(../img/arte/friso.webp) 50% 0 / auto 100%; }
+.topo-in { width: min(1100px, 100% - 2rem); margin: auto; min-height: 62px; display: flex; align-items: center; gap: 1rem; }
+.topo a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; color: var(--fundo); white-space: pre; }
+.marca { font-family: Playfair, Georgia, serif; font-size: 1.15rem; } .marca i { color: var(--cobalto); }
+.topo .b-jogar { margin-left: auto; text-decoration: underline; }
+.cena { width: 100%; height: clamp(170px, 34vw, 440px); object-fit: cover; }
+.folha { width: min(800px, 100% - 1rem); margin: -3rem auto 3rem; position: relative; background: var(--esmalte); border: 34px solid transparent; border-image: url(../img/arte/cercadura.webp) 96 fill / 34px / 0 round; padding: .6rem 1.2rem 1.4rem; }
+.trilha, .rotulo { font-size: .92rem; color: var(--tinta2); } .trilha a { display: inline-block; padding: .25em 0; } .rotulo { font-weight: 700; color: var(--cobalto); margin: 0; }
+.lead { font-size: 1.15rem; }
+.cta { display: inline-flex; align-items: center; min-height: 50px; padding: .5em 1.2em; margin: 0 .4rem .5rem 0; font-weight: 700; line-height: 1.25; text-decoration: none; color: #fff; background: var(--cobalto) url(../img/arte/vidrado.webp) center / cover; box-shadow: inset 0 0 0 2px #0e2a66, inset 0 0 0 4px #ffffff40, 0 2px 0 #0e2a6666; border-radius: 5px 7px 6px 8px; }
+.cta:hover { background-image: url(../img/arte/vidrado-escuro.webp); background-color: var(--fundo); }
+.cta.fantasma { background: var(--esmalte); color: var(--fundo); box-shadow: inset 0 0 0 2px var(--cobalto); }
+.termos { margin: 0; } .termo { border-left: 5px solid var(--cobalto); padding-left: 1rem; margin-bottom: 1rem; } dt { font-weight: 700; } dd { margin: 0; } dd p { margin: 0; }
+.conclusao { font-weight: 700; color: var(--fundo); }
+.fonte { display: block; color: var(--tinta2); font-size: .88rem; }
+.aviso { margin-top: 2rem; font-size: .92rem; color: var(--tinta2); }
+.regra { font: 700 1.2rem/1.45 Playfair, Georgia, serif; color: var(--fundo); }
+details { margin: 2rem 0; border-block: 2px solid var(--cobalto); padding: .4rem 0; } summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: .5em 0; } 
+.outras ol { padding-left: 1.4em; columns: 2; column-gap: 2rem; } .outras li { break-inside: avoid; } .outras li a, .outras li span { display: inline-block; padding: .3em 0; line-height: 1.3; }
+.outras [aria-current] { font-weight: 700; }
+.rodape { color: #fff; background: var(--fundo) url(../img/arte/vidrado-escuro.webp) center / cover; padding: 1.6rem 1rem; text-align: center; }
+.rodape a { color: #fff; display: inline-block; padding: .3em 0; } .rodape p { margin: 0 0 .4em; }
+.perdida { margin-top: 3rem; text-align: center; } .perdida img { margin: 1rem auto; }
+@media (max-width: 640px) {
+  html { font-size: 18px; } .vt { display: none; } .topo-in { width: calc(100% - 1.2rem); gap: .3rem; }
+  .marca { font-size: 1rem; } .marca img { display: none; } .topo .b-jogar { font-size: .94rem; }
+  .folha { border-width: 20px; border-image-width: 20px; padding: .4rem .5rem 1rem; margin-top: -1.5rem; } .outras ol { columns: 1; }
+}
+@media (max-width: 360px) { .marca { font-size: .92rem; } .topo-in { gap: 0; } .topo .b-jogar { font-size: .86rem; } }

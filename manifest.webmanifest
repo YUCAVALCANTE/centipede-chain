@@ -1,6 +1,8 @@
 {
   "name": "Centipede.chain · Code Fauna",
-  "short_name": "Centipede.chain",
+  "short_name": "Centipede",
+  "description": "Blockchain explicada, jogando e sem programar.",
+  "lang": "pt-BR",
   "start_url": "/centipede-chain/",
   "scope": "/centipede-chain/",
   "display": "standalone",
@@ -8,9 +10,14 @@
   "theme_color": "#f5f4ee",
   "icons": [
     {
-      "src": "img/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

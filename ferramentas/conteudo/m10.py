@@ -1,0 +1,212 @@
+"""Mundo 10 · Verdict: a Casa da Câmara."""
+from .base import *  # noqa: F401,F403
+
+NOS = {
+    "varios": {"pergunta": P("Várias partes precisam escrever no mesmo registro?", "Do several parties need to write to the same record?"), "sim": "dono", "nao": "comum"},
+    "dono": {"pergunta": P("Existe alguém que todas aceitam para guardar o livro?", "Is there someone they all accept to keep the book?"), "sim": "central", "nao": "conhecidas"},
+    "conhecidas": {"pergunta": P("As partes são conhecidas e podem combinar regras?", "Are the parties known, and can they agree on rules?"), "sim": "perm", "nao": "aberta"},
+    "comum": {"fim": "comum", "texto": P("Planilha ou banco de dados comum, com cópia de segurança.", "An ordinary spreadsheet or database, with a backup.")},
+    "central": {"fim": "central", "texto": P("Registro central, com auditoria de fora.", "A central record, with an outside audit.")},
+    "perm": {"fim": "perm", "texto": P("Rede permissionada pode valer a pena. Compare custos antes.", "A permissioned network may be worthwhile. Compare costs first.")},
+    "aberta": {"fim": "aberta", "texto": P("Rede aberta é candidata. Olhe privacidade, taxas e golpes.", "An open network is a candidate. Look at privacy, fees and scams.")},
+}
+
+LICOES = [
+    licao("precisa-de-blockchain", 7, "ouri", ("Precisa mesmo de blockchain?", "Do you really need blockchain?"),
+          "quando-usar-blockchain", ("Quando usar blockchain: as três perguntas que decidem", "When to use blockchain: the three questions that decide"),
+          ("Três perguntas em ordem para decidir se um caso pede planilha, banco de dados auditado, rede permissionada ou rede aberta.",
+           "Three questions in order to decide whether a case calls for a spreadsheet, an audited database, a permissioned network or an open one."),
+          [
+              cartao("A Câmara não pergunta “blockchain é boa?”. Ela pergunta, nesta ordem: **várias partes escrevem? Há um guardião aceito? As partes são conhecidas?** A ordem importa.",
+                     "The Council doesn't ask “is blockchain good?”. It asks, in this order: **do several parties write? Is there an accepted keeper? Are the parties known?** The order matters.",
+                     ("Três perguntas, nesta ordem", "Three questions, in this order"),
+                     termo=("Árvore de decisão", "Decision tree", "Perguntas em ordem em que cada resposta leva à próxima ou a uma conclusão.", "Questions in order where each answer leads to the next or to a conclusion.")),
+              cartao("Repare: em **dois** dos quatro finais a resposta é um sistema comum. Dizer “não precisa” é um bom resultado. Economiza anos.",
+                     "Notice: in **two** of the four endings the answer is an ordinary system. Saying “not needed” is a good result. It saves years.",
+                     ("“Não” também é resposta", "“No” is an answer too"), quem="caco"),
+          ],
+          [
+              banc(("Passe quatro pedidos pela árvore da Câmara.", "Run four requests through the Council's tree."),
+                   {"tipo": "arvore", "raiz": "varios", "nos": NOS, "casos": [
+                       {"texto": P("A padaria quer controlar os próprios fiados.", "The bakery wants to track its own tabs."), "respostas": {"varios": {"certa": False, "fb": P("Só a padaria escreve.", "Only the bakery writes.")}}, "fim": "comum", "fb": P("Um caderno com cópia já resolve.", "A notebook with a copy is enough.")},
+                       {"texto": P("Trinta escolas registram diplomas, e todas aceitam a Secretaria como guardiã.", "Thirty schools record diplomas, and they all accept the Education Office as keeper."), "respostas": {"varios": {"certa": True, "fb": P("São trinta escolas escrevendo.", "Thirty schools are writing.")}, "dono": {"certa": True, "fb": P("O texto diz que todas aceitam a Secretaria.", "The text says they all accept the Office.")}}, "fim": "central", "fb": P("Com guardiã aceita, o central é mais barato e simples.", "With an accepted keeper, central is cheaper and simpler.")},
+                       {"texto": P("Cinco cooperativas rivais dividem um armazém e recusam qualquer guardião.", "Five rival cooperatives share a warehouse and refuse any keeper."), "respostas": {"varios": {"certa": True, "fb": P("As cinco escrevem.", "All five write.")}, "dono": {"certa": False, "fb": P("Elas recusam qualquer guardião.", "They refuse any keeper.")}, "conhecidas": {"certa": True, "fb": P("São cinco, com nome e endereço.", "There are five, with names and addresses.")}}, "fim": "perm", "fb": P("É o caso clássico de rede com portaria.", "It's the classic case for a gated network.")},
+                       {"texto": P("Pessoas de qualquer país, sem se conhecer, querem trocar valores sem um guardião.", "People from any country, who don't know each other, want to exchange value with no keeper."), "respostas": {"varios": {"certa": True, "fb": P("Qualquer pessoa pode escrever.", "Anyone can write.")}, "dono": {"certa": False, "fb": P("Elas não querem guardião.", "They don't want a keeper.")}, "conhecidas": {"certa": False, "fb": P("Elas não se conhecem.", "They don't know each other.")}}, "fim": "aberta", "fb": P("É o problema para o qual as redes abertas nasceram, com todos os riscos da Feira.", "It's the problem open networks were born for, with all the risks of the Market.")}]},
+                   [("Leia só o que o caso diz.", "Read only what the case says."), ("“Aceitam” e “recusam” respondem à segunda pergunta.", "“Accept” and “refuse” answer the second question."), ("Condomínio: vários moradores escrevem, e todos aceitam o síndico. Fim: central, com conselho fiscal.", "Housing estate: many residents write, and all accept the manager. Ending: central, with an audit committee.")],
+                   ("Quatro casos, quatro respostas diferentes. Só um pedia rede aberta.", "Four cases, four different answers. Only one called for an open network.")),
+              esc(("Por que “há um guardião aceito?” vem antes de “que tecnologia usar?”", "Why does “is there an accepted keeper?” come before “which technology?”"), [
+                  op("Porque um guardião aceito dispensa o consenso caro.", "Because an accepted keeper makes costly consensus unnecessary.", True, "O consenso existe para fazer o papel do guardião.", "Consensus exists to do the keeper's job."),
+                  op("Porque é mais fácil de responder.", "Because it's easier to answer.", False, "Às vezes é a pergunta mais difícil da mesa.", "Sometimes it's the hardest question at the table."),
+                  op("Por educação.", "Out of politeness.", False, "É uma questão de custo, não de cortesia.", "It's a matter of cost, not courtesy.")],
+                  [("Para que serve o consenso?", "What is consensus for?"), ("Ele substitui o dono do livro.", "It replaces the book's owner."), ("Se já há um motorista em quem todos confiam, não se vota a cada curva.", "If there's already a driver everyone trusts, nobody votes at every bend.")],
+                  ("Cada pergunta respondida cedo poupa uma obra cara depois.", "Every question answered early saves an expensive project later.")),
+              esc(("Mudou um detalhe: as trinta escolas **deixaram** de aceitar a Secretaria. O que acontece com a resposta?", "One detail changed: the thirty schools **no longer** accept the Education Office. What happens to the answer?"), [
+                  op("Continua central.", "It stays central.", False, "Sem guardiã aceita, a segunda resposta vira “não”.", "Without an accepted keeper, the second answer becomes “no”."),
+                  op("Vira rede aberta na hora.", "It becomes an open network at once.", False, "Antes vem a terceira pergunta: elas são conhecidas?", "The third question comes first: are they known?"),
+                  op("Pode virar rede permissionada, porque as escolas são conhecidas.", "It may become a permissioned network, because the schools are known.", True, "Ou uma nova guardiã que todas aceitem. As duas saídas merecem comparação.", "Or a new keeper they all accept. Both ways out deserve comparing.")],
+                  [("Volte à segunda pergunta e siga o outro galho.", "Go back to the second question and take the other branch."), ("Trinta escolas têm nome e endereço?", "Do thirty schools have names and addresses?"), ("O síndico perdeu a confiança: ou se elege outro, ou os moradores dividem a tarefa.", "The manager lost everyone's trust: either elect another or the residents share the job.")],
+                  ("A resposta depende da situação, e situações mudam. Guarde o porquê, não só a conclusão.", "The answer depends on the situation, and situations change. Keep the why, not just the conclusion."), quem="centipede"),
+          ],
+          ("Pergunte em ordem: **várias partes escrevem? há guardião aceito? são conhecidas?** “Não precisa” é boa resposta.", "Ask in order: **do several parties write? is there an accepted keeper? are they known?** “Not needed” is a good answer.")),
+
+    licao("alternativas", 6, "caco", ("As alternativas na mesa", "The alternatives on the table"),
+          "alternativas-a-blockchain", ("Alternativas à blockchain: banco de dados, auditoria e assinatura", "Alternatives to blockchain: database, audit and signature"),
+          ("Banco de dados auditado, assinatura digital, impressão publicada: ferramentas simples que resolvem boa parte dos casos.",
+           "Audited database, digital signature, published fingerprint: simple tools that solve many cases."),
+          [
+              cartao("As peças que você aprendeu **funcionam separadas**. Quer provar que um documento não mudou? Publique a **impressão**. Quer provar quem assinou? **Assinatura digital**. Nenhuma das duas exige corrente.",
+                     "The pieces you learned **work on their own**. Want to prove a document hasn't changed? Publish its **fingerprint**. Want to prove who signed? **Digital signature**. Neither needs a chain.",
+                     ("Dá para usar só uma peça", "You can use just one piece"),
+                     termo=("Banco de dados auditado", "Audited database", "Um registro central em que cada mudança fica anotada e alguém de fora confere.", "A central record where every change is logged and an outsider checks it.")),
+              cartao("Compare sempre com a **melhor** alternativa, não com a pior. “Blockchain é melhor que papel molhado” não diz nada.",
+                     "Always compare with the **best** alternative, not the worst. “Blockchain is better than wet paper” says nothing.",
+                     ("Compare com o melhor", "Compare with the best"), quem="ouri"),
+          ],
+          [
+              banc(("Que ferramenta simples resolve cada pedido?", "Which simple tool solves each request?"),
+                   classificar([("imp", "Publicar a impressão", "Publish the fingerprint"), ("ass", "Assinatura digital", "Digital signature"), ("aud", "Banco de dados auditado", "Audited database")], [
+                       ("Mostrar que o edital não mudou depois de publicado", "Show the notice hasn't changed since it was published", "imp", "Basta qualquer um comparar.", "Anyone only needs to compare."),
+                       ("Uma empresa conferir se o diploma saiu mesmo da escola", "A company checking that a diploma really came from the school", "ass", "A chave pública da escola confere o selo.", "The school's public key checks the seal."),
+                       ("Controlar o estoque de um hospital, com histórico de quem mexeu", "Track a hospital's stock, with a history of who changed it", "aud", "Um dono, muitas mudanças, alguém confere.", "One owner, many changes, someone checks."),
+                       ("O prefeito provar que foi ele quem aprovou a obra", "The mayor proving he was the one who approved the works", "ass", "É sobre autoria.", "It's about authorship.")]),
+                   [("Mudou? Quem fez? Como está agora?", "Did it change? Who did it? What's the state now?"), ("“Mudou?” é impressão; “quem?” é assinatura; “como está?” é banco de dados.", "“Did it change?” is a fingerprint; “who?” is a signature; “what's the state?” is a database."), ("Lacre, rubrica e livro-caixa: três coisas antigas, três perguntas diferentes.", "Seal, initials and cash book: three old things, three different questions.")],
+                   ("Quatro pedidos resolvidos sem nenhuma corrente.", "Four requests solved without any chain.")),
+              esc(("Um fornecedor compara: “nossa blockchain é mais segura que a planilha sem senha que vocês usam”. Qual é a resposta certa?", "A supplier compares: “our blockchain is safer than the password-free spreadsheet you use”. What's the right answer?"), [
+                  op("“Fechado, onde assino?”", "“Done, where do I sign?”", False, "Ele comparou com a pior opção da sala.", "He compared with the worst option in the room."),
+                  op("“E em relação a um banco de dados com senha, histórico e auditoria?”", "“And compared with a database with passwords, history and audits?”", True, "A comparação justa é com a melhor alternativa simples.", "The fair comparison is with the best simple alternative."),
+                  op("“Planilha é para sempre.”", "“Spreadsheets forever.”", False, "A planilha sem senha é mesmo um problema. O remédio é que se discute.", "The password-free spreadsheet really is a problem. The cure is what's up for debate.")],
+                  [("Com o que ele comparou?", "What did he compare it with?"), ("Que solução comum resolveria o mesmo problema?", "Which ordinary solution would fix the same problem?"), ("“Meu carro é mais rápido que andar a pé.” E que o ônibus?", "“My car is faster than walking.” And than the bus?")],
+                  ("A pergunta honesta é: o que a blockchain faz aqui que a melhor alternativa não faz?", "The honest question is: what does blockchain do here that the best alternative doesn't?"), quem="ouri"),
+              esc(("Uma associação quer que o resultado de cada votação não possa ser mudado em segredo. Qual é o caminho mais simples?", "An association wants the result of each vote to be impossible to change in secret. What's the simplest way?"), [
+                  op("Criar uma moeda da associação.", "Create an association coin.", False, "Moeda não tem relação com o pedido.", "A coin has nothing to do with the request."),
+                  op("Uma rede com prova de trabalho.", "A proof-of-work network.", False, "Funciona, gastando energia para guardar atas.", "It works, burning energy to keep minutes."),
+                  op("Mandar a impressão da ata assinada a todos os sócios no mesmo dia.", "Send every member the fingerprint of the signed minutes on the same day.", True, "Cópias independentes de um sinal curto: simples e forte.", "Independent copies of a short mark: simple and strong.")],
+                  [("Quem precisa perceber a mudança?", "Who needs to notice the change?"), ("Se todos têm a impressão, ninguém troca a ata escondido.", "If everyone has the fingerprint, nobody swaps the minutes unseen."), ("Todos fotografam o placar final: ninguém muda o jogo no dia seguinte.", "Everyone photographs the final score: nobody changes the match the next day.")],
+                  ("Você acabou de usar as ideias da blockchain sem precisar de uma.", "You just used blockchain's ideas without needing one."), quem="centipede"),
+          ],
+          ("**Impressão, assinatura e auditoria** funcionam separadas. Compare com a **melhor** alternativa.", "**Fingerprint, signature and audit** work on their own. Compare with the **best** alternative.")),
+
+    licao("custos-e-riscos", 6, "centipede", ("Custos e riscos na balança", "Costs and risks on the scales"),
+          "custos-e-riscos-de-um-projeto-blockchain", ("Custos e riscos de um projeto de blockchain", "Costs and risks of a blockchain project"),
+          ("Dados errados, chaves perdidas, governança, privacidade e custo: monte a lista de riscos e o que fazer com cada um.",
+           "Wrong data, lost keys, governance, privacy and cost: build the list of risks and what to do about each."),
+          [
+              cartao("Toda proposta séria traz a lista do que **pode dar errado** e do que se fará. Proposta sem riscos não é segura: é incompleta.",
+                     "Every serious proposal brings a list of what **can go wrong** and what will be done. A proposal with no risks isn't safe: it's incomplete.",
+                     ("A lista do que pode dar errado", "The list of what can go wrong"),
+                     termo=("Mitigação", "Mitigation", "O que se faz para um risco acontecer menos ou doer menos.", "What you do so that a risk happens less often or hurts less.")),
+              cartao("Os riscos que mais voltam: **dado errado na entrada, chave perdida, ninguém entrar, briga de regras, dado pessoal exposto e custo** que ninguém somou.",
+                     "The risks that keep coming back: **wrong data going in, a lost key, nobody joining, fights over rules, exposed personal data and a cost** nobody added up.",
+                     ("Os seis de sempre", "The usual six"), quem="ouri"),
+          ],
+          [
+              banc(("Dê a cada risco a mitigação que combina.", "Give each risk the mitigation that fits."),
+                   classificar([("med", "Conferir na entrada", "Check at entry"), ("cha", "Dividir as chaves", "Split the keys"), ("gov", "Combinar as regras antes", "Agree the rules first"), ("pri", "Guardar só a impressão", "Store only the fingerprint")], [
+                       ("O medidor quebrado envia números falsos", "The broken meter sends false numbers", "med", "É preciso outra medida e inspeção.", "You need another measurement and an inspection."),
+                       ("A única pessoa com a chave adoeceu", "The only person with the key fell ill", "cha", "Duas de três pessoas evitam a porta trancada.", "Two out of three people avoid the locked door."),
+                       ("Dois participantes querem mudar a taxa e dois não", "Two participants want to change the fee and two don't", "gov", "O desempate precisava existir antes.", "The tie-breaker needed to exist beforehand."),
+                       ("O registro mostraria a doença dos pacientes", "The record would show patients' illnesses", "pri", "O prontuário fica fora, protegido.", "The health record stays outside, protected.")]),
+                   [("Entrada, chave, regra ou privacidade?", "Entry, key, rule or privacy?"), ("Cada risco apareceu num mundo: Olaria, Portão, Rua e Porto.", "Each risk appeared in a world: Tile Works, Gate, Row and Harbour."), ("Chuva pede guarda-chuva; ladrão pede fechadura. Trocar os dois não ajuda.", "Rain calls for an umbrella; a thief calls for a lock. Swapping them doesn't help.")],
+                   ("Risco com nome e mitigação vira tarefa. Risco escondido vira surpresa.", "A risk with a name and a mitigation becomes a task. A hidden risk becomes a surprise.")),
+              num(("Uma rede com 6 casas custa 15 moedas por mês **por casa**, mais 30 por mês para cuidar das regras. Quanto custa por mês?", "A network with 6 houses costs 15 coins a month **per house**, plus 30 a month for looking after the rules. What does it cost per month?"),
+                  120, [("Primeiro, todas as casas.", "First, all the houses."), ("6 × 15 = 90. Falta a governança.", "6 × 15 = 90. Governance is missing."), ("Num caso parecido: 4 casas a 10, mais 20, dá 60.", "In a similar case: 4 houses at 10, plus 20, is 60.")],
+                  ("6 × 15 + 30 = 120. Um banco de dados auditado de 50 moedas por mês seria mais barato: a rede precisa entregar algo que valha a diferença.", "6 × 15 + 30 = 120. An audited database at 50 coins a month would be cheaper: the network must deliver something worth the difference."),
+                  erros=[(90, "Faltou somar o cuidado com as regras.", "You forgot to add the cost of looking after the rules."), (45, "O preço é por casa, e são 6.", "The price is per house, and there are 6.")],
+                  unidade=("moedas", "coins"), quem="caco"),
+              esc(("A proposta diz: “riscos: nenhum, pois usamos blockchain”. O que fazer com ela?", "The proposal says: “risks: none, since we use blockchain”. What do you do with it?"), [
+                  op("Aprovar rápido.", "Approve it quickly.", False, "Proposta sem riscos esconde os riscos.", "A proposal with no risks is hiding them."),
+                  op("Queimar.", "Burn it.", False, "Talvez a ideia preste. Falta o trabalho de casa.", "The idea may be good. The homework is missing."),
+                  op("Devolver, pedindo os riscos e o que farão com cada um.", "Send it back, asking for the risks and what they'll do about each.", True, "Comece pelos seis de sempre.", "Start with the usual six.")],
+                  [("Existe projeto sem risco?", "Is there such a thing as a risk-free project?"), ("Lembre dos dois navios que afundaram.", "Remember the two ships that sank."), ("O médico que diz “não há nenhum risco” nesta cirurgia não leu a ficha.", "A doctor who says there's “no risk at all” in this operation hasn't read the file.")],
+                  ("“Nenhum risco” é, ele mesmo, um sinal de risco.", "“No risks” is itself a sign of risk."), quem="ouri"),
+          ],
+          ("Dê **nome e mitigação** a cada risco e some o **custo inteiro**. Proposta sem riscos é incompleta.", "Give every risk **a name and a mitigation** and add up the **whole cost**. A proposal with no risks is incomplete.")),
+
+    licao("defender-um-parecer", 6, "ouri", ("Defender um parecer", "Defending a verdict"),
+          "como-escrever-parecer-tecnico-blockchain", ("Como justificar a escolha de usar ou não usar blockchain", "How to justify using or not using blockchain"),
+          ("Recomendação, motivo ligado ao caso, alternativa comparada e o que faria mudar de ideia: a estrutura de um bom parecer.",
+           "Recommendation, a reason tied to the case, a compared alternative and what would change your mind: the structure of a good verdict."),
+          [
+              cartao("Um parecer é uma escolha **com motivos que o outro pode conferir**. Quatro partes: o que recomendo, por quê **neste caso**, com o que comparei e **o que me faria mudar de ideia**.",
+                     "A verdict is a choice **with reasons others can check**. Four parts: what I recommend, why **in this case**, what I compared it with and **what would change my mind**.",
+                     ("Quatro partes", "Four parts"),
+                     termo=("Parecer", "Verdict", "Recomendação escrita, com motivos, alternativas e limites, para alguém decidir.", "A written recommendation, with reasons, alternatives and limits, for someone to decide.")),
+              cartao("Duas pessoas podem dar pareceres **diferentes e bons** para o mesmo caso. Ruim é o parecer que serviria para qualquer caso, porque não olhou para nenhum.",
+                     "Two people can give **different and good** verdicts on the same case. A bad verdict is one that would suit any case, because it looked at none.",
+                     ("Mais de uma resposta boa", "More than one good answer"), quem="centipede"),
+          ],
+          [
+              banc(("Monte o parecer do armazém das cooperativas na ordem em que ele convence.", "Put the cooperatives' warehouse verdict in the order that convinces."),
+                   ordenar([
+                       ("Recomendo uma rede permissionada entre as cinco cooperativas.", "I recommend a permissioned network among the five cooperatives.", "Quem lê quer saber a recomendação primeiro.", "Readers want the recommendation first."),
+                       ("Motivo: as cinco escrevem no estoque e nenhuma aceita um guardião.", "Reason: all five write to the stock and none accepts a keeper.", "O motivo vem logo depois da recomendação.", "The reason comes right after the recommendation."),
+                       ("Comparei com um banco de dados auditado: é mais barato, mas exige um guardião.", "I compared it with an audited database: it's cheaper, but needs a keeper.", "A comparação mostra que você olhou o outro caminho.", "The comparison shows you looked at the other path."),
+                       ("Se elas aceitarem um auditor comum, eu mudaria para o banco de dados.", "If they accept a shared auditor, I would switch to the database.", "O que faria mudar de ideia fecha o parecer.", "What would change your mind closes the verdict.")], [2, 0, 3, 1]),
+                   [("Comece pela resposta.", "Start with the answer."), ("Recomendação, motivo, comparação, condição.", "Recommendation, reason, comparison, condition."), ("“Vamos de ônibus, porque chove. De bicicleta seria de graça. Se parar de chover, vamos de bicicleta.”", "“Let's take the bus, because it's raining. Cycling would be free. If the rain stops, let's cycle.”")],
+                   ("Quem lê só a primeira linha já sabe o que você acha. Quem lê tudo consegue discordar com motivos.", "Whoever reads only the first line knows what you think. Whoever reads it all can disagree with reasons.")),
+              esc(("Qual destes motivos é o mais forte?", "Which of these reasons is the strongest?"), [
+                  op("“Porque é a tecnologia do futuro.”", "“Because it's the technology of the future.”", False, "Serviria para qualquer caso: logo, não explica este.", "It would suit any case: so it doesn't explain this one."),
+                  op("“Porque as três vilas já recusaram dois guardiões.”", "“Because the three villages have already refused two keepers.”", True, "É um fato do caso, e dá para conferir.", "It's a fact of the case, and can be checked."),
+                  op("“Porque o vizinho está usando.”", "“Because the neighbour is using it.”", False, "O caso do vizinho pode ser outro.", "The neighbour's case may be different.")],
+                  [("Troque o caso: o motivo ainda serviria?", "Change the case: would the reason still work?"), ("Motivo bom fala das pessoas daquele caso.", "A good reason talks about the people in that case."), ("“Este remédio é bom” diz menos que “este remédio baixa a febre que você tem”.", "“This medicine is good” says less than “this medicine lowers the fever you have”.")],
+                  ("Motivo forte é fato do caso, não elogio à tecnologia.", "A strong reason is a fact of the case, not praise for the technology.")),
+              esc(("Por que escrever “o que me faria mudar de ideia”?", "Why write “what would change my mind”?"), [
+                  op("Para parecer indeciso.", "To look undecided.", False, "É o contrário: mostra que você sabe de que a escolha depende.", "It's the opposite: it shows you know what the choice depends on."),
+                  op("Para ninguém poder reclamar.", "So nobody can complain.", False, "Quem lê poderá discordar melhor ainda, e isso é bom.", "Readers will be able to disagree even better, and that's good."),
+                  op("Porque o caso pode mudar, e aí a resposta muda junto.", "Because the case may change, and then the answer changes too.", True, "A condição fica anotada para o futuro.", "The condition stays written for the future.")],
+                  [("O que aconteceu com as trinta escolas?", "What happened with the thirty schools?"), ("Um fato mudou e a resposta também.", "One fact changed and so did the answer."), ("“Se a febre passar de 39, volte.” O médico já deixou combinado.", "“If the fever goes over 39, come back.” The doctor has it agreed in advance.")],
+                  ("Um bom parecer envelhece bem, porque diz quando deixa de valer.", "A good verdict ages well, because it says when it stops applying."), quem="caco"),
+          ],
+          ("Bom parecer: **recomendação, motivo do caso, alternativa comparada e o que mudaria a resposta**.", "A good verdict: **recommendation, a reason from the case, a compared alternative and what would change the answer**.")),
+
+    desafio("veredito-da-vila", 12, "ouri", ("O veredito da vila", "The village verdict"),
+            [
+                banc(("Antes do parecer, passe o caso pela árvore. Três vilas dividem um reservatório, e cada uma mede a própria água.", "Before the verdict, run the case through the tree. Three villages share a reservoir, and each measures its own water."),
+                     {"tipo": "arvore", "raiz": "varios", "nos": NOS, "casos": [
+                         {"texto": P("**Hoje:** as três vilas escrevem as leituras. Já recusaram dois guardiões, um de cada lado. Todas se conhecem.", "**Today:** the three villages write the readings. They have already refused two keepers, one from each side. They all know each other."), "respostas": {"varios": {"certa": True, "fb": P("As três escrevem.", "All three write.")}, "dono": {"certa": False, "fb": P("Já recusaram dois guardiões.", "They've already refused two keepers.")}, "conhecidas": {"certa": True, "fb": P("São três vilas vizinhas.", "They are three neighbouring villages.")}}, "fim": "perm", "fb": P("A árvore aponta para uma rede com portaria, por enquanto.", "The tree points to a gated network, for now.")},
+                         {"texto": P("**Novidade:** a Agência das Águas, de fora, se oferece para guardar o livro, e as três **aceitariam**, se puderem auditar.", "**News:** the Water Agency, from outside, offers to keep the book, and all three **would accept**, if they can audit it."), "respostas": {"varios": {"certa": True, "fb": P("Continuam escrevendo as três.", "All three still write.")}, "dono": {"certa": True, "fb": P("Agora existe alguém que as três aceitam.", "Now there's someone all three accept.")}}, "fim": "central", "fb": P("Um fato novo, outra resposta possível. A decisão é sua.", "A new fact, another possible answer. The decision is yours.")}]},
+                     [("Responda pelo que cada caso diz.", "Answer by what each case says."), ("“Recusaram” e “aceitariam” mudam a segunda resposta.", "“Refused” and “would accept” change the second answer."), ("Mesmo jogo, juiz novo que os dois times aceitam: não é mais preciso votar cada lance.", "Same match, a new referee both teams accept: no need to vote on every play.")],
+                     ("Há dois caminhos defensáveis. O parecer vai mostrar qual você sustenta melhor.", "There are two defensible paths. The verdict will show which one you support better.")),
+                banc(("Escreva o parecer da Câmara. Há mais de uma resposta boa: o que conta é a coerência.", "Write the Council's verdict. There is more than one good answer: what counts is consistency."),
+                     {"tipo": "parecer", "minimo": 75,
+                      "caso": P("Três vilas dividem o reservatório e cada uma mede a própria água. Já recusaram dois guardiões locais. A **Agência das Águas**, de fora, aceitaria guardar o livro, e as vilas concordariam se pudessem auditar. O consumo de cada família é dado pessoal.", "Three villages share the reservoir and each measures its own water. They have refused two local keepers. The outside **Water Agency** would keep the book, and the villages would agree if they could audit it. Each family's consumption is personal data."),
+                      "criterios": [{"id": "conf", "nome": P("Confiança e participantes", "Trust and participants"), "max": 25}, {"id": "reg", "nome": P("Registros, consenso e limites", "Records, consensus and limits"), "max": 30}, {"id": "alt", "nome": P("Alternativas e riscos", "Alternatives and risks"), "max": 25}, {"id": "just", "nome": P("Justificativa", "Reasoning"), "max": 20}],
+                      "partes": [
+                          {"id": "rec", "titulo": P("O que você recomenda?", "What do you recommend?"), "opcoes": [
+                              {"id": "aberta", "texto": P("Uma rede aberta, com prova de trabalho", "An open network, with proof of work"), "pontos": {"conf": 0}, "nota": P("São três vilas conhecidas: gastar energia para provar quem são não ajuda, e o mundo todo leria o consumo.", "They are three known villages: burning energy to prove who they are doesn't help, and the whole world would read the consumption.")},
+                              {"id": "central", "texto": P("Um banco de dados da Agência das Águas, com auditoria das vilas", "A Water Agency database, audited by the villages"), "pontos": {"conf": 10, "reg": 5}},
+                              {"id": "perm", "texto": P("Uma rede permissionada entre as três vilas", "A permissioned network among the three villages"), "pontos": {"conf": 10, "reg": 5}}]},
+                          {"id": "quem", "titulo": P("Quem escreve e quem confere?", "Who writes and who checks?"), "opcoes": [
+                              {"id": "rica", "texto": P("A vila mais rica escreve, as outras confiam", "The richest village writes, the others trust it"), "critico": P("As vilas já recusaram guardiões locais. Isso recria a briga.", "The villages have already refused local keepers. This recreates the fight.")},
+                              {"id": "cada", "texto": P("Cada vila escreve a própria leitura e as outras duas conferem", "Each village writes its own reading and the other two check it"), "pontos": {"conf": 15}, "por": {"central": {"pontos": {"conf": 10}, "nota": P("Funciona, mas diga também o que a Agência faz.", "It works, but also say what the Agency does.")}}},
+                              {"id": "agencia", "texto": P("As vilas enviam, a Agência guarda, e cada vila tem cópia de leitura para auditar", "The villages send, the Agency keeps, and each village has a read-only copy to audit"), "pontos": {"conf": 15}, "por": {"perm": {"pontos": {"conf": 5}, "nota": P("Se a Agência guarda tudo, a rede entre as vilas acrescenta pouco. Escolha um dos dois.", "If the Agency keeps it all, the network among the villages adds little. Choose one of the two.")}}}]},
+                          {"id": "guarda", "titulo": P("O que entra no registro?", "What goes in the record?"), "varias": 2, "opcoes": [
+                              {"id": "leit", "texto": P("A leitura total de cada vila, com data", "Each village's total reading, with the date"), "pontos": {"reg": 13}},
+                              {"id": "cpf", "texto": P("Nome e consumo de cada família, para dar transparência", "Each family's name and consumption, for transparency"), "critico": P("É dado pessoal num registro que não apaga. A soma por vila já resolve.", "That's personal data in a record that can't be erased. The total per village is enough.")},
+                              {"id": "impr", "texto": P("A impressão dos laudos dos medidores, guardados fora", "The fingerprint of the meter reports, stored outside"), "pontos": {"reg": 12}},
+                              {"id": "tudo", "texto": P("Tudo o que aparecer, decide-se depois", "Everything that comes up, to be decided later"), "pontos": {}, "nota": P("Num livro que só cresce, decide-se antes o que entra.", "In a book that only grows, you decide beforehand what goes in.")}]},
+                          {"id": "risco", "titulo": P("Quais são os riscos e o que fazer?", "What are the risks and what will you do?"), "varias": 2, "opcoes": [
+                              {"id": "zero", "texto": P("Nenhum: o registro garante que os números são verdadeiros", "None: the record guarantees the numbers are true"), "critico": P("Integridade não é verdade. Um medidor quebrado entra com número falso e bem guardado.", "Integrity is not truth. A broken meter puts in a false, well-kept number.")},
+                              {"id": "med", "texto": P("Medidor errado: inspeção e comparação com o nível do reservatório", "Faulty meter: inspection and comparison with the reservoir's level"), "pontos": {"alt": 10}},
+                              {"id": "acesso", "texto": P("Perda ou roubo de acesso: duas de três pessoas autorizam", "Lost or stolen access: two out of three people authorise"), "pontos": {"alt": 10}},
+                              {"id": "preco", "texto": P("A moeda da rede pode cair de preço", "The network's coin may fall in price"), "pontos": {}, "nota": P("Nenhuma das opções precisa de moeda. Procure riscos deste caso.", "None of the options needs a coin. Look for risks in this case.")}]},
+                          {"id": "comp", "titulo": P("Com o que você comparou?", "What did you compare it with?"), "opcoes": [
+                              {"id": "nada", "texto": P("Com nada: a escolha é óbvia", "With nothing: the choice is obvious"), "pontos": {}, "nota": P("Um parecer sem comparação não convence quem prefere o outro caminho.", "A verdict with no comparison won't convince those who prefer the other path.")},
+                              {"id": "papel", "texto": P("Com o caderno de papel de hoje", "With today's paper notebook"), "pontos": {"alt": 2}, "nota": P("Compare com a melhor alternativa, não com a pior.", "Compare with the best alternative, not the worst.")},
+                              {"id": "outra", "texto": P("Com a outra opção viável, e digo o que me faria mudar de ideia", "With the other viable option, and I say what would change my mind"), "pontos": {"alt": 5}}]},
+                          {"id": "just", "titulo": P("Qual é o motivo principal?", "What is the main reason?"), "opcoes": [
+                              {"id": "aceita", "texto": P("As três aceitam a Agência, se puderem auditar: o simples resolve", "All three accept the Agency, if they can audit: the simple option works"), "pontos": {"just": 20}, "por": {"perm": {"pontos": {"just": 5}, "nota": P("Esse motivo defende o banco de dados da Agência, não a rede.", "That reason supports the Agency's database, not the network.")}, "aberta": {"pontos": {"just": 5}}}},
+                              {"id": "moderno", "texto": P("É moderno e dá prestígio às vilas", "It's modern and gives the villages prestige"), "pontos": {}, "nota": P("Serviria para qualquer caso: logo, não explica este.", "It would suit any case: so it doesn't explain this one.")},
+                              {"id": "nenhuma", "texto": P("Nenhuma vila depende de um guardião, e a última impressão denuncia qualquer mudança", "No village depends on a keeper, and the last fingerprint reveals any change"), "pontos": {"just": 20}, "por": {"central": {"pontos": {"just": 5}, "nota": P("Esse motivo defende a rede entre as vilas, não a Agência.", "That reason supports the network among the villages, not the Agency.")}, "aberta": {"pontos": {"just": 8}}}}]}],
+                      "fb": P("A Câmara aprova o seu parecer. Outra pessoa poderia defender o caminho oposto com bons motivos, e tudo bem: a vila decide melhor quando os motivos estão na mesa.", "The Council approves your verdict. Someone else could defend the opposite path with good reasons, and that's fine: the village decides better when the reasons are on the table.")},
+                     [("Escolha uma recomendação e faça o resto combinar com ela.", "Choose a recommendation and make the rest match it."), ("Cuidado com dois erros graves: expor famílias e dizer que não há risco.", "Beware two serious mistakes: exposing families and claiming there's no risk."), ("Um caminho que passa: Agência guarda com auditoria; leituras por vila e impressão dos laudos; riscos do medidor e do acesso; comparado com a rede; motivo: as três aceitam a Agência.", "One path that passes: the Agency keeps it with audits; readings per village and report fingerprints; meter and access risks; compared with the network; reason: all three accept the Agency.")],
+                     ("Recomendação, motivo, alternativa e riscos: foi isso que você aprendeu a montar em dez lugares.", "Recommendation, reason, alternative and risks: that's what you learned to put together in ten places."), quem="centipede"),
+                esc(("Última pergunta da Câmara. Alguém da plateia grita: “então blockchain é boa ou ruim?”. Qual é a sua resposta?", "The Council's last question. Someone in the audience shouts: “so is blockchain good or bad?”. What's your answer?"), [
+                    op("“Boa: quem não usa fica para trás.”", "“Good: whoever doesn't use it falls behind.”", False, "O Pix discorda, com bilhões de pagamentos.", "Pix disagrees, with billions of payments."),
+                    op("“Ruim: é tudo golpe.”", "“Bad: it's all a scam.”", False, "Há golpes, e há órgãos públicos usando para compartilhar cadastro.", "There are scams, and there are public bodies using it to share registers."),
+                    op("“Depende: quem escreve, em quem confiam e o que custa?”", "“It depends: who writes, whom do they trust and what does it cost?”", True, "A resposta vem com perguntas que qualquer pessoa pode conferir.", "The answer comes with questions anyone can check.")],
+                    [("Pense em tudo o que mudou uma resposta neste mundo.", "Think of everything that changed an answer in this world."), ("As respostas prontas não olham o caso.", "Ready-made answers don't look at the case."), ("“Martelo é bom?” Para prego, sim. Para parafuso, não.", "“Is a hammer good?” For a nail, yes. For a screw, no.")],
+                    ("Você entrou na vila sem saber o que era um bloco e sai dela julgando casos. A parede está completa.", "You came to the village not knowing what a block was and leave it judging cases. The wall is complete."), quem="caco"),
+            ],
+            ("Blockchain não é boa nem ruim: **depende** de quem escreve, em quem se confia e quanto custa. Agora você sabe perguntar.", "Blockchain is neither good nor bad: **it depends** on who writes, whom they trust and what it costs. Now you know how to ask.")),
+]
