@@ -12,7 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/centipede-chain/"
 SUPABASE = "https://mssudkzjvzbbdnlwnxso.supabase.co"
-V = 3  # suba ao mudar o CSS
+V = 4  # suba ao mudar o CSS
 TITULO = "Curso de blockchain grátis, sem programar · Centipede.chain"
 DESC = ("Entenda blockchain jogando, sem programar e sem investir: registros, hash, blocos, consenso, chaves, Bitcoin, "
         "contratos inteligentes, casos reais como Pix e Drex e quando não usar. Grátis, com certificado.")

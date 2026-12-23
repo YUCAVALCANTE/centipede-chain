@@ -87,8 +87,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Bento está com bastante coisa.",
-       "en": "Bento has plenty of stuff."
+       "pt": "Bento está com bastante coisa guardada em casa.",
+       "en": "Bento has plenty of stuff stored at home."
       },
       "ok": false,
       "fb": {
@@ -109,8 +109,8 @@
      },
      {
       "texto": {
-       "pt": "Bento costuma ajudar Lina.",
-       "en": "Bento usually helps Lina."
+       "pt": "Bento costuma ajudar Lina com os cestos.",
+       "en": "Bento usually helps Lina with baskets."
       },
       "ok": false,
       "fb": {
@@ -443,8 +443,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que o extrato é falso até alguém conferir.",
-       "en": "That the statement is false until someone checks it."
+       "pt": "Que o extrato não vale nada até outra pessoa conferir.",
+       "en": "That the statement is worthless until someone else checks it."
       },
       "ok": false,
       "fb": {
@@ -454,8 +454,8 @@
      },
      {
       "texto": {
-       "pt": "Que não há como corrigir um erro.",
-       "en": "That a mistake can't be corrected."
+       "pt": "Que um erro, uma vez escrito, fica lá para sempre.",
+       "en": "That a mistake, once written, stays there forever."
       },
       "ok": false,
       "fb": {
@@ -515,8 +515,8 @@
      },
      {
       "texto": {
-       "pt": "Qual é o computador mais rápido?",
-       "en": "Which computer is the fastest?"
+       "pt": "Qual é o computador mais rápido para o livro?",
+       "en": "Which computer is the fastest for the book?"
       },
       "ok": false,
       "fb": {
@@ -526,8 +526,8 @@
      },
      {
       "texto": {
-       "pt": "Que blockchain está na moda?",
-       "en": "Which blockchain is in fashion?"
+       "pt": "Que blockchain está mais na moda hoje?",
+       "en": "Which blockchain is most in fashion today?"
       },
       "ok": false,
       "fb": {
@@ -780,8 +780,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Trocar o dono do livro.",
-       "en": "Replace the owner of the book."
+       "pt": "Trocar o dono do livro por outro mais dedicado.",
+       "en": "Replace the book's owner with a keener one."
       },
       "ok": false,
       "fb": {
@@ -791,8 +791,8 @@
      },
      {
       "texto": {
-       "pt": "Uma blockchain, porque nunca fecha.",
-       "en": "A blockchain, because it never closes."
+       "pt": "Uma blockchain entre as casas, porque nunca fecha.",
+       "en": "A blockchain among the houses, because it never closes."
       },
       "ok": false,
       "fb": {
@@ -1046,8 +1046,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nenhum: quanto mais dados, melhor.",
-       "en": "None: the more data, the better."
+       "pt": "Nenhum: quanto mais dados guardados, melhor.",
+       "en": "None: the more data it keeps, the better."
       },
       "ok": false,
       "fb": {
@@ -1057,8 +1057,8 @@
      },
      {
       "texto": {
-       "pt": "Pensar bem antes de anotar dados pessoais, porque não dá para voltar atrás.",
-       "en": "Think hard before writing personal data, because there's no going back."
+       "pt": "Pensar bem antes de anotar dados pessoais de alguém.",
+       "en": "Think hard before writing down anyone's personal data."
       },
       "ok": true,
       "fb": {
@@ -1068,8 +1068,8 @@
      },
      {
       "texto": {
-       "pt": "Rasgar as páginas antigas todo ano.",
-       "en": "Tear out the old pages every year."
+       "pt": "Rasgar as páginas mais antigas no fim de cada ano.",
+       "en": "Tear out the oldest pages at the end of every year."
       },
       "ok": false,
       "fb": {
@@ -1125,8 +1125,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Recibos mais bonitos.",
-       "en": "Prettier receipts."
+       "pt": "Recibos maiores e mais caprichados em cada casa.",
+       "en": "Bigger and neater receipts in every house."
       },
       "ok": false,
       "fb": {
@@ -1147,8 +1147,8 @@
      },
      {
       "texto": {
-       "pt": "Uma família mandar nas outras.",
-       "en": "One family bossing the others."
+       "pt": "Uma das famílias mandar nas contas das outras.",
+       "en": "One of the families running the others' accounts."
       },
       "ok": false,
       "fb": {
@@ -1679,8 +1679,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Abrir assim mesmo, deve ser detalhe.",
-       "en": "Open it anyway, it's probably nothing."
+       "pt": "Abrir assim mesmo: deve ser um detalhe da cópia.",
+       "en": "Open it anyway: it's probably just a quirk of the copy."
       },
       "ok": false,
       "fb": {
@@ -1690,8 +1690,8 @@
      },
      {
       "texto": {
-       "pt": "Mudar o nome do arquivo até bater.",
-       "en": "Rename the file until it matches."
+       "pt": "Mudar o nome do arquivo até as duas baterem.",
+       "en": "Rename the file until the two of them match."
       },
       "ok": false,
       "fb": {
@@ -1702,7 +1702,7 @@
      {
       "texto": {
        "pt": "Não abrir e baixar de novo do site oficial.",
-       "en": "Don't open it and download again from the official site."
+       "en": "Don't open it. Get it again from the official site."
       },
       "ok": true,
       "fb": {
@@ -1740,8 +1740,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A impressão estar anotada também em outros lugares, com outras pessoas.",
-       "en": "The fingerprint also being written down elsewhere, by other people."
+       "pt": "A impressão anotada também com outras pessoas.",
+       "en": "The fingerprint also written down by other people."
       },
       "ok": true,
       "fb": {
@@ -1751,8 +1751,8 @@
      },
      {
       "texto": {
-       "pt": "Um contrato com letra maior.",
-       "en": "A contract in bigger print."
+       "pt": "Um contrato escrito com letra bem maior e mais escura.",
+       "en": "A contract written in much bigger, darker letters."
       },
       "ok": false,
       "fb": {
@@ -1762,8 +1762,8 @@
      },
      {
       "texto": {
-       "pt": "Uma impressão mais bonita.",
-       "en": "A prettier fingerprint."
+       "pt": "Uma impressão mais bonita, de quatro cores.",
+       "en": "A prettier fingerprint, in four colours."
       },
       "ok": false,
       "fb": {
@@ -2031,8 +2031,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nada, é assim que funciona.",
-       "en": "Nothing, that's how it works."
+       "pt": "Nada: o hash embaralha, e a senha da pessoa desembaralha.",
+       "en": "Nothing: the hash scrambles it and your password unscrambles it."
       },
       "ok": false,
       "fb": {
@@ -2053,8 +2053,8 @@
      },
      {
       "texto": {
-       "pt": "Faltou dizer a cor do azulejo.",
-       "en": "It forgot to mention the tile's colour."
+       "pt": "Faltou dizer qual é o desenho do azulejo dos dados.",
+       "en": "It forgot to say which tile pattern the data has."
       },
       "ok": false,
       "fb": {
@@ -2244,8 +2244,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Qual blockchain ela usa?",
-       "en": "Which blockchain does it use?"
+       "pt": "Qual é a blockchain que essa empresa usa hoje?",
+       "en": "Which blockchain does this company use today?"
       },
       "ok": false,
       "fb": {
@@ -2255,8 +2255,8 @@
      },
      {
       "texto": {
-       "pt": "Quantos blocos tem?",
-       "en": "How many blocks does it have?"
+       "pt": "Quantos blocos já tem a corrente em que o café está?",
+       "en": "How many blocks are in the chain that holds the coffee?"
       },
       "ok": false,
       "fb": {
@@ -2305,8 +2305,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O valor já entrou errado, antes de a impressão ser tirada.",
-       "en": "The amount went in wrong before the fingerprint was taken."
+       "pt": "O valor já entrou errado, antes de tirarem a impressão.",
+       "en": "It went in wrong before the fingerprint was ever taken."
       },
       "ok": true,
       "fb": {
@@ -2316,8 +2316,8 @@
      },
      {
       "texto": {
-       "pt": "É impossível: se bate, está tudo certo.",
-       "en": "Impossible: if it matches, everything is right."
+       "pt": "É impossível: se a impressão bate, está tudo certo.",
+       "en": "Impossible: if the fingerprint matches, all is right."
       },
       "ok": false,
       "fb": {
@@ -2327,8 +2327,8 @@
      },
      {
       "texto": {
-       "pt": "A impressão se gastou com o tempo.",
-       "en": "The fingerprint wore out over time."
+       "pt": "A impressão se gastou com o tempo e o uso.",
+       "en": "The fingerprint wore out over time and use."
       },
       "ok": false,
       "fb": {
@@ -2439,8 +2439,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Tem razão, toda cópia com impressão vale.",
-       "en": "He's right, any copy with a fingerprint is valid."
+       "pt": "Tem razão: toda cópia que tem impressão é válida.",
+       "en": "He's right: any copy that has a fingerprint is valid."
       },
       "ok": false,
       "fb": {
@@ -2450,8 +2450,8 @@
      },
      {
       "texto": {
-       "pt": "Toda cópia tem impressão. A dele não é a da ata assinada.",
-       "en": "Every copy has a fingerprint. His isn't the one of the signed minutes."
+       "pt": "Toda cópia tem impressão; a dele não é a da ata.",
+       "en": "Every copy has one; his isn't the signed minutes'."
       },
       "ok": true,
       "fb": {
@@ -2461,8 +2461,8 @@
      },
      {
       "texto": {
-       "pt": "A impressão dele está feia.",
-       "en": "His fingerprint is ugly."
+       "pt": "A impressão dele é feia demais para ser de verdade.",
+       "en": "His fingerprint is too ugly to be a real one."
       },
       "ok": false,
       "fb": {
@@ -2500,8 +2500,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que sim, porque a impressão bate.",
-       "en": "Yes, because the fingerprint matches."
+       "pt": "Que sim, porque a impressão da ata bate.",
+       "en": "Yes, because the minutes' fingerprint matches."
       },
       "ok": false,
       "fb": {
@@ -2511,8 +2511,8 @@
      },
      {
       "texto": {
-       "pt": "Que não, porque alguém tentou trocar.",
-       "en": "No, because someone tried to swap it."
+       "pt": "Que não, porque alguém tentou trocar a ata.",
+       "en": "No, because someone tried to swap the minutes."
       },
       "ok": false,
       "fb": {
@@ -2522,8 +2522,8 @@
      },
      {
       "texto": {
-       "pt": "Nada. Para isso é preciso olhar recibos e a obra.",
-       "en": "Nothing. For that you need to look at receipts and the work."
+       "pt": "Nada: isso se vê nos recibos e na própria obra.",
+       "en": "Nothing: only receipts and the work can show that."
       },
       "ok": true,
       "fb": {
@@ -2700,8 +2700,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque ela precisa cobrir tudo: registros, número, hora e a impressão anterior.",
-       "en": "Because it has to cover everything: records, number, time and the previous fingerprint."
+       "pt": "Porque ela precisa cobrir a página inteira.",
+       "en": "Because it has to cover the whole page."
       },
       "ok": true,
       "fb": {
@@ -2711,8 +2711,8 @@
      },
      {
       "texto": {
-       "pt": "Porque assim ela fica maior.",
-       "en": "Because that makes it bigger."
+       "pt": "Porque assim a impressão fica maior e mais forte.",
+       "en": "Because that makes the fingerprint bigger and stronger."
       },
       "ok": false,
       "fb": {
@@ -2722,8 +2722,8 @@
      },
      {
       "texto": {
-       "pt": "Por costume, tanto faz a ordem.",
-       "en": "Out of habit, the order doesn't matter."
+       "pt": "Por costume: a ordem das contas tanto faz.",
+       "en": "Out of habit: the order makes no difference."
       },
       "ok": false,
       "fb": {
@@ -2935,8 +2935,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, os dois se apontam.",
-       "en": "Yes, they point at each other."
+       "pt": "Sim, cada um guarda a impressão do outro.",
+       "en": "Yes, each one keeps the other's fingerprint."
       },
       "ok": false,
       "fb": {
@@ -2996,8 +2996,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ele entra sem problema.",
-       "en": "It goes in with no trouble."
+       "pt": "Ele entra sem problema, se os registros forem bons.",
+       "en": "It goes in with no trouble, if its records are good."
       },
       "ok": false,
       "fb": {
@@ -3007,8 +3007,8 @@
      },
      {
       "texto": {
-       "pt": "Os números se ajustam sozinhos.",
-       "en": "The numbers adjust themselves."
+       "pt": "Os números e os elos se ajustam sozinhos.",
+       "en": "The numbers and the links adjust themselves."
       },
       "ok": false,
       "fb": {
@@ -3251,7 +3251,7 @@
      {
       "texto": {
        "pt": "Dá para mudar, mas a mudança aparece para quem conferir.",
-       "en": "It can be changed, but the change shows to anyone who checks."
+       "en": "It can be changed, but anyone who checks can see it."
       },
       "ok": true,
       "fb": {
@@ -3261,8 +3261,8 @@
      },
      {
       "texto": {
-       "pt": "Ninguém consegue mudar, nunca.",
-       "en": "Nobody can ever change it."
+       "pt": "Ninguém consegue mudar nada, nunca, nem com muito esforço.",
+       "en": "Nobody can ever change anything, however hard they try."
       },
       "ok": false,
       "fb": {
@@ -3272,8 +3272,8 @@
      },
      {
       "texto": {
-       "pt": "Qualquer um muda e ninguém vê.",
-       "en": "Anyone can change it and nobody sees."
+       "pt": "Qualquer um muda, e ninguém fica sabendo.",
+       "en": "Anyone can change it and nobody finds out."
       },
       "ok": false,
       "fb": {
@@ -3450,8 +3450,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Segurança total, porque há blocos.",
-       "en": "Total security, because there are blocks."
+       "pt": "Segurança total, porque os blocos estão encadeados.",
+       "en": "Total security, because the blocks are chained."
       },
       "ok": false,
       "fb": {
@@ -3461,8 +3461,8 @@
      },
      {
       "texto": {
-       "pt": "Pouco: a empresa pode refazer a corrente, e ninguém tem outra para comparar.",
-       "en": "Little: the company can redo the chain, and nobody has another to compare."
+       "pt": "Pouco: a empresa pode refazer a corrente sem ninguém ver.",
+       "en": "Little: the company can redo the chain, unseen."
       },
       "ok": true,
       "fb": {
@@ -3472,8 +3472,8 @@
      },
      {
       "texto": {
-       "pt": "Um computador mais rápido.",
-       "en": "A faster computer."
+       "pt": "Um sistema mais rápido que um banco de dados.",
+       "en": "A system that's faster than a database."
       },
       "ok": false,
       "fb": {
@@ -3511,8 +3511,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Blocos mais bonitos.",
-       "en": "Prettier blocks."
+       "pt": "Blocos mais bonitos, com desenho difícil de imitar.",
+       "en": "Prettier blocks, with a design that's hard to imitate."
       },
       "ok": false,
       "fb": {
@@ -3522,8 +3522,8 @@
      },
      {
       "texto": {
-       "pt": "Esconder os blocos de todos.",
-       "en": "Hiding the blocks from everyone."
+       "pt": "Esconder os blocos de todos os moradores.",
+       "en": "Hiding the blocks from all the villagers."
       },
       "ok": false,
       "fb": {
@@ -3533,8 +3533,8 @@
      },
      {
       "texto": {
-       "pt": "Muitas cópias em mãos diferentes e uma regra para decidir qual vale.",
-       "en": "Many copies in different hands and a rule to decide which one stands."
+       "pt": "Cópias em muitas mãos e uma regra para decidir qual vale.",
+       "en": "Many copies in different hands and a rule to break ties."
       },
       "ok": true,
       "fb": {
@@ -3644,8 +3644,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não. Ele trocou só o texto; a impressão escrita ficou a antiga, e os elos seguintes ainda encaixam nela.",
-       "en": "No. He only swapped the text; the old fingerprint stayed written, and the later links still fit it."
+       "pt": "Não: ele trocou o texto e deixou a impressão antiga.",
+       "en": "No: he swapped the text and left the old fingerprint."
       },
       "ok": true,
       "fb": {
@@ -3655,8 +3655,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, então ninguém mexeu.",
-       "en": "Yes, so nobody touched it."
+       "pt": "Sim: com os elos inteiros, ninguém mexeu em nada.",
+       "en": "Yes: with the links whole, nobody touched anything."
       },
       "ok": false,
       "fb": {
@@ -3666,8 +3666,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, e a culpa é do bloco 1.",
-       "en": "Yes, and block 1 is to blame."
+       "pt": "Sim: o problema só pode ter vindo do bloco 1, o primeiro.",
+       "en": "Yes: the trouble can only have come from block 1, the first."
       },
       "ok": false,
       "fb": {
@@ -3705,8 +3705,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Pintar o livro de azul.",
-       "en": "Paint the book blue."
+       "pt": "Pintar o livro de azul, com o brasão da vila na capa.",
+       "en": "Paint the book blue, with the village's crest on the cover."
       },
       "ok": false,
       "fb": {
@@ -3716,8 +3716,8 @@
      },
      {
       "texto": {
-       "pt": "Guardar o livro só com o chefe das comportas.",
-       "en": "Keep the book only with the gate chief."
+       "pt": "Guardar o livro só com o chefe das comportas, num cofre.",
+       "en": "Keep the only book with the gate chief, inside a locked safe."
       },
       "ok": false,
       "fb": {
@@ -3727,8 +3727,8 @@
      },
      {
       "texto": {
-       "pt": "Três vilas guardarem cópias e compararem a última impressão toda noite.",
-       "en": "Three villages keeping copies and comparing the last fingerprint every night."
+       "pt": "Três vilas com cópias, comparando a última impressão.",
+       "en": "Three villages with copies, comparing the last fingerprint."
       },
       "ok": true,
       "fb": {
@@ -3891,8 +3891,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ganha moedas todo dia.",
-       "en": "It earns coins every day."
+       "pt": "Ganha algumas moedas por dia de guarda.",
+       "en": "It earns a few coins for each day of storage."
       },
       "ok": false,
       "fb": {
@@ -3913,8 +3913,8 @@
      },
      {
       "texto": {
-       "pt": "Passa a mandar nas outras.",
-       "en": "It gets to boss the others."
+       "pt": "Passa a mandar nas outras casas da rua.",
+       "en": "It gets to boss the other houses in the street."
       },
       "ok": false,
       "fb": {
@@ -4176,8 +4176,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O registro foi apagado.",
-       "en": "The record was erased."
+       "pt": "O registro foi apagado por alguém.",
+       "en": "The record was erased by someone."
       },
       "ok": false,
       "fb": {
@@ -4401,8 +4401,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Uma rede com cem nós.",
-       "en": "A network with a hundred nodes."
+       "pt": "Uma rede com cem nós, cada um com o caderno inteiro.",
+       "en": "A network of a hundred nodes, each with the whole notebook."
       },
       "ok": false,
       "fb": {
@@ -4423,8 +4423,8 @@
      },
      {
       "texto": {
-       "pt": "Nada, papel não se perde.",
-       "en": "Nothing, paper doesn't get lost."
+       "pt": "Nada: caderno de papel não some assim.",
+       "en": "Nothing: paper notebooks don't just vanish."
       },
       "ok": false,
       "fb": {
@@ -4727,8 +4727,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Vai ficar lento.",
-       "en": "It'll be slow."
+       "pt": "A consulta ficaria lenta nos dias de muito movimento.",
+       "en": "Look-ups would get slow on the busiest days of the week."
       },
       "ok": false,
       "fb": {
@@ -4749,8 +4749,8 @@
      },
      {
       "texto": {
-       "pt": "As fichas ficariam sem número.",
-       "en": "The records would have no number."
+       "pt": "As fichas ficariam sem número de ordem.",
+       "en": "The records would have no serial number."
       },
       "ok": false,
       "fb": {
@@ -4788,8 +4788,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Blocos maiores.",
-       "en": "Bigger blocks."
+       "pt": "Blocos maiores, com espaço para as duas regras.",
+       "en": "Bigger blocks, with room for both of the rules."
       },
       "ok": false,
       "fb": {
@@ -4799,8 +4799,8 @@
      },
      {
       "texto": {
-       "pt": "Mais computadores.",
-       "en": "More computers."
+       "pt": "Mais computadores em cada empresa.",
+       "en": "More computers in each company."
       },
       "ok": false,
       "fb": {
@@ -4810,8 +4810,8 @@
      },
      {
       "texto": {
-       "pt": "Combinar antes como as regras mudam.",
-       "en": "Agreeing beforehand how rules change."
+       "pt": "Combinar antes, por escrito, como as regras mudam.",
+       "en": "Agreeing beforehand, on paper, how rules change."
       },
       "ok": true,
       "fb": {
@@ -4936,8 +4936,8 @@
      },
      {
       "texto": {
-       "pt": "Um erro ao copiar. O jeito é buscar o livro certo com as outras.",
-       "en": "A copying error. The way out is to fetch the right book from the others."
+       "pt": "Um erro ao copiar, sem ninguém ter querido mudar nada.",
+       "en": "A copying error, with nobody meaning any harm."
       },
       "ok": true,
       "fb": {
@@ -4998,8 +4998,8 @@
      },
      {
       "texto": {
-       "pt": "Precisam de setenta cópias.",
-       "en": "They need seventy copies."
+       "pt": "Precisam de setenta cópias, dez vezes mais que hoje.",
+       "en": "They need seventy copies, ten times more than today."
       },
       "ok": false,
       "fb": {
@@ -5209,8 +5209,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Não evita: isso só existe em blockchain.",
-       "en": "It doesn't: that only exists on a blockchain."
+       "pt": "Não evita: essa proteção só existe em blockchain.",
+       "en": "It doesn't: that protection only exists on a blockchain."
       },
       "ok": false,
       "fb": {
@@ -5231,8 +5231,8 @@
      },
      {
       "texto": {
-       "pt": "Ele pergunta aos vizinhos.",
-       "en": "It asks the neighbours."
+       "pt": "Ele pergunta aos bancos vizinhos e faz a média.",
+       "en": "It asks the neighbouring banks and takes the average."
       },
       "ok": false,
       "fb": {
@@ -5271,8 +5271,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, o livro foi hackeado.",
-       "en": "Yes, the book was hacked."
+       "pt": "Sim: alguém invadiu e trocou o livro.",
+       "en": "Yes: someone broke in and changed the book."
       },
       "ok": false,
       "fb": {
@@ -5282,8 +5282,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, é preciso recomeçar do zero.",
-       "en": "Yes, you must start from scratch."
+       "pt": "Sim: é preciso apagar tudo e recomeçar do zero.",
+       "en": "Yes: you must erase it all and start from scratch."
       },
       "ok": false,
       "fb": {
@@ -5293,8 +5293,8 @@
      },
      {
       "texto": {
-       "pt": "Não. É para isso que existe a regra de consenso.",
-       "en": "No. That's what the consensus rule is for."
+       "pt": "Não: é para isso que existe a regra de consenso.",
+       "en": "No: this is exactly what the consensus rule is for."
       },
       "ok": true,
       "fb": {
@@ -5460,8 +5460,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Demora mais para decidir.",
-       "en": "It takes longer to decide."
+       "pt": "A decisão demoraria muito mais, por faltar gente votando.",
+       "en": "Deciding would take far longer, with fewer people voting."
       },
       "ok": false,
       "fb": {
@@ -5472,7 +5472,7 @@
      {
       "texto": {
        "pt": "Duas versões podem ter 3 votos cada, e a vila racha.",
-       "en": "Two versions could get 3 votes each, and the village splits."
+       "en": "Two versions could get 3 votes each: the village splits."
       },
       "ok": true,
       "fb": {
@@ -5482,8 +5482,8 @@
      },
      {
       "texto": {
-       "pt": "Nenhum, é mais prático.",
-       "en": "None, it's more practical."
+       "pt": "Nenhum: menos votos é só mais prático.",
+       "en": "None: fewer votes is just more practical."
       },
       "ok": false,
       "fb": {
@@ -5738,8 +5738,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque as contas resolvem problemas de ciência.",
-       "en": "Because the sums solve science problems."
+       "pt": "Porque as contas ajudam a resolver problemas de ciência.",
+       "en": "Because the sums help to solve problems in science."
       },
       "ok": false,
       "fb": {
@@ -5749,8 +5749,8 @@
      },
      {
       "texto": {
-       "pt": "Porque refazer a história custaria todo esse trabalho de novo.",
-       "en": "Because rewriting history would cost all that work again."
+       "pt": "Porque refazer a história custaria tudo de novo.",
+       "en": "Because rewriting history would cost it all again."
       },
       "ok": true,
       "fb": {
@@ -5760,8 +5760,8 @@
      },
      {
       "texto": {
-       "pt": "Porque deixa o livro mais bonito.",
-       "en": "Because it makes the book prettier."
+       "pt": "Porque assim o livro fica mais bonito.",
+       "en": "Because it makes the book look prettier."
       },
       "ok": false,
       "fb": {
@@ -6049,8 +6049,8 @@
      },
      {
       "texto": {
-       "pt": "O preço ficou garantido.",
-       "en": "The price became guaranteed."
+       "pt": "O preço da moeda ficou garantido pela rede.",
+       "en": "The coin's price became guaranteed by the network."
       },
       "ok": false,
       "fb": {
@@ -6060,8 +6060,8 @@
      },
      {
       "texto": {
-       "pt": "Acabaram os golpes.",
-       "en": "Scams ended."
+       "pt": "Acabaram os golpes com a moeda.",
+       "en": "Scams with the coin came to an end."
       },
       "ok": false,
       "fb": {
@@ -6261,8 +6261,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Refazendo as impressões dos blocos.",
-       "en": "By redoing the blocks' fingerprints."
+       "pt": "Refazendo as impressões de todos os blocos.",
+       "en": "By redoing the fingerprints of every block."
       },
       "ok": false,
       "fb": {
@@ -6283,8 +6283,8 @@
      },
      {
       "texto": {
-       "pt": "Comparando com outra medida, como o nível do canal.",
-       "en": "By comparing with another measurement, such as the channel's level."
+       "pt": "Comparando com o nível da água medido no canal.",
+       "en": "By comparing it with the level in the channel."
       },
       "ok": true,
       "fb": {
@@ -6333,8 +6333,8 @@
      },
      {
       "texto": {
-       "pt": "Uma rede com prova de trabalho.",
-       "en": "A proof-of-work network."
+       "pt": "Uma rede com prova de trabalho, um computador por sítio.",
+       "en": "A proof-of-work network, with one computer at each farm."
       },
       "ok": false,
       "fb": {
@@ -6344,8 +6344,8 @@
      },
      {
       "texto": {
-       "pt": "Uma rede aberta para o mundo todo.",
-       "en": "A network open to the whole world."
+       "pt": "Uma rede aberta, em que o mundo todo lê e escreve.",
+       "en": "An open network, where the whole world reads and writes."
       },
       "ok": false,
       "fb": {
@@ -6546,8 +6546,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Procedimento normal.",
-       "en": "Normal procedure."
+       "pt": "Procedimento normal de qualquer empresa séria.",
+       "en": "Normal procedure at any serious company."
       },
       "ok": false,
       "fb": {
@@ -6568,8 +6568,8 @@
      },
      {
       "texto": {
-       "pt": "Seguro, se for por telefone.",
-       "en": "Safe, if it's by phone."
+       "pt": "Seguro, desde que seja por telefone.",
+       "en": "Safe, as long as it's over the phone."
       },
       "ok": false,
       "fb": {
@@ -6608,8 +6608,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Gastar as fichas dela.",
-       "en": "Spend her tokens."
+       "pt": "Gastar as fichas que ela tem guardadas.",
+       "en": "Spend the tokens she has put away."
       },
       "ok": false,
       "fb": {
@@ -6630,8 +6630,8 @@
      },
      {
       "texto": {
-       "pt": "Conferir assinaturas feitas por ela.",
-       "en": "Check signatures she made."
+       "pt": "Conferir as assinaturas feitas por ela.",
+       "en": "Check the signatures that she has made."
       },
       "ok": true,
       "fb": {
@@ -6808,8 +6808,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que Bento quis assinar.",
-       "en": "That Bento meant to sign."
+       "pt": "Que Bento leu o pedido e quis assinar.",
+       "en": "That Bento read the request and meant to sign."
       },
       "ok": false,
       "fb": {
@@ -6819,8 +6819,8 @@
      },
      {
       "texto": {
-       "pt": "Que a chave de Bento assinou exatamente este texto.",
-       "en": "That Bento's key signed exactly this text."
+       "pt": "Que a chave de Bento assinou este texto.",
+       "en": "That Bento's key signed exactly this text, as is."
       },
       "ok": true,
       "fb": {
@@ -6830,8 +6830,8 @@
      },
      {
       "texto": {
-       "pt": "Que o pedido é justo.",
-       "en": "That the request is fair."
+       "pt": "Que o pedido é justo e pode ser pago.",
+       "en": "That the request is fair and can be paid."
       },
       "ok": false,
       "fb": {
@@ -6869,8 +6869,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, basta apagar a chave.",
-       "en": "Yes, just delete the key."
+       "pt": "Sim, basta apagar a chave que assinou.",
+       "en": "Yes, just delete the key that signed it."
       },
       "ok": false,
       "fb": {
@@ -6880,8 +6880,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, mudando a chave pública.",
-       "en": "Yes, by changing the public key."
+       "pt": "Sim, trocando a chave pública por outra.",
+       "en": "Yes, by swapping the public key for another."
       },
       "ok": false,
       "fb": {
@@ -6891,8 +6891,8 @@
      },
      {
       "texto": {
-       "pt": "Não. O jeito é um novo registro que corrija o primeiro.",
-       "en": "No. The way is a new record that corrects the first."
+       "pt": "Não: o jeito é corrigir com outro registro.",
+       "en": "No: you can only correct it with a new record."
       },
       "ok": true,
       "fb": {
@@ -7199,8 +7199,8 @@
      },
      {
       "texto": {
-       "pt": "Que bastava criar outra senha.",
-       "en": "That they only had to create another password."
+       "pt": "Que bastava criar outra senha no aplicativo.",
+       "en": "That they only had to create a new app password."
       },
       "ok": false,
       "fb": {
@@ -7238,8 +7238,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Numa foto na nuvem ou no aplicativo de mensagens.",
-       "en": "In a photo in the cloud or in a messaging app."
+       "pt": "Numa foto guardada na nuvem.",
+       "en": "In a photo stored in the cloud."
       },
       "ok": true,
       "fb": {
@@ -7249,8 +7249,8 @@
      },
      {
       "texto": {
-       "pt": "Num papel em lugar seguro.",
-       "en": "On paper in a safe place."
+       "pt": "Num papel guardado em lugar seguro.",
+       "en": "On paper, kept in a safe place."
       },
       "ok": false,
       "fb": {
@@ -7371,8 +7371,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nada, é tudo anônimo.",
-       "en": "Nothing, it's all anonymous."
+       "pt": "Nada: fora este café, tudo continua anônimo.",
+       "en": "Nothing: apart from this coffee, it's all anonymous."
       },
       "ok": false,
       "fb": {
@@ -7382,8 +7382,8 @@
      },
      {
       "texto": {
-       "pt": "A chave privada de Bento.",
-       "en": "Bento's private key."
+       "pt": "A chave privada que Bento usou para pagar.",
+       "en": "The private key Bento used to pay."
       },
       "ok": false,
       "fb": {
@@ -7393,8 +7393,8 @@
      },
      {
       "texto": {
-       "pt": "Todos os outros pagamentos daquele endereço.",
-       "en": "Every other payment from that address."
+       "pt": "Todos os outros pagamentos feitos pelo endereço.",
+       "en": "Every other payment ever made from that same address."
       },
       "ok": true,
       "fb": {
@@ -7524,8 +7524,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Publicar a chave pública da escola num lugar oficial e conhecido.",
-       "en": "Publishing the school's public key in an official, well-known place."
+       "pt": "Publicar a chave pública da escola em lugar oficial.",
+       "en": "Publishing the school's public key in an official place."
       },
       "ok": true,
       "fb": {
@@ -7535,8 +7535,8 @@
      },
      {
       "texto": {
-       "pt": "Pôr as notas de todos num livro público.",
-       "en": "Putting everyone's grades in a public book."
+       "pt": "Pôr o nome e as notas de todos num livro público.",
+       "en": "Putting everyone's names and grades in a public book."
       },
       "ok": false,
       "fb": {
@@ -7546,8 +7546,8 @@
      },
      {
       "texto": {
-       "pt": "Trocar a chave todo dia.",
-       "en": "Changing the key every day."
+       "pt": "Trocar a chave todo dia, para ninguém ter tempo de copiar.",
+       "en": "Changing the key every day, so nobody has time to copy it."
       },
       "ok": false,
       "fb": {
@@ -7696,8 +7696,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Pagar: o selo é válido.",
-       "en": "Pay: the seal is valid."
+       "pt": "Pagar logo: o selo é válido e o prazo é curto.",
+       "en": "Pay at once: the seal is valid and time is short."
       },
       "ok": false,
       "fb": {
@@ -7707,8 +7707,8 @@
      },
      {
       "texto": {
-       "pt": "Falar com a Associação por outro caminho antes de qualquer coisa.",
-       "en": "Contact the Association by another route before anything else."
+       "pt": "Confirmar com a Associação por outro caminho antes.",
+       "en": "Confirm with the Association by another route first."
       },
       "ok": true,
       "fb": {
@@ -7718,8 +7718,8 @@
      },
      {
       "texto": {
-       "pt": "Pagar a metade.",
-       "en": "Pay half."
+       "pt": "Pagar só a metade e esperar a resposta.",
+       "en": "Pay only half and wait for an answer."
       },
       "ok": false,
       "fb": {
@@ -7758,8 +7758,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Uma senha mais comprida no mesmo computador.",
-       "en": "A longer password on the same computer."
+       "pt": "Uma senha mais longa no computador.",
+       "en": "A longer password on the computer."
       },
       "ok": false,
       "fb": {
@@ -7780,8 +7780,8 @@
      },
      {
       "texto": {
-       "pt": "Exigir duas assinaturas de três pessoas para mexer no caixa.",
-       "en": "Require two signatures out of three people to move the money."
+       "pt": "Exigir duas assinaturas de três pessoas.",
+       "en": "Require two signatures out of three people."
       },
       "ok": true,
       "fb": {
@@ -7999,8 +7999,8 @@
      },
      {
       "texto": {
-       "pt": "As laranjas, porque está na blockchain.",
-       "en": "The oranges, because it's on the blockchain."
+       "pt": "As laranjas, porque a posse está na blockchain.",
+       "en": "The oranges, because ownership is on the blockchain."
       },
       "ok": false,
       "fb": {
@@ -8010,8 +8010,8 @@
      },
      {
       "texto": {
-       "pt": "O armazém.",
-       "en": "The warehouse."
+       "pt": "O armazém inteiro, no lugar do caixote.",
+       "en": "The whole warehouse, instead of the crate."
       },
       "ok": false,
       "fb": {
@@ -8049,8 +8049,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O poder de apagar a cópia.",
-       "en": "The power to delete the copy."
+       "pt": "O poder de mandar apagar qualquer cópia da imagem.",
+       "en": "The power to have any copy of the image deleted."
       },
       "ok": false,
       "fb": {
@@ -8071,8 +8071,8 @@
      },
      {
       "texto": {
-       "pt": "A autoria do desenho.",
-       "en": "Authorship of the drawing."
+       "pt": "A autoria do desenho, passada para o nome dela.",
+       "en": "Authorship of the drawing, moved to her name."
       },
       "ok": false,
       "fb": {
@@ -8319,8 +8319,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Entregar: apareceu, está pago.",
-       "en": "Hand it over: it showed up, it's paid."
+       "pt": "Entregar já: apareceu no bloco, está pago.",
+       "en": "Hand it over: it's in a block, so it's paid."
       },
       "ok": false,
       "fb": {
@@ -8330,8 +8330,8 @@
      },
      {
       "texto": {
-       "pt": "Esperar uma semana.",
-       "en": "Wait a week."
+       "pt": "Esperar uma semana inteira, por garantia.",
+       "en": "Wait a whole week, just to be safe."
       },
       "ok": false,
       "fb": {
@@ -8341,8 +8341,8 @@
      },
      {
       "texto": {
-       "pt": "Esperar alguns blocos por cima, já que o valor é alto.",
-       "en": "Wait for a few blocks on top, since the value is high."
+       "pt": "Esperar alguns blocos, já que o valor é alto.",
+       "en": "Wait for a few more blocks: the value is high."
       },
       "ok": true,
       "fb": {
@@ -8591,8 +8591,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Se todos quiserem trocar no mesmo dia, de onde sai o dinheiro?",
-       "en": "If everyone wants to swap on the same day, where does the money come from?"
+       "pt": "Se todos trocarem no mesmo dia, de onde sai o dinheiro?",
+       "en": "If everyone cashes out the same day, who pays?"
       },
       "ok": true,
       "fb": {
@@ -8602,8 +8602,8 @@
      },
      {
       "texto": {
-       "pt": "Em que linguagem o algoritmo foi escrito?",
-       "en": "What language is the algorithm written in?"
+       "pt": "Em que linguagem o algoritmo foi escrito, e por quantas pessoas?",
+       "en": "What language is the algorithm written in, and by how many people?"
       },
       "ok": false,
       "fb": {
@@ -8613,8 +8613,8 @@
      },
      {
       "texto": {
-       "pt": "Quanto vou ganhar?",
-       "en": "How much will I make?"
+       "pt": "Quanto vou ganhar se comprar hoje?",
+       "en": "How much will I make if I buy today?"
       },
       "ok": false,
       "fb": {
@@ -8854,8 +8854,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Pagar a empresa que promete recuperar tudo.",
-       "en": "Pay the company that promises to recover everything."
+       "pt": "Pagar a empresa que promete recuperar todo o dinheiro.",
+       "en": "Pay the company that promises to recover all the money."
       },
       "ok": false,
       "fb": {
@@ -8876,8 +8876,8 @@
      },
      {
       "texto": {
-       "pt": "Não contar a ninguém, por vergonha.",
-       "en": "Tell nobody, out of shame."
+       "pt": "Não contar a ninguém, para não passar vergonha.",
+       "en": "Tell nobody, to avoid the embarrassment."
       },
       "ok": false,
       "fb": {
@@ -9101,8 +9101,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, blockchain não deixa ninguém mentir.",
-       "en": "Yes, blockchain stops anyone from lying."
+       "pt": "Sim: quem usa blockchain não consegue mentir para ninguém.",
+       "en": "Yes: whoever uses blockchain can't lie to anyone at all."
       },
       "ok": false,
       "fb": {
@@ -9112,8 +9112,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, porque posso ver os blocos.",
-       "en": "Yes, because I can see the blocks."
+       "pt": "Sim: dá para ver os blocos e cada ficha andando.",
+       "en": "Yes: you can see the blocks and every token moving."
       },
       "ok": false,
       "fb": {
@@ -9123,8 +9123,8 @@
      },
      {
       "texto": {
-       "pt": "Não. Mostra que a ficha existe, não que a promessa é verdadeira.",
-       "en": "No. It shows the token exists, not that the promise is true."
+       "pt": "Não: mostra a ficha, não que a promessa é verdade.",
+       "en": "No: it shows the token, not that the promise is true."
       },
       "ok": true,
       "fb": {
@@ -9391,8 +9391,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque ele aprende com os erros.",
-       "en": "Because it learns from mistakes."
+       "pt": "Porque ele aprende com os erros e muda de ideia.",
+       "en": "Because it learns from its mistakes and changes its mind."
       },
       "ok": false,
       "fb": {
@@ -9413,8 +9413,8 @@
      },
      {
       "texto": {
-       "pt": "Porque ele não funciona.",
-       "en": "Because it doesn't work."
+       "pt": "Porque ele quase nunca funciona direito.",
+       "en": "Because it hardly ever works properly."
       },
       "ok": false,
       "fb": {
@@ -9452,8 +9452,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Bento deve fazer um bom trabalho.”",
-       "en": "“Bento must do a good job.”"
+       "pt": "“Bento deve fazer um trabalho bom, bonito e caprichado.”",
+       "en": "“Bento must do a good job, neat and carefully finished.”"
       },
       "ok": false,
       "fb": {
@@ -9463,8 +9463,8 @@
      },
      {
       "texto": {
-       "pt": "“As partes agirão de boa-fé.”",
-       "en": "“The parties will act in good faith.”"
+       "pt": "“As partes agirão sempre de boa-fé e com respeito.”",
+       "en": "“The parties will always act in good faith and respect.”"
       },
       "ok": false,
       "fb": {
@@ -9474,8 +9474,8 @@
      },
      {
       "texto": {
-       "pt": "“Se a entrega não for registrada até sexta, o sinal volta.”",
-       "en": "“If delivery isn't recorded by Friday, the deposit goes back.”"
+       "pt": "“Sem entrega registrada até sexta, o sinal volta.”",
+       "en": "“No delivery recorded by Friday: the deposit goes back.”"
       },
       "ok": true,
       "fb": {
@@ -9718,8 +9718,8 @@
      },
      {
       "texto": {
-       "pt": "Ninguém, é automático.",
-       "en": "Nobody, it's automatic."
+       "pt": "Ninguém, porque é tudo automático.",
+       "en": "Nobody, because it's all automatic."
       },
       "ok": false,
       "fb": {
@@ -9729,8 +9729,8 @@
      },
      {
       "texto": {
-       "pt": "Quem tem mais blocos.",
-       "en": "Whoever has more blocks."
+       "pt": "Quem tem mais blocos na rede.",
+       "en": "Whoever has more blocks in the network."
       },
       "ok": false,
       "fb": {
@@ -10020,8 +10020,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que o código está sempre certo.",
-       "en": "That the code is always right."
+       "pt": "Que o código está sempre certo, goste-se ou não.",
+       "en": "That the code is always right, like it or not."
       },
       "ok": false,
       "fb": {
@@ -10031,8 +10031,8 @@
      },
      {
       "texto": {
-       "pt": "Que o código e a intenção podem ser coisas diferentes.",
-       "en": "That code and intent can be different things."
+       "pt": "Que o código e a intenção podem não ser a mesma coisa.",
+       "en": "That code and intent may not be the same thing."
       },
       "ok": true,
       "fb": {
@@ -10042,8 +10042,8 @@
      },
      {
       "texto": {
-       "pt": "Que toda rede acaba.",
-       "en": "That every network ends."
+       "pt": "Que toda rede acaba fechando um dia.",
+       "en": "That every network shuts down one day."
       },
       "ok": false,
       "fb": {
@@ -10081,8 +10081,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Só bom: protege de furos.",
-       "en": "Only good: it protects against holes."
+       "pt": "Só bom: protege o caixa de qualquer furo no código.",
+       "en": "Only good: it protects the funds from any hole in the code."
       },
       "ok": false,
       "fb": {
@@ -10092,8 +10092,8 @@
      },
      {
       "texto": {
-       "pt": "Só ruim: estraga a automação.",
-       "en": "Only bad: it spoils the automation."
+       "pt": "Só ruim: estraga a ideia de automatizar.",
+       "en": "Only bad: it spoils the idea of automating."
       },
       "ok": false,
       "fb": {
@@ -10103,13 +10103,13 @@
      },
      {
       "texto": {
-       "pt": "Os dois: ajuda na emergência e concentra poder. Vale dividir o botão.",
-       "en": "Both: it helps in an emergency and concentrates power. The button is worth sharing."
+       "pt": "Os dois: ajuda na emergência e concentra poder.",
+       "en": "Both: it helps in an emergency and concentrates power."
       },
       "ok": true,
       "fb": {
-       "pt": "Duas assinaturas de três, por exemplo.",
-       "en": "Two signatures out of three, for example."
+       "pt": "Por isso vale dividir o botão: duas assinaturas de três, por exemplo.",
+       "en": "That's why the button is worth sharing: two signatures out of three, for example."
       }
      }
     ],
@@ -10295,8 +10295,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Vale, porque o código rodou.",
-       "en": "Yes, because the code ran."
+       "pt": "Vale: se o código rodou até o fim, está fechado.",
+       "en": "Yes: if the code ran to the end, it's a done deal."
       },
       "ok": false,
       "fb": {
@@ -10306,8 +10306,8 @@
      },
      {
       "texto": {
-       "pt": "A lei decide, e ela protege menores mesmo que o código já tenha executado.",
-       "en": "The law decides, and it protects minors even if the code has already run."
+       "pt": "A lei decide, mesmo que o código já tenha sido executado.",
+       "en": "The law decides, even if the code has already been run."
       },
       "ok": true,
       "fb": {
@@ -10317,8 +10317,8 @@
      },
      {
       "texto": {
-       "pt": "Vale, se houver bloco.",
-       "en": "Yes, if there's a block."
+       "pt": "Vale, desde que o acordo esteja gravado num bloco.",
+       "en": "Yes, as long as the agreement is recorded in a block."
       },
       "ok": false,
       "fb": {
@@ -10356,8 +10356,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Só código: é mais moderno.",
-       "en": "Code only: it's more modern."
+       "pt": "Só código: é mais moderno e ninguém discute.",
+       "en": "Code only: it's more modern and nobody argues."
       },
       "ok": false,
       "fb": {
@@ -10367,8 +10367,8 @@
      },
      {
       "texto": {
-       "pt": "Só conversa: dá menos trabalho.",
-       "en": "Just a chat: less work."
+       "pt": "Só conversa: dá menos trabalho para os dois lados.",
+       "en": "Just a chat: it's less work for both of the parties."
       },
       "ok": false,
       "fb": {
@@ -10378,8 +10378,8 @@
      },
      {
       "texto": {
-       "pt": "Pagamento e devolução no código; estado da casa e responsabilidades no papel.",
-       "en": "Payment and refund in code; condition of the house and responsibilities on paper."
+       "pt": "Pagamento no código; estado da casa no papel.",
+       "en": "Payment in code; condition of the house on paper."
       },
       "ok": true,
       "fb": {
@@ -10673,8 +10673,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "No bloco seguinte.",
-       "en": "In the next block."
+       "pt": "No bloco seguinte, que registra o alagamento.",
+       "en": "In the next block, which records the flooding."
       },
       "ok": false,
       "fb": {
@@ -10684,8 +10684,8 @@
      },
      {
       "texto": {
-       "pt": "Num acordo entre as pessoas da vila, escrito antes de ligar.",
-       "en": "In an agreement among the villagers, written before switching on."
+       "pt": "Num acordo escrito antes, entre as pessoas da vila.",
+       "en": "In an agreement written beforehand by villagers."
       },
       "ok": true,
       "fb": {
@@ -10695,8 +10695,8 @@
      },
      {
       "texto": {
-       "pt": "Não precisa: a regra foi testada.",
-       "en": "No need: the rule was tested."
+       "pt": "Em lugar nenhum: a regra já foi testada.",
+       "en": "Nowhere: the rule has already been tested."
       },
       "ok": false,
       "fb": {
@@ -10905,8 +10905,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque brasileiro gosta de fila.",
-       "en": "Because Brazilians like queues."
+       "pt": "Porque o brasileiro gosta mesmo é de fila de banco.",
+       "en": "Because Brazilians really do enjoy queueing at the bank."
       },
       "ok": false,
       "fb": {
@@ -10916,8 +10916,8 @@
      },
      {
       "texto": {
-       "pt": "Porque os bancos já aceitam e a lei já fiscaliza quem guarda o livro.",
-       "en": "Because the banks already accept, and the law already supervises, who keeps the book."
+       "pt": "Porque já há um guardião aceito e fiscalizado.",
+       "en": "Because there's already an accepted, supervised keeper."
       },
       "ok": true,
       "fb": {
@@ -10967,8 +10967,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Repetir: está publicado.",
-       "en": "Repeat it: it's been published."
+       "pt": "Repetir: se foi publicado, continua valendo.",
+       "en": "Repeat it: if it was published, it still holds."
       },
       "ok": false,
       "fb": {
@@ -10978,8 +10978,8 @@
      },
      {
       "texto": {
-       "pt": "Jogar fora: era mentira.",
-       "en": "Throw it away: it was a lie."
+       "pt": "Jogar fora: se não aconteceu, era mentira desde o início.",
+       "en": "Throw it away: it didn't happen, so it was a lie all along."
       },
       "ok": false,
       "fb": {
@@ -10989,8 +10989,8 @@
      },
      {
       "texto": {
-       "pt": "Conferir a data e procurar o que o Banco Central disse depois.",
-       "en": "Check the date and look for what the Central Bank said afterwards."
+       "pt": "Ver a data e o que o Banco Central disse depois.",
+       "en": "Check the date and what the Central Bank said since."
       },
       "ok": true,
       "fb": {
@@ -11258,8 +11258,8 @@
      },
      {
       "texto": {
-       "pt": "Porque a impressão pode ser aberta depois.",
-       "en": "Because the fingerprint can be opened later."
+       "pt": "A impressão pode ser aberta depois, se precisar.",
+       "en": "The fingerprint can be opened later, if ever needed."
       },
       "ok": false,
       "fb": {
@@ -11269,8 +11269,8 @@
      },
      {
       "texto": {
-       "pt": "Porque prontuário não é importante.",
-       "en": "Because health records aren't important."
+       "pt": "Prontuário não é um documento importante.",
+       "en": "Health records aren't important documents."
       },
       "ok": false,
       "fb": {
@@ -11461,8 +11461,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Mais blocos por minuto.",
-       "en": "More blocks per minute."
+       "pt": "Mais blocos por minuto, para a carga andar mais rápido.",
+       "en": "More blocks per minute, so cargo would move faster."
       },
       "ok": false,
       "fb": {
@@ -11483,8 +11483,8 @@
      },
      {
       "texto": {
-       "pt": "Uma moeda própria.",
-       "en": "Its own coin."
+       "pt": "Uma moeda própria para pagar os fretes.",
+       "en": "Its own coin to pay for the freight."
       },
       "ok": false,
       "fb": {
@@ -11523,8 +11523,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que problema de hoje isso resolve?",
-       "en": "What problem of today does this solve?"
+       "pt": "Que problema de hoje essa troca resolve?",
+       "en": "What problem of today would this switch solve?"
       },
       "ok": true,
       "fb": {
@@ -11534,8 +11534,8 @@
      },
      {
       "texto": {
-       "pt": "Qual cor de painel vocês preferem?",
-       "en": "What dashboard colour do you prefer?"
+       "pt": "Que cor vocês preferem para o painel?",
+       "en": "What colour would you like for the dashboard?"
       },
       "ok": false,
       "fb": {
@@ -11545,8 +11545,8 @@
      },
      {
       "texto": {
-       "pt": "Quando começamos?",
-       "en": "When do we start?"
+       "pt": "Quando começamos a trocar?",
+       "en": "When do we start switching?"
       },
       "ok": false,
       "fb": {
@@ -11722,8 +11722,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Tecnologia que vai mudar tudo.”",
-       "en": "“Technology that will change everything.”"
+       "pt": "“Uma tecnologia que vai mudar tudo o que a gente conhece.”",
+       "en": "“A technology that will change everything we know.”"
       },
       "ok": false,
       "fb": {
@@ -11733,8 +11733,8 @@
      },
      {
       "texto": {
-       "pt": "“Especialistas dizem que é o futuro.”",
-       "en": "“Experts say it's the future.”"
+       "pt": "“Especialistas dizem que esse é o futuro dos governos.”",
+       "en": "“Experts say this is the future of every government.”"
       },
       "ok": false,
       "fb": {
@@ -11744,8 +11744,8 @@
      },
      {
       "texto": {
-       "pt": "“Em 2025, 18% dos órgãos federais e estaduais usavam, segundo a pesquisa do Cetic.br.”",
-       "en": "“In 2025, 18% of federal and state bodies used it, according to the Cetic.br survey.”"
+       "pt": "“18% dos órgãos federais e estaduais em 2025 (Cetic.br).”",
+       "en": "“18% of federal and state bodies in 2025 (Cetic.br).”"
       },
       "ok": true,
       "fb": {
@@ -11784,8 +11784,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Descartar: é propaganda.",
-       "en": "Discard it: it's advertising."
+       "pt": "Descartar: tudo o que uma empresa escreve é propaganda.",
+       "en": "Discard it: everything a company writes is advertising."
       },
       "ok": false,
       "fb": {
@@ -11795,8 +11795,8 @@
      },
      {
       "texto": {
-       "pt": "Usar como ponto de partida e procurar uma fonte sem interesse na venda.",
-       "en": "Use it as a starting point and look for a source with no stake in the sale."
+       "pt": "Usar como pista e procurar uma fonte neutra.",
+       "en": "Use it as a lead and look for a neutral source."
       },
       "ok": true,
       "fb": {
@@ -11806,8 +11806,8 @@
      },
      {
       "texto": {
-       "pt": "Acreditar: eles conhecem o produto.",
-       "en": "Believe it: they know the product."
+       "pt": "Acreditar: eles conhecem bem o produto.",
+       "en": "Believe it: they know the product well."
       },
       "ok": false,
       "fb": {
@@ -11961,8 +11961,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Os casos em uso e o motivo de cada fracasso.",
-       "en": "The cases in use and the reason for each failure."
+       "pt": "Os casos que seguem em uso e o motivo de cada fracasso.",
+       "en": "The cases still in use and why each failure happened."
       },
       "ok": true,
       "fb": {
@@ -11972,8 +11972,8 @@
      },
      {
       "texto": {
-       "pt": "Nada: dois exemplos bastam.",
-       "en": "Nothing: two examples are enough."
+       "pt": "Nada: dois exemplos famosos já bastam para provar.",
+       "en": "Nothing: two famous examples are more than enough."
       },
       "ok": false,
       "fb": {
@@ -11983,8 +11983,8 @@
      },
      {
       "texto": {
-       "pt": "Uma palavra mais forte.",
-       "en": "A stronger word."
+       "pt": "Uma palavra mais forte que “fracassou”.",
+       "en": "A stronger word than “failed”."
       },
       "ok": false,
       "fb": {
@@ -12023,8 +12023,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Uma moeda própria subindo de preço.",
-       "en": "Their own coin going up in price."
+       "pt": "Uma moeda própria, com o preço sempre subindo.",
+       "en": "Their own coin, with a price that keeps going up."
       },
       "ok": false,
       "fb": {
@@ -12034,8 +12034,8 @@
      },
      {
       "texto": {
-       "pt": "Muita propaganda.",
-       "en": "A lot of advertising."
+       "pt": "Muita propaganda no lançamento.",
+       "en": "A lot of advertising at launch."
       },
       "ok": false,
       "fb": {
@@ -12045,8 +12045,8 @@
      },
      {
       "texto": {
-       "pt": "Várias partes que precisam mesmo escrever no mesmo registro.",
-       "en": "Several parties who truly need to write to the same record."
+       "pt": "Várias partes que têm de escrever no mesmo lugar.",
+       "en": "Several parties that must write to the same record."
       },
       "ok": true,
       "fb": {
@@ -12347,7 +12347,7 @@
      {
       "texto": {
        "pt": "Porque um guardião aceito dispensa o consenso caro.",
-       "en": "Because an accepted keeper makes costly consensus unnecessary."
+       "en": "Because an accepted keeper spares you costly consensus."
       },
       "ok": true,
       "fb": {
@@ -12357,8 +12357,8 @@
      },
      {
       "texto": {
-       "pt": "Porque é mais fácil de responder.",
-       "en": "Because it's easier to answer."
+       "pt": "Porque é a pergunta mais fácil de responder da lista.",
+       "en": "Because it's the easiest question on the list to answer."
       },
       "ok": false,
       "fb": {
@@ -12368,8 +12368,8 @@
      },
      {
       "texto": {
-       "pt": "Por educação.",
-       "en": "Out of politeness."
+       "pt": "Por educação com quem já guarda o livro.",
+       "en": "Out of politeness to whoever already keeps the book."
       },
       "ok": false,
       "fb": {
@@ -12407,8 +12407,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Continua central.",
-       "en": "It stays central."
+       "pt": "Continua central, já que o projeto começou assim.",
+       "en": "It stays central, since the project started that way."
       },
       "ok": false,
       "fb": {
@@ -12418,7 +12418,7 @@
      },
      {
       "texto": {
-       "pt": "Vira rede aberta na hora.",
+       "pt": "Vira rede aberta na mesma hora.",
        "en": "It becomes an open network at once."
       },
       "ok": false,
@@ -12429,8 +12429,8 @@
      },
      {
       "texto": {
-       "pt": "Pode virar rede permissionada, porque as escolas são conhecidas.",
-       "en": "It may become a permissioned network, because the schools are known."
+       "pt": "Pode virar uma rede permissionada, só das escolas.",
+       "en": "It may become a permissioned network, for schools only."
       },
       "ok": true,
       "fb": {
@@ -12628,8 +12628,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Fechado, onde assino?”",
-       "en": "“Done, where do I sign?”"
+       "pt": "“Fechado: mais seguro é sempre melhor. Onde assino?”",
+       "en": "“Done: safer is always better. Now, where do I sign?”"
       },
       "ok": false,
       "fb": {
@@ -12639,8 +12639,8 @@
      },
      {
       "texto": {
-       "pt": "“E em relação a um banco de dados com senha, histórico e auditoria?”",
-       "en": "“And compared with a database with passwords, history and audits?”"
+       "pt": "“E contra um banco de dados com senha e histórico?”",
+       "en": "“And against a database with passwords and history?”"
       },
       "ok": true,
       "fb": {
@@ -12650,8 +12650,8 @@
      },
      {
       "texto": {
-       "pt": "“Planilha é para sempre.”",
-       "en": "“Spreadsheets forever.”"
+       "pt": "“Não, obrigado: planilha é para sempre.”",
+       "en": "“No, thanks: spreadsheets are forever.”"
       },
       "ok": false,
       "fb": {
@@ -12690,8 +12690,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Criar uma moeda da associação.",
-       "en": "Create an association coin."
+       "pt": "Criar uma moeda da associação para cada voto.",
+       "en": "Create an association coin for each vote."
       },
       "ok": false,
       "fb": {
@@ -12701,8 +12701,8 @@
      },
      {
       "texto": {
-       "pt": "Uma rede com prova de trabalho.",
-       "en": "A proof-of-work network."
+       "pt": "Montar uma rede com prova de trabalho entre os sócios.",
+       "en": "Set up a proof-of-work network among the members."
       },
       "ok": false,
       "fb": {
@@ -12712,8 +12712,8 @@
      },
      {
       "texto": {
-       "pt": "Mandar a impressão da ata assinada a todos os sócios no mesmo dia.",
-       "en": "Send every member the fingerprint of the signed minutes on the same day."
+       "pt": "Mandar a impressão da ata a todos os sócios.",
+       "en": "Send every member the minutes' fingerprint."
       },
       "ok": true,
       "fb": {
@@ -12967,8 +12967,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Aprovar rápido.",
-       "en": "Approve it quickly."
+       "pt": "Aprovar rápido, antes que outro aproveite a ideia.",
+       "en": "Approve it quickly, before someone else takes the idea."
       },
       "ok": false,
       "fb": {
@@ -12978,8 +12978,8 @@
      },
      {
       "texto": {
-       "pt": "Queimar.",
-       "en": "Burn it."
+       "pt": "Queimar a proposta e esquecer o assunto.",
+       "en": "Burn the proposal and forget about it."
       },
       "ok": false,
       "fb": {
@@ -12990,7 +12990,7 @@
      {
       "texto": {
        "pt": "Devolver, pedindo os riscos e o que farão com cada um.",
-       "en": "Send it back, asking for the risks and what they'll do about each."
+       "en": "Send it back, asking for the risks and a plan for each."
       },
       "ok": true,
       "fb": {
@@ -13167,8 +13167,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Porque é a tecnologia do futuro.”",
-       "en": "“Because it's the technology of the future.”"
+       "pt": "“Porque é a tecnologia do futuro, e o futuro já chegou.”",
+       "en": "“Because it's the technology of the future, and it's here.”"
       },
       "ok": false,
       "fb": {
@@ -13179,7 +13179,7 @@
      {
       "texto": {
        "pt": "“Porque as três vilas já recusaram dois guardiões.”",
-       "en": "“Because the three villages have already refused two keepers.”"
+       "en": "“Because the three villages already refused two keepers.”"
       },
       "ok": true,
       "fb": {
@@ -13189,8 +13189,8 @@
      },
      {
       "texto": {
-       "pt": "“Porque o vizinho está usando.”",
-       "en": "“Because the neighbour is using it.”"
+       "pt": "“Porque o vizinho usa e está contente.”",
+       "en": "“Because the neighbour uses it and is happy.”"
       },
       "ok": false,
       "fb": {
@@ -13228,8 +13228,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Para parecer indeciso.",
-       "en": "To look undecided."
+       "pt": "Para não se comprometer e parecer em dúvida.",
+       "en": "To look undecided and avoid committing."
       },
       "ok": false,
       "fb": {
@@ -13239,8 +13239,8 @@
      },
      {
       "texto": {
-       "pt": "Para ninguém poder reclamar.",
-       "en": "So nobody can complain."
+       "pt": "Para ninguém poder reclamar quando algo der errado.",
+       "en": "So nobody can complain when something goes wrong."
       },
       "ok": false,
       "fb": {
@@ -13251,7 +13251,7 @@
      {
       "texto": {
        "pt": "Porque o caso pode mudar, e aí a resposta muda junto.",
-       "en": "Because the case may change, and then the answer changes too."
+       "en": "Because the case may change, and the answer with it."
       },
       "ok": true,
       "fb": {
@@ -13861,8 +13861,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“Boa: quem não usa fica para trás.”",
-       "en": "“Good: whoever doesn't use it falls behind.”"
+       "pt": "“Boa: quem não usar agora vai ficar para trás de todos.”",
+       "en": "“Good: whoever doesn't use it now will fall behind everyone.”"
       },
       "ok": false,
       "fb": {
@@ -13872,8 +13872,8 @@
      },
      {
       "texto": {
-       "pt": "“Ruim: é tudo golpe.”",
-       "en": "“Bad: it's all a scam.”"
+       "pt": "“Ruim: é tudo golpe, do começo ao fim.”",
+       "en": "“Bad: it's all a scam, from start to finish.”"
       },
       "ok": false,
       "fb": {

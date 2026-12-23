@@ -145,6 +145,24 @@ def conferir_textos(o, onde):
             conferir_textos(v, onde)
 
 
+def conferir_equilibrio(licoes):
+    """A resposta certa não pode ser adivinhada pelo lugar nem pelo tamanho: nem sempre na mesma letra, nem sempre a mais
+    comprida ou a mais curta, e nunca bem mais comprida que as outras."""
+    perguntas = [ex for u in licoes for ex in u["exercicios"] if ex["tipo"] == "escolha"]
+    total = len(perguntas)
+    lugares = [next(k for k, o in enumerate(ex["opcoes"]) if o["ok"]) for ex in perguntas]
+    for k in range(3):
+        assert 0.2 <= lugares.count(k) / total <= 0.45, f"a certa está na alternativa {k + 1} em {lugares.count(k)} de {total} perguntas"
+    for l in LINGUAS:
+        longa = curta = 0
+        for ex, k in zip(perguntas, lugares):
+            certa, outras = len(ex["opcoes"][k]["texto"][l]), [len(o["texto"][l]) for j, o in enumerate(ex["opcoes"]) if j != k]
+            assert certa <= 1.15 * max(outras), (ex["id"], l, "a certa é bem mais comprida que as outras", certa, outras)
+            longa, curta = longa + (certa > max(outras)), curta + (certa < min(outras))
+        assert 0.2 <= longa / total <= 0.45, f"{l}: a certa é a mais comprida em {longa} de {total} perguntas"
+        assert curta / total <= 0.45, f"{l}: a certa é a mais curta em {curta} de {total} perguntas"
+
+
 def conferir(mundos, licoes):
     ids, slugs = set(), set()
     assert len(mundos) == 10 and all(len(m["licoes"]) == 4 for m in mundos), "cada mundo tem 4 lições e 1 desafio"
@@ -165,6 +183,7 @@ def conferir(mundos, licoes):
             if ex.get("previsao"):
                 assert 0 <= ex["previsao"]["certa"] < len(ex["previsao"]["opcoes"]), ex["id"]
         conferir_textos(u, u["id"])
+    conferir_equilibrio(licoes)
     conferir_textos(mundos, "mundos")
 
 
