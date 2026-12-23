@@ -537,7 +537,7 @@ function selo(def, ctx) {
       if (certas === def.pedidos.length) { area.dizer(L('Todos os pedidos conferidos.', 'All requests checked.'), 'ok'); ctx.aoMeta(); }
     };
     const conf = botao(L(`Conferir com a chave pública ${donoDe(p.de)}`, `Check with the public key of ${donoDe(p.de)}`), () => { conf.hidden = true; som('carimbo'); sim.disabled = nao.disabled = false;
-      res.append(h('div', { class: 'selo-par' }, h('figure', {}, azulejo(daMsg), h('figcaption', {}, h('span', {}, L('Da mensagem', 'From the message')), ' ', code(daMsg))), h('figure', {}, azulejo(doSelo), h('figcaption', {}, h('span', {}, L('De dentro do selo', 'From inside the seal')), ' ', code(doSelo))))); sim.focus(); }, 'alt mini');
+      res.append(h('div', { class: 'selo-par' }, h('figure', {}, azulejo(daMsg), h('figcaption', {}, h('span', {}, L('Da mensagem', 'From the message')), ' ', code(daMsg))), h('figure', {}, azulejo(doSelo), h('figcaption', {}, h('span', {}, L('Do selo', 'From the seal')), ' ', code(doSelo))))); sim.focus(); }, 'alt mini');
     const sim = botao(L('Aceitar', 'Accept'), () => decidir(true), 'alt mini', { disabled: true }), nao = botao(L('Recusar', 'Refuse'), () => decidir(false), 'alt mini', { disabled: true });
     const li = h('li', { class: 'pedido' }, arte(lacreDe(p.de), 'pedido-lacre'), h('p', { class: 'doc-n' }, L(`Pedido ${i + 1} · diz ser ${donoDe(p.de)}`, `Request ${i + 1} · claims to be from ${donoDe(p.de)}`)), h('p', { class: 'doc-txt' }, texto), conf, res, h('div', { class: 'acoes esq' }, sim, nao));
     return li;
@@ -680,7 +680,9 @@ export function avaliarParecer(def, esc) {
   }
   for (const c of def.criterios) pontos[c.id] = Math.max(0, Math.min(c.max, pontos[c.id]));
   const total = Object.values(pontos).reduce((a, b) => a + b, 0);
-  return { pontos, total, criticos, notas, passou: total >= def.minimo && !criticos.length };
+  // nota alta não compensa critério vazio: um parecer sem motivo ligado ao caso não passa
+  const zerados = def.criterios.filter(c => pontos[c.id] < 1);
+  return { pontos, total, criticos, notas, zerados, passou: total >= def.minimo && !criticos.length && !zerados.length };
 }
 function parecer(def, ctx) {
   const area = h('div', { class: 'parecer-nota', 'aria-live': 'polite' }), nome = `pa${++serial}`;
@@ -717,7 +719,7 @@ function parecer(def, ctx) {
     const r = avaliarParecer(def, esc);
     limpar(area).append(h('table', { class: 'tab-dados' }, h('caption', {}, L(`Nota do parecer: ${r.total} de 100`, `Verdict score: ${r.total} out of 100`)), h('tbody', {}, def.criterios.map(c => h('tr', {}, h('th', { scope: 'row' }, tx(c.nome)), h('td', { class: 'cel-barra' }, h('span', { class: 'medida', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.round(100 * r.pontos[c.id] / c.max)}%` }))), h('td', { class: 'num' }, `${r.pontos[c.id]}/${c.max}`))))),
       ...r.criticos.map(x => h('p', { class: 'critico' }, h('b', {}, L('Erro grave: ', 'Serious mistake: ')), tx(x))), ...r.notas.slice(0, 3).map(x => h('p', { class: 'small' }, tx(x))),
-      r.passou ? h('p', { class: 'ok' }, tx(def.fb)) : h('p', {}, L(`A Câmara pede ${def.minimo} pontos e nenhum erro grave. Ajuste e entregue de novo.`, `The Council asks for ${def.minimo} points and no serious mistakes. Adjust and hand it in again.`)));
+      r.passou ? h('p', { class: 'ok' }, tx(def.fb)) : h('p', {}, L(`A Câmara pede ${def.minimo} pontos, nenhum erro grave e nenhum critério com zero. Ajuste e entregue de novo.`, `The Council asks for ${def.minimo} points, no serious mistakes and no criterion at zero. Adjust and hand it in again.`), ...(r.zerados.length ? [' ', L('Ficou com zero: ', 'At zero: '), r.zerados.map(c => tx(c.nome)).join(', '), '.'] : [])));
     if (r.passou && !feita) { feita = true; entregar.disabled = true; escrever(); ctx.aoMeta(); }
     else if (!r.passou) { som('erro'); ctx.aoErro?.(`parecer:${r.total}`); }
   }, 'primario');

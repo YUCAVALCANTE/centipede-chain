@@ -19,7 +19,7 @@ Tudo o que o jogo afirma sobre o mundo de fora está aqui: de onde veio, quando 
 | Carteira de Identidade Nacional e b-Cadastros | Serpro, 25/9/2023 | 09 | médio | descrever o uso sem avaliar resultado |
 | Estônia e a KSI: carimbo de integridade; o rótulo "blockchain" é discutido | portal Interoperable Europe; HackerNoon, 31/10/2019 | 09 | baixo | contar também a discussão |
 | TradeLens encerrada | Maersk, 29/11/2022 | 09 | baixo | tecnologia pronta não basta sem adesão |
-| ASX: troca do CHESS cancelada em 2022 e refeita sem blockchain | iTnews, 2022 a 2026 | 09 | médio | custo de trocar sistema central |
+| ASX: troca do CHESS cancelada em 2022 e refeita sem blockchain (1ª parte no ar em abr. 2026; 2ª prevista para 2029) | iTnews, 2022; IT Brief, 29/4/2026 | 09 | médio | custo de trocar sistema central |
 | The DAO e a divisão da rede em 2016 | ethereum.org, The Block e Fortune | 08 | baixo | o contrato faz o que está escrito, não o que se quis dizer |
 | Energia da prova de trabalho | Cambridge, 28/4/2025 e 10/7/2026 | 05 | médio | falar de ordem de grandeza, sem número fixo |
 | Quando blockchain faz sentido | NIST IR 8202, outubro de 2018 (domínio público nos EUA) | 10 | baixo | base da árvore de decisão |
