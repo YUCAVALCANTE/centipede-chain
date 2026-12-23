@@ -4,7 +4,7 @@ A meta é **avaliar a aderência à WCAG 2.2 nível AA, sem alegar conformidade 
 
 ## Auditoria automática de 23/12/2026
 
-**Como foi feita:** axe-core 4 no Chromium (Playwright), com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas do axe, em três tamanhos: computador (1280 px), iPhone 13 e 320 px. Além do axe, o teste confere rolagem lateral, alvos de toque (24 px; 44 px nos controles do celular) e se o foco do teclado fica sempre à vista, sem sumir atrás do rodapé fixo (2.4.11). O script é `testes/acessibilidade.mjs` e roda no GitHub a cada envio e pull request (check `conteudo`).
+**Como foi feita:** axe-core 4 no Chromium (Playwright), com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas do axe, em três tamanhos: computador (1280 px), iPhone 13 e 320 px. Além do axe, o teste confere rolagem lateral, alvos de toque (24 px; 44 px nos controles do celular) e se o foco do teclado fica sempre à vista, sem sumir atrás do rodapé fixo (2.4.11). O script é `testes/acessibilidade.mjs` e roda no GitHub a cada pull request e na main (check `conteudo`).
 
 **O que foi auditado em cada tamanho:** 25 telas (início, parede com progresso, inglês, ajustes, entrar, cartão, escolha, resposta certa e errada, número com pistas, revisar conceito, fim de lição, revisão, caderno, coleção, diagnóstico, certificado, ementa, aula, 404 e o percurso do teclado) e todos os tipos e modos de bancada em três momentos: previsão, bancada aberta e bancada resolvida.
 

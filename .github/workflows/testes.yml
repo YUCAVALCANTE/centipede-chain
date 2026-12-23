@@ -1,10 +1,11 @@
 name: Testes
 
-# Roda a cada envio e a cada pull request: confere se o jogo, a ementa, as lições e as páginas de aula estão em dia com os
+# Roda a cada pull request e na main: confere se o jogo, a ementa, as lições e as páginas de aula estão em dia com os
 # geradores, a sintaxe do JavaScript, a lógica, a conta, joga as 40 lições e os 10 desafios de ponta a ponta no Chromium
 # e faz a auditoria de acessibilidade (axe, WCAG 2.2 AA) no computador, no iPhone e em 320 px.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -30,16 +31,18 @@ jobs:
         run: |
           python3 -m json.tool manifest.webmanifest > /dev/null
           python3 -m json.tool docs/github/ruleset-centipede-chain.json > /dev/null
+      - name: Navegador e axe para os testes
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
       - name: Lógica do jogo
         run: node --test testes/logica.test.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
         # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
         # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
         run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
-      - name: Navegador (jogo de ponta a ponta, conta e acessibilidade)
+      - name: Jogo de ponta a ponta, conta e acessibilidade
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
-          npx playwright install --with-deps chromium
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node testes/jogo.mjs http://localhost:8765/
