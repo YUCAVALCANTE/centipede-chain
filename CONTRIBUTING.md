@@ -13,6 +13,7 @@
 
 - Todo texto em português e inglês, em linguagem simples, sem exigir programação.
 - Três pistas por exercício (pergunta, onde olhar, exemplo resolvido) e previsão antes de mexer nas bancadas que surpreendem.
+- Nas perguntas de escolha, a certa não pode se entregar: posição variada, tamanhos parecidos e às vezes uma errada mais comprida. O gerador confere e recusa o desequilíbrio.
 - Toda situação diz onde simplifica.
 - Caso real só com fonte e data, anotado em `docs/cku.md`. Venceu a revisão, confira de novo.
 - Fora do escopo, pelo GDD: ensinar a investir, recomendar ativos, usar dinheiro ou chaves de verdade e programar contratos.
