@@ -17,9 +17,18 @@ def ceu(y=330, seed=1):
     return s
 
 
+NUVENS = [
+    [(-124, 14), (-100, -8), (-66, -12), (-44, -38), (0, -48), (34, -30), (62, -34), (90, -12), (128, 0), (136, 14), (40, 20), (-60, 20)],
+    [(-132, 16), (-112, -2), (-74, -8), (-40, -20), (0, -16), (26, -34), (64, -46), (94, -24), (112, -4), (134, 6), (130, 18), (30, 20), (-70, 21)],
+    [(-90, 15), (-84, -10), (-58, -22), (-34, -46), (-4, -40), (22, -58), (56, -42), (66, -18), (92, -8), (98, 12), (40, 20), (-40, 20)],
+    [(-142, 12), (-118, 0), (-82, -4), (-58, -22), (-24, -18), (6, -26), (44, -12), (76, -18), (108, -4), (146, 4), (140, 15), (60, 18), (-60, 18)],
+]
+
+
 def nuvem(x, y, k=1):
-    """Nuvem de pincel: contorno inteiro, copa irregular sem volutas e sombra em pinceladas por dentro."""
-    p = [(-124, 14), (-100, -8), (-66, -12), (-44, -38), (0, -48), (34, -30), (62, -34), (90, -12), (128, 0), (136, 14), (40, 20), (-60, 20)]
+    """Nuvem de pincel: contorno inteiro, copa irregular sem volutas e sombra em pinceladas por dentro. São quatro
+    silhuetas; o lugar em que ela fica escolhe a dela, e assim duas vizinhas não saem iguais."""
+    p = NUVENS[int(x // 10 + y) % 4]
     s = mancha(p, 0) + recorte(p, mancha([(-140, 6), (-40, 0), (30, -8), (150, -4), (150, 40), (-140, 40)], .13)
                               + "".join(traco([(a, b), (a + c * .5, b + 3), (a + c, b - 1)], 4, .26) for a, b, c in ((-96, 9, 70), (-10, 4, 84), (40, -10, 66), (-46, -10, 40), (70, 10, 50))))
     return g(s + contorno(p, 2.6, .55), x, y, k)
@@ -315,7 +324,7 @@ def azulejo_solto(x, y, L, m, d=.05, rot=0):
 
 
 def c02():  # Fingerprint: a olaria, onde cada peça sai com a própria marca
-    s = ceu(seed=2) + nuvem(420, 80, 1) + nuvem(980, 120, .8)
+    s = ceu(seed=2) + nuvem(130, 104, 1) + nuvem(980, 120, .8)
     s += monte([(-20, 300), (260, 340), (520, 286), (860, 340), (1160, 278), (1460, 330)], .16, linha=.5, seed=3)
     s += monte([(-20, 396), (420, 376), (900, 398), (1460, 372)], .3, seed=9)
     s += oliveira(140, 440, 1.2, 2) + oliveira(1310, 436, 1.25, 7) + cipreste(1200, 430, 140)
@@ -600,7 +609,7 @@ def c10():  # Verdict: a Casa da Câmara, no alto da vila
 def abertura():
     """Paisagem de abertura (1440 x 648, 20 x 9): monte calmo à esquerda, onde fica o letreiro; a vila à direita e, na
     frente dela, o caminho livre por onde a centopeia passa. No celular aparece o trecho de x = 640 a 1360."""
-    s = ceu(300, 11) + nuvem(720, 74, .9) + nuvem(1290, 96, 1) + passaros(960, 90, 4)
+    s = ceu(300, 11) + nuvem(762, 140, .75) + nuvem(1216, 150, .85) + passaros(888, 106, 3)
     s += monte([(-20, 330), (180, 262), (460, 322), (760, 252), (1100, 306), (1460, 236)], .15, linha=.45, seed=1)
     s += monte([(-20, 420), (260, 380), (620, 404), (980, 392), (1460, 380)], .24, linha=.6, seed=2)
     s += cipreste(560, 416, 150) + cipreste(612, 420, 110)

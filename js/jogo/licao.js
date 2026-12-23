@@ -4,7 +4,7 @@
 // Errou de primeira? A explicação aparece e a pergunta volta no fim da lição, uma vez. Antes de cada bancada,
 // a pessoa prevê o resultado e diz quanta certeza tem (prever antes de ver é o que mais ensina, Hundhausen 2002).
 import { t, tx, L } from './i18n.js';
-import { h, limpar, anunciar, rico, fala } from './ui.js';
+import { h, limpar, anunciar, rico, fala, retrato, posar, preparar } from './ui.js';
 import { centopeia, reagir, segmentosDe } from './centopeia.js';
 import { azulejo } from './azulejo.js';
 import { impressaoDe, marcasDe } from './corrente.js';
@@ -23,7 +23,7 @@ function cartaoIdeia(c, def, k, total) {
   return h('section', { class: 'cartao-ideia' },
     h('p', { class: 'kicker' }, L('Nova ideia', 'New idea'), ` · ${k + 1}/${total}`),
     c.titulo ? h('h2', {}, tx(c.titulo)) : null,
-    fala(quem, ...textos(c.texto)),
+    fala(quem, ['', 'olha', ''][k % 3], ...textos(c.texto)),
     c.termo ? h('aside', { class: 'termo-novo' }, h('p', { class: 'termo-rot' }, L('Palavra nova', 'New word')),
       h('p', {}, h('b', {}, tx(c.termo.termo)), ' · ', tx(c.termo.def))) : null,
     k === 0 ? simplificacao(def) : null);
@@ -31,7 +31,7 @@ function cartaoIdeia(c, def, k, total) {
 
 // Toda situação avisa onde simplifica: a vila é inventada, os casos do Porto são resumos, e cada bancada diz o que é
 // diferente numa rede de verdade.
-const hash = () => L('aqui a impressão tem 4 sinais e a conta é didática; a SHA-256, usada de verdade, tem 64, e ninguém consegue achar duas iguais.', 'here the fingerprint has 4 characters and a teaching formula; SHA-256, used for real, has 64, and nobody can find two alike.');
+const hash = () => L('aqui a impressão tem 4 sinais e a conta é didática; a SHA-\u2060256, usada de verdade, tem 64, e ninguém consegue achar duas iguais.', 'here the fingerprint has 4 characters and a teaching formula; SHA-\u2060256, used for real, has 64, and nobody can find two alike.');
 const SIMPLIFICA = {
   impressao: hash, corrente: hash,
   prova: d => d.modo === 'sorteio' ? L('o sorteio real usa muitos participantes, punições e regras que variam de rede para rede.', 'real draws involve many participants, penalties and rules that vary from network to network.') : L('a conta aqui leva segundos; numa rede grande, máquinas do mundo todo tentam trilhões de números por segundo.', 'the sum here takes seconds; on a large network, machines worldwide try trillions of numbers a second.'),
@@ -95,11 +95,14 @@ export function abrirLicao(def, raiz, opts = {}) {
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
   // a lição acontece no lugar do mundo dela: o painel pintado fecha a parede atrás do quadro
   const lugar = h('div', { class: 'foco-lugar', 'aria-hidden': 'true' }, [1, 2, 3].map(() => h('img', { src: `img/arte/${opts.cena || 'm05'}.webp`, alt: '', width: 1440, height: 576 })));
-  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, lugar, topo, h('div', { class: 'envelope foco-meio' }, palco), rodape);
+  const ceu = h('div', { class: `foco-ceu ceu-${parseInt((opts.cena || 'm05').slice(1), 10) % 3}`, 'aria-hidden': 'true' }, h('div', { class: 'foco-parede' }));
+  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, ceu, lugar, topo, h('div', { class: 'envelope foco-meio' }, palco), rodape);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
+  // o chão da vila assenta no alto do rodapé, que cresce quando chega a explicação
+  new ResizeObserver(() => tela.style.setProperty('--rodape', `${rodape.offsetHeight}px`)).observe(rodape);
 
-  let acaoPrincipal = () => {};
+  let acaoPrincipal = () => {}, quemFala = 'centipede';
   principal.addEventListener('click', () => acaoPrincipal());
   const teclas = e => {
     if (e.key === 'Enter' && !e.shiftKey && document.activeElement?.tagName === 'INPUT' && document.activeElement.type === 'text') { e.preventDefault(); if (!principal.disabled) acaoPrincipal(); }
@@ -120,8 +123,11 @@ export function abrirLicao(def, raiz, opts = {}) {
   }
   function limparRetorno() { rodape.classList.remove('ok', 'nao'); limpar(retornoEl); }
   function mostrarRetorno(ok, titulo, ...linhas) {
+    // quem fez a pergunta reage: na própria fala e aqui embaixo, onde a pessoa está olhando
+    const pose = ok ? 'feliz' : 'susto';
+    posar(palco.querySelector('.exercicio > .fala .retrato'), quemFala, pose);
     rodape.classList.remove('ok', 'nao'); rodape.classList.add(ok ? 'ok' : 'nao');
-    limpar(retornoEl).append(h('div', { class: 'ret-icone', 'aria-hidden': 'true' }, ok ? '✓' : '!'),
+    limpar(retornoEl).append(h('div', { class: 'ret-quem', 'aria-hidden': 'true' }, retrato(quemFala, pose), h('span', { class: 'ret-icone' }, ok ? '✓' : '!')),
       h('div', {}, h('p', { class: 'ret-titulo' }, titulo), ...linhas.filter(Boolean).map(x => x instanceof Node ? x : rico(x))));
   }
   function avancar() {
@@ -147,7 +153,8 @@ export function abrirLicao(def, raiz, opts = {}) {
   // ---------- exercícios ----------
   function mostrarExercicio(passo) {
     const ex = passo.ex;
-    const quem = ex.quem || def.quem || 'centipede';
+    const quem = quemFala = ex.quem || def.quem || 'centipede';
+    preparar(quem);
     let errouAqui = false, nPista = 0, feito = false;
     const pistasEl = h('div', { class: 'pistas', 'aria-live': 'polite' });
     const pistas = ex.pistas || [];
@@ -165,7 +172,7 @@ export function abrirLicao(def, raiz, opts = {}) {
 
     const kicker = ex.previsao ? L('Preveja e teste', 'Predict and test') : ex.tipo === 'bancada' ? L('Na bancada', 'At the bench') : L('Pratique', 'Practice');
     const cab = [h('p', { class: 'kicker' }, revisao && ex._origem ? `${L('Revisão', 'Review')} · ${tx(ex._origem)}` : kicker),
-      fala(quem, ...textos(ex.pergunta))];
+      fala(quem, ex.tipo === 'bancada' ? 'olha' : '', ...textos(ex.pergunta))];
     const corpo = h('div', { class: 'ex-corpo' });
     limpar(palco).append(h('section', { class: `exercicio ex-${ex.tipo}`, 'data-ex': ex.id || '' }, ...cab, corpo, pistasEl, ex.tipo === 'bancada' || !def.cartoes?.length ? simplificacao(def, ex) : null));
 
@@ -327,7 +334,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     limpar(palco).append(h('section', { class: 'fim-licao' },
       h('figure', { class: 'fim-peca' }, azulejo(marca, { classe: 'queimando', nitidez: 2 }),
         h('figcaption', {}, L('Sua peça na parede', 'Your tile on the wall'), ' ', h('code', {}, marca))),
-      h('div', { class: 'fim-centopeia', 'aria-hidden': 'true' }, centopeia({ n: segmentosDe(opts.C.ordem.filter(E.concluida).length, opts.C.ordem.length), marcas: marcasDe(opts.C, E.concluida), altura: 110, pos: .5, nova: true })),
+      h('div', { class: 'fim-centopeia', 'aria-hidden': 'true' }, centopeia({ n: segmentosDe(opts.C.ordem.filter(E.concluida).length, opts.C.ordem.length), marcas: marcasDe(opts.C, E.concluida), altura: 170, pos: .5, ergue: 1 })),
       h('p', { class: 'kicker' }, def.tipo === 'desafio' ? L('Desafio vencido', 'Challenge beaten') : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },

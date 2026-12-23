@@ -96,11 +96,15 @@ def risco():
 
 
 def prateleira():
-    """Tábua da oficina onde os blocos ficam apoiados (96 x 40), repetida na horizontal."""
-    s = mancha([(-4, 0), (100, 0), (100, 16), (-4, 16)], .3, False) + mancha([(-4, 16), (100, 16), (100, 26), (-4, 26)], .72, False)
-    s += mancha([(36, 26), (60, 26), (56, 38), (48, 40), (40, 38)], .5, False) + contorno([(36, 26), (60, 26), (56, 38), (40, 38)], 2, .9, False)
-    s += "".join(traco([(-4, y), (100, y)], w, .95, False, ponta=1) for y, w in ((1.5, 2.6), (16, 1.8), (25.5, 2.8)))
-    return s + traco([(12, 7), (40, 9), (74, 6)], 1.4, .55) + traco([(30, 12), (62, 13)], 1.2, .5)
+    """Metade da tábua comprida da oficina (480 x 40, cinco mãos-francesas). O gerar_arte espelha para fechar a peça
+    inteira (960 x 40): as pontas casam no mesmo tom, sem emenda, e o veio só se repete a cada dez apoios."""
+    s = mancha([(-4, 0), (484, 0), (484, 16), (-4, 16)], .3, False) + mancha([(-4, 16), (484, 16), (484, 26), (-4, 26)], .72, False)
+    for k in range(5):
+        x = k * 96
+        s += mancha([(x + 36, 26), (x + 60, 26), (x + 56, 38), (x + 48, 40), (x + 40, 38)], .5, False) + contorno([(x + 36, 26), (x + 60, 26), (x + 56, 38), (x + 40, 38)], 2, .9, False)
+    s += "".join(traco([(-4, y), (484, y)], w, .95, False, ponta=1) for y, w in ((1.5, 2.6), (16, 1.8), (25.5, 2.8)))
+    veios = ((14, 7, 88), (70, 12, 60), (150, 6, 120), (182, 11, 44), (262, 12.5, 96), (318, 6.5, 52), (392, 9, 74), (440, 12.5, 30))
+    return s + "".join(traco([(x, y), (x + c * .45, y + 1.4), (x + c, y - .8)], 1.4, .52) for x, y, c in veios)
 
 
 def elo(quebrado=False):
@@ -108,9 +112,13 @@ def elo(quebrado=False):
     p = [(8, 20), (12, 9), (26, 6), (46, 6), (60, 9), (64, 20), (60, 31), (46, 34), (26, 34), (12, 31)]
     if not quebrado:
         return contorno(p, 9, .9) + contorno(p, 2.2, .35)
-    s = traco([(30, 5), (16, 7), (7, 20), (16, 33), (26, 35)], 9, .9, ponta=.5) + traco([(44, 8), (58, 7), (66, 20), (57, 34), (40, 32)], 9, .9, ponta=.5)
-    return s + traco([(33, 14), (37, 10)], 3, .8) + traco([(34, 28), (38, 32)], 3, .8) + traco([(35, 20), (38, 21)], 3, .8)
+    # o mesmo elo, com o mesmo filete, partido ao meio: as metades se afastam e as pontas ficam lascadas
+    esq = [(28, 6), (19, 7), (10, 10), (6, 20), (10, 30), (18, 33), (25, 34)]
+    dirr = [(45, 6), (54, 7), (62, 10), (66, 20), (62, 30), (53, 33), (48, 34)]
+    s = "".join(traco(m, 9, .9, ponta=1) + traco(m, 2.2, .35, ponta=.8) for m in (esq, dirr))
+    s += "".join(mancha(q, .9, False) for q in ([(27, 1.6), (31.5, 3), (29, 5.5), (32.5, 8), (27, 10.4)], [(24, 29.6), (30, 31), (27, 33.6), (29.5, 37), (24, 38.4)], [(46, 1.6), (43, 4), (45, 6.5), (41.5, 9.4), (46, 10.4)], [(49, 29.6), (44, 32.4), (46.5, 35), (43.5, 38), (49, 38.4)]))
+    return s + "".join(mancha(q, .85, False) for q in ([(34, 15), (39, 13), (38, 18)], [(35, 23), (40, 25), (35, 28)]))
 
 
-ORNATOS = {"prateleira": (96, 40, prateleira), "elo": (72, 40, elo), "elo-quebrado": (72, 40, lambda: elo(True)), "risco": (144, 144, risco), "parede": (288, 288, parede), "cercadura": (144, 144, cercadura), "placa": (96, 96, placa), "placa-escolhida": (96, 96, lambda: placa(.95, .16)),
+ORNATOS = {"prateleira": (480, 40, prateleira), "elo": (72, 40, elo), "elo-quebrado": (72, 40, lambda: elo(True)), "risco": (144, 144, risco), "parede": (288, 288, parede), "parede-cena": (288, 288, parede), "cercadura": (144, 144, cercadura), "placa": (96, 96, placa), "placa-escolhida": (96, 96, lambda: placa(.95, .16)),
            "vidrado": (480, 144, vidrado), "vidrado-escuro": (480, 144, lambda: vidrado(.9)), "friso": (144, 36, friso)}

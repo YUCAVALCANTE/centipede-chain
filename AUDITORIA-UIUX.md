@@ -12,9 +12,19 @@
 | Jogo montado 2 | 39 capturas | Reprovado por pouco: árvores cortadas pelos caminhos, torre cortada no certificado e parecer final com cara de formulário. |
 | Jogo montado 3 | 39 capturas | **Aprovado**, sem bloqueantes. Dos 12 pontos de polimento, os 9 abaixo entraram antes de publicar. |
 
-Polimento feito depois da aprovação: opções da régua cabendo na largura do celular, corrente do certificado passando pelo eixo das peças, centopeia curta que acompanha o progresso da lição, aviso da meta dentro do botão, fundo azul só para o que está escolhido, molduras iguais nos quadros da comporta, árvore longe do caminho no celular, respiro nas molduras e título maior no certificado. A peça nova também aparece maior no segmento que a recebeu.
+Polimento feito depois da aprovação: opções da régua cabendo na largura do celular, corrente do certificado passando pelo eixo das peças, centopeia curta que acompanha o progresso da lição, aviso da meta dentro do botão, fundo azul só para o que está escolhido, molduras iguais nos quadros da comporta, árvore longe do caminho no celular, respiro nas molduras e título maior no certificado.
 
-**Ficou para depois:** mais poses para a centopeia e para o Caco, cena mais alta em telas muito altas, coleção como prateleira contínua e um lacre próprio para cada morador.
+## Segunda leva: nada fica como opcional
+
+Os quatro pontos que tinham ficado para depois foram feitos: nove poses novas (a centopeia, o Caco e o Mestre Ouri examinam a peça, comemoram e se encolhem), cenário e parede em qualquer altura de tela, coleção em prateleiras contínuas e um lacre para cada morador. O crítico recebeu só as capturas (52, no computador, no celular e numa janela muito alta) e tudo o que ele apontou foi feito, até aprovar sem nenhum pedido.
+
+| Rodada | Resultado |
+|---|---|
+| 1 | Reprovado, 22 pontos: antena cortada no certificado, cena por cima da moldura da coleção, centopeia enrolada parecendo um "9", patas do ouriço, cenário decepado pelo rodapé, textos e espaços. |
+| 2 | Reprovado por pouco, 10 pontos: torre desbotada, bandeira cortada na abertura do celular, centopeia enrolada sem patas à vista, emendas do friso e da tábua, elo quebrado diferente do inteiro. |
+| 3 | Reprovado por pouco, 14 pontos: antenas soltas, tentáculos do caracol parecendo bico, nuvens todas iguais, barras genéricas nas conquistas, campo do nome com cara de formulário, algarismos desalinhados. |
+| 4 | Reprovado por pouco, 3 pontos: malha da parede diferente da malha da cena, legendas coladas e medidas desalinhadas no celular. |
+| 5 | **Aprovado**, sem nenhuma mudança a pedir. |
 
 ## Heurísticas de Nielsen
 

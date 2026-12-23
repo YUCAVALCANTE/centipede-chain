@@ -518,6 +518,10 @@ function prova(def, ctx) {
 // =====================================================================
 // 8. Selo: conferir assinaturas com a chave pública e aceitar ou recusar cada pedido
 // =====================================================================
+// Cada morador tem o próprio lacre. O falso copia o desenho direitinho: é por isso que só a conferência decide.
+const LACRES = { Rosa: 'rosa', Bento: 'bento', Lina: 'lina', Associação: 'associacao' };
+const lacreDe = de => LACRES[de.pt] ? `lacre-${LACRES[de.pt]}` : 'lacre';
+const donoDe = de => de.pt === 'Associação' ? L('da Associação', 'the Association') : L(`de ${de.pt}`, de.en);
 function selo(def, ctx) {
   const area = retornoArea();
   let certas = 0;
@@ -532,10 +536,10 @@ function selo(def, ctx) {
       res.append(rico(p.fb, 'p', { class: 'small' }));
       if (certas === def.pedidos.length) { area.dizer(L('Todos os pedidos conferidos.', 'All requests checked.'), 'ok'); ctx.aoMeta(); }
     };
-    const conf = botao(L(`Conferir com a chave pública: ${tx(p.de)}`, `Check with the public key: ${tx(p.de)}`), () => { conf.hidden = true; som('carimbo'); sim.disabled = nao.disabled = false;
-      res.append(h('div', { class: 'selo-par' }, h('figure', {}, azulejo(daMsg), h('figcaption', {}, L('Da mensagem', 'From the message'), ' ', code(daMsg))), h('figure', {}, azulejo(doSelo), h('figcaption', {}, L('De dentro do selo', 'From inside the seal'), ' ', code(doSelo))))); sim.focus(); }, 'alt mini');
+    const conf = botao(L(`Conferir com a chave pública ${donoDe(p.de)}`, `Check with the public key of ${donoDe(p.de)}`), () => { conf.hidden = true; som('carimbo'); sim.disabled = nao.disabled = false;
+      res.append(h('div', { class: 'selo-par' }, h('figure', {}, azulejo(daMsg), h('figcaption', {}, h('span', {}, L('Da mensagem', 'From the message')), ' ', code(daMsg))), h('figure', {}, azulejo(doSelo), h('figcaption', {}, h('span', {}, L('De dentro do selo', 'From inside the seal')), ' ', code(doSelo))))); sim.focus(); }, 'alt mini');
     const sim = botao(L('Aceitar', 'Accept'), () => decidir(true), 'alt mini', { disabled: true }), nao = botao(L('Recusar', 'Refuse'), () => decidir(false), 'alt mini', { disabled: true });
-    const li = h('li', { class: 'pedido' }, arte('lacre', 'pedido-lacre'), h('p', { class: 'doc-n' }, L(`Pedido ${i + 1} · diz ser de ${tx(p.de)}`, `Request ${i + 1} · claims to be from ${tx(p.de)}`)), h('p', { class: 'doc-txt' }, texto), conf, res, h('div', { class: 'acoes esq' }, sim, nao));
+    const li = h('li', { class: 'pedido' }, arte(lacreDe(p.de), 'pedido-lacre'), h('p', { class: 'doc-n' }, L(`Pedido ${i + 1} · diz ser ${donoDe(p.de)}`, `Request ${i + 1} · claims to be from ${donoDe(p.de)}`)), h('p', { class: 'doc-txt' }, texto), conf, res, h('div', { class: 'acoes esq' }, sim, nao));
     return li;
   });
   return { el: h('div', { class: 'b-selo' }, h('ol', { class: 'docs' }, itens), area.el), pronta: () => certas === def.pedidos.length };
@@ -718,7 +722,7 @@ function parecer(def, ctx) {
     else if (!r.passou) { som('erro'); ctx.aoErro?.(`parecer:${r.total}`); }
   }, 'primario');
   escrever();
-  return { el: h('div', { class: 'b-parecer' }, h('div', { class: 'carta-camara' }, arte('lacre', 'carta-lacre'), rico(def.caso)), fita, folha, mesa, h('div', { class: 'acoes esq' }, entregar), area), pronta: () => feita };
+  return { el: h('div', { class: 'b-parecer' }, h('div', { class: 'carta-camara' }, arte('lacre-camara', 'carta-lacre'), rico(def.caso)), fita, folha, mesa, h('div', { class: 'acoes esq' }, entregar), area), pronta: () => feita };
 }
 
 const TIPOS = { classificar, ordenar, impressao, corrente, casas, consenso, prova, selo, custodia, contrato, arvore, parecer };

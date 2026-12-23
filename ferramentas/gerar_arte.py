@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI / "arte"))
@@ -22,6 +22,7 @@ from bichos import FIGURAS  # noqa: E402
 from cenas import CENAS, abertura  # noqa: E402
 from objetos import OBJETOS  # noqa: E402
 from ornato import ORNATOS, rodape_painel  # noqa: E402
+from poses import POSES  # noqa: E402
 from pincel import contorno, g, mancha, monte_retrato, recorte, svg  # noqa: E402
 
 RAIZ = AQUI.parent
@@ -32,12 +33,15 @@ ESC = 2
 
 def medalhao(nome):
     """Retrato de fala: um azulejo de 240 x 240 com o bicho inteiro ou a cabeça, sobre um chão pintado."""
-    w, h, fn = FIGURAS[nome]
-    k = {"centipede": 1, "caco": .84, "ouri": .8}[nome]
+    if nome in POSES:
+        bicho = POSES[nome]()
+    else:
+        w, h, fn = FIGURAS[nome]
+        k = {"centipede": 1, "caco": .84, "ouri": .8}[nome]
+        bicho = g(fn(), (240 - w * k) / 2, 0 if nome == "centipede" else 226 - h * k, k)
     fundo = mancha([(7, 7), (233, 7), (233, 233), (7, 233)], .05, False)
     chao = monte_retrato()
-    y = 0 if nome == "centipede" else 226 - h * k
-    dentro = recorte([(8, 8), (232, 8), (232, 232), (8, 232)], chao + g(fn(), (240 - w * k) / 2, y, k), False)
+    dentro = recorte([(8, 8), (232, 8), (232, 232), (8, 232)], chao + bicho, False)
     return fundo + dentro + contorno([(7, 7), (233, 7), (233, 233), (7, 233)], 5, .95, False) + contorno([(15, 15), (225, 15), (225, 225), (15, 225)], 1.8, .7, False)
 
 
@@ -50,11 +54,11 @@ def main():
         tarefas[n] = (1440, 576, lambda fn=fn: fn() + rodape_painel(), "painel")
     for n in ("segmento", "pata", "cauda", "cabeca", "caco", "ouri"):
         tarefas[n] = (*FIGURAS[n], "bicho")
-    for n in ("centipede", "caco", "ouri"):
+    for n in ("centipede", "caco", "ouri", *POSES):
         tarefas[f"fala-{n}"] = (240, 240, lambda n=n: medalhao(n), "bicho")
     tarefas |= OBJETOS
     for n, (w, h, fn) in ORNATOS.items():
-        tarefas[n] = (w, h, fn, "parede" if n == "parede" else "ornato")
+        tarefas[n] = (w, h, fn, {"parede": "parede", "parede-cena": "painel"}.get(n, "ornato"))
     tarefas = {n: v for n, v in tarefas.items() if quer(n)}
     ARTE.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -73,6 +77,9 @@ def main():
                 out = figura(im, ESC, semente)
             elif tipo == "ornato":
                 out = ornamento(im, ESC, semente, vazado=n in ("placa", "prateleira", "elo", "elo-quebrado"))
+                if n == "prateleira":  # a outra metade é o espelho desta: as pontas sempre casam
+                    meia, out = out, Image.new("RGBA", (out.width * 2, out.height))
+                    out.paste(meia, (0, 0)); out.paste(ImageOps.mirror(meia), (meia.width, 0))
                 if n == "placa":  # a mesma placa em barro: o esmalte quebrou
                     a = np.asarray(out)[..., 3:].astype(float) / 255
                     Image.fromarray((np.array([250, 238, 230]) * (1 - a) + np.array([163, 71, 42]) * a).astype("uint8")).save(ARTE / "placa-barro.webp", quality=84)
