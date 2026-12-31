@@ -48,5 +48,5 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para saber onde fica cada coisa, [ACESSI
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
 - Fontes (Playfair Display, Source Sans 3, JetBrains Mono): SIL Open Font License, em `fontes/`.
-- supabase-js (só para a conta opcional): MIT, em `js/vendor/`.
+- supabase-js (só para a conta): MIT, em `js/vendor/`.
 - Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
