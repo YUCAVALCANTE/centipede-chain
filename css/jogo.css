@@ -674,3 +674,15 @@ dialog hr { border: 0; border-top: 3px solid var(--claro); }
 html.alto-contraste { --tinta2: #14213d; --cobalto: #143a80; --claro: #3f63a4; --rejunte: #a49d8b; }
 html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 @media print { .topo, .cert-emitir, .voltar, .acoes, .sobre, .rodape-jogo { display: none; } body { background: none; } }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #F7F5EF; color: #123a8c; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+/* ---------- a parede mais curta: só o mundo atual fica aberto ---------- */
+.mundo.recolhido > .painel { height: calc(var(--peca) * 3); }
+.mundo.recolhido > .painel img { height: calc(var(--peca) * 8); margin-top: calc(var(--peca) * -3); }
+.mundo.recolhido .trilha { display: none; }
+.mundo.recolhido .mundo-faixa { align-items: center; padding-bottom: calc(var(--peca) * .5); }
+.abre-licoes { margin: 0 0 1rem; } .recolhido .abre-licoes { margin: 0; }

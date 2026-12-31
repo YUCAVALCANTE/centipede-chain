@@ -3,6 +3,7 @@
 // Barra de progresso no topo, botão fixo embaixo, pistas em três degraus e "Revisar conceito" sempre à mão.
 // Errou de primeira? A explicação aparece e a pergunta volta no fim da lição, uma vez. Antes de cada bancada,
 // a pessoa prevê o resultado e diz quanta certeza tem (prever antes de ver é o que mais ensina, Hundhausen 2002).
+import { oiDaTela } from './espera.js';
 import { t, tx, L } from './i18n.js';
 import { h, limpar, anunciar, rico, fala, retrato, posar, preparar } from './ui.js';
 import { centopeia, reagir, segmentosDe } from './centopeia.js';
@@ -99,6 +100,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, ceu, lugar, topo, h('div', { class: 'envelope foco-meio' }, palco), rodape);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
+  oiDaTela(tela, () => [bicho, ...palco.querySelectorAll('.fala .retrato')], () => bicho.reagir('feliz'));
   // o chão da vila assenta no alto do rodapé, que cresce quando chega a explicação
   new ResizeObserver(() => tela.style.setProperty('--rodape', `${rodape.offsetHeight}px`)).observe(rodape);
 

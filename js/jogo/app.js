@@ -180,7 +180,7 @@ function secaoMundos(n) {
       const ids = idsMundo(m), aberto = liberada(ids[0]), aqui = ids.includes(prox) || (!prox && k === C.mundos.length - 1);
       const feitas = ids.filter(feita).length;
       const pos = Math.max(0, aqui && prox ? ids.indexOf(prox) : 4);
-      return h('li', { class: `mundo ${completo(m) ? 'completo' : ''} ${aqui ? 'aqui' : ''} ${aberto ? '' : 'por-pintar'}`, id: `mundo-${m.numero}` },
+      return h('li', { class: `mundo ${completo(m) ? 'completo' : ''} ${aqui ? 'aqui' : ''} ${aberto ? '' : 'por-pintar'} ${aqui ? '' : 'recolhido'}`, id: `mundo-${m.numero}` },
         painel(cena(m)),
         h('div', { class: 'mundo-faixa' },
           h('div', { class: 'mundo-txt' },
@@ -190,8 +190,18 @@ function secaoMundos(n) {
             h('p', { class: 'mundo-prog' }, completo(m) ? L('Painel completo', 'Panel complete') : aberto ? L(`${feitas} de ${ids.length} peças`, `${feitas} of ${ids.length} tiles`) : L('Ganha cor quando o lugar anterior ficar pronto', 'Gains colour once the previous place is done'))),
           h('div', { class: 'mundo-fiada' },
             aqui ? h('div', { class: 'passeio', 'aria-hidden': 'true' }, centopeia({ n, marcas: marcasDe(C, feita), altura: 96, classe: 'viva', pos: pos / 4 })) : null,
-            h('ol', { class: 'trilha' }, ids.map(id => itemLicao(id, id === prox))))));
+            aqui ? null : botaoLicoes(m, ids.length),
+            h('ol', { class: 'trilha', id: `trilha-${m.numero}` }, ids.map(id => itemLicao(id, id === prox))))));
     })));
+}
+
+// só o mundo em que a pessoa está fica aberto; os outros mostram uma faixa do painel e abrem as lições num clique
+function botaoLicoes(m, n) {
+  const rot = v => v ? L('Fechar as lições', 'Hide the lessons') : L(`Ver as ${n} lições`, `Show the ${n} lessons`);
+  return h('button', { type: 'button', class: 'btn alt mini abre-licoes', 'aria-expanded': 'false', 'aria-controls': `trilha-${m.numero}`, onclick: e => {
+    const v = !e.currentTarget.closest('.mundo').classList.toggle('recolhido');
+    e.currentTarget.setAttribute('aria-expanded', String(v)); e.currentTarget.firstChild.textContent = rot(v);
+  } }, rot(false), h('span', { class: 'visualmente-oculto' }, `: ${tx(m.titulo)}`));
 }
 
 function itemLicao(id, atual) {
