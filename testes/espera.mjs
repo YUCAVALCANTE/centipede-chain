@@ -41,6 +41,51 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 
   const botao = p.locator('.letreiro a.btn').first(); await botao.waitFor(); const c = await botao.boundingBox();
   ok(c.y + c.height <= viewport.height, `botão de começar na primeira tela em ${viewport.width}x${viewport.height} (termina em ${Math.round(c.y + c.height)})`);
 }
+// o bicho anda no mapa: da lição de antes até a de agora, uma vez só, quando ela aparece na tela
+{
+  const { mundos } = await (await fetch(`${BASE}conteudo/mundos.json`)).json();
+  const ordem = mundos.filter(m => m.jogavel !== false).flatMap(m => [...m.licoes, m.desafio]);
+  const mapa = async (feitas, antes, opcoes = {}) => {
+    const p = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 800 }, ...opcoes })).newPage();
+    const licoes = Object.fromEntries(ordem.slice(0, feitas).map(id => [id, { concluida: true, concluidaEm: Date.now(), passo: 0 }]));
+    await p.addInitScript(([licoes, antes]) => {
+      if (localStorage.getItem('centipede-chain-caminho')) return;
+      localStorage.setItem('centipede-chain:v1', JSON.stringify({ v: 1, ajustes: {}, licoes, xp: 100, dias: [], meta: { porSemana: 3 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true }));
+      localStorage.setItem('centipede-chain-caminho', antes);
+    }, [licoes, ordem[antes]]);
+    await p.goto(BASE); await p.locator('.passeio canvas').waitFor(); return p;
+  };
+  const guardado = p => p.evaluate(() => localStorage.getItem('centipede-chain-caminho'));
+  // a centopeia é desenhada num canvas: o lugar dela é a coluna do meio dos pixels pintados
+  const onde = p => p.evaluate(() => { const c = document.querySelector('.passeio canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 40) { s += ((i - 3) / 4) % c.width; n++; } return n ? s / n / c.width : -1; });
+  const ver = p => p.locator('.passeio').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await mapa(4, 0, { viewport }); await p.waitForTimeout(500);
+    ok(await guardado(p) === ordem[0], `ela espera o friso aparecer na tela (${viewport.width})`);
+    await ver(p); await p.waitForTimeout(300); const antes = await onde(p); await p.waitForTimeout(3500); const depois = await onde(p);
+    ok(antes >= 0 && depois - antes > .02, `ela anda até a lição da vez (${antes.toFixed(2)} para ${depois.toFixed(2)}, ${viewport.width})`);
+    ok(await guardado(p) === ordem[4], `e guarda o lugar novo (${viewport.width})`);
+    await p.reload(); await ver(p); await p.waitForTimeout(400); const la = await onde(p); await p.waitForTimeout(900);
+    ok(Math.abs(await onde(p) - la) < .02, `sem repetir o passeio (${viewport.width})`);
+  }
+  const p = await mapa(4, 0, { reducedMotion: 'reduce' }); await ver(p); await p.waitForTimeout(900); const la = await onde(p); await p.waitForTimeout(500);
+  ok(la > 0 && Math.abs(await onde(p) - la) < .001, 'com movimento reduzido, ela já fica parada no lugar certo');
+}
+// a voz do bicho tem controle separado dos sons do jogo, e o botão do topo cala os dois
+{
+  const p = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 800 } })).newPage(); const erros = []; p.on('pageerror', e => erros.push(e.message));
+  await p.addInitScript(() => { window.TOQUES = 0; const o = OscillatorNode.prototype.start, s = AudioBufferSourceNode.prototype.start; OscillatorNode.prototype.start = function (...x) { window.TOQUES++; return o.apply(this, x); }; AudioBufferSourceNode.prototype.start = function (...x) { window.TOQUES++; return s.apply(this, x); }; });
+  await p.goto(BASE); const bichinho = p.locator('.palco-bicho canvas'); await bichinho.waitFor();
+  const toca = async () => { await p.waitForTimeout(950); await p.evaluate(() => { window.TOQUES = 0; }); await bichinho.dispatchEvent('click'); return p.evaluate(() => window.TOQUES); };
+  const guardado = () => p.evaluate(() => { const a = JSON.parse(localStorage.getItem('centipede-chain:v1')).ajustes; return [a.sons, a.somBicho].join(); });
+  ok(await toca() > 0, 'clicar no bicho faz ele falar');
+  const topo = p.locator('.controles button[aria-pressed]').first(); await topo.click();
+  ok(await toca() === 0 && await guardado() === 'false,false', 'o botão do topo cala tudo');
+  await p.getByRole('button', { name: 'Ajustes' }).first().click(); await p.getByLabel('Som do bicho').check(); await p.keyboard.press('Escape');
+  ok(await toca() > 0 && await guardado() === 'false,true', 'só o som do bicho ligado');
+  ok(await topo.getAttribute('aria-pressed') === 'true', 'com um dos dois ligado, o botão do topo mostra som');
+  ok(!erros.length, `sem erro na página ${erros}`);
+}
 await b.close();
 console.log(`${oks} conferências ok, ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);

@@ -12,6 +12,7 @@ import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
 import { centopeia, segmentosDe } from './centopeia.js';
 import { azulejo } from './azulejo.js';
 import { impressaoDe, marcasDe } from './corrente.js';
@@ -37,6 +38,7 @@ function aplicarAjustes() {
   raizDoc.toggle('alto-contraste', !!a.contraste);
   raizDoc.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
   ligarSom(a.sons !== false);
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
 }
 
 // O tamanho de uma peça da parede: 20 peças na largura da tela larga, 10 no celular. Tudo se alinha a esse rejunte.
@@ -78,15 +80,16 @@ const cena = m => `m${m.numero}`;
 // ---------- topo ----------
 const trilha = (d, extra = {}) => s('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra });
 const icone = (...filhos) => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ic' }, ...filhos);
+const algumSom = () => somLigado() || vozLigada(); // o botão do topo cala tudo; na roda dentada cada um tem o seu
 const ICONE_SOM = on => icone(s('path', { d: 'M4 9h4l5-4v14l-5-4H4z', fill: 'currentColor' }), trilha(on ? 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' : 'M16 9l5 6M21 9l-5 6'));
 // Dias seguidos: uma fiada de elos, não um foguinho
 const ICONE_ELOS = () => icone(trilha('M9 8H7a4 4 0 0 0 0 8h2M15 8h2a4 4 0 0 1 0 8h-2M8.5 12h7'));
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone som-btn', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
-    const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
-  } }, ICONE_SOM(somLigado()));
+  const btnSom = h('button', { class: 'botao-icone som-btn', type: 'button', 'aria-pressed': String(algumSom()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+    const v = !algumSom(); ligarSom(v); ligarVoz(v); E.ajustar('sons', v); E.ajustar('somBicho', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
+  } }, ICONE_SOM(algumSom()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/', 'aria-label': 'Centipede.chain' }, h('img', { src: 'img/icone-96.png', alt: '', width: 36, height: 36 }), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Centipede', h('i', {}, '.chain'))),
@@ -115,7 +118,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); else document.querySelector(`[aria-label="${t('ajustes')}"]`)?.focus(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, '✕')),
-    caixa(t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('somBicho', vozLigada()); E.ajustar('sons', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarVoz(true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -166,7 +170,29 @@ function telaInicio() {
     secaoMundos(n),
     h('div', { class: 'envelope' }, cartaoRevisao(C)),
     rodape());
+  passear(prox);
   bicho.addEventListener('pointerenter', () => bicho.reagir('feliz'));
+  bicho.addEventListener('click', () => { bicho.reagir('festa'); vozDoBicho(); });
+}
+
+// A centopeia anda pelo friso, da lição em que a pessoa estava da última vez até a de agora. Uma vez só, quando o friso aparece.
+const CAMINHO = 'centipede-chain-caminho'; // só para saber de onde ela vem; não é progresso e não vai para a conta
+const lerCaminho = () => { try { return localStorage.getItem(CAMINHO); } catch { return null; } };
+const guardarCaminho = id => { try { localStorage.setItem(CAMINHO, id); } catch { /* sem armazenamento */ } };
+function deOnde(prox, ids) {
+  const antes = lerCaminho(), de = C.ordem.indexOf(antes);
+  return de < 0 || de > C.ordem.indexOf(prox) ? ids.indexOf(prox) : Math.max(0, ids.indexOf(antes)); // de outro mundo, ela começa na ponta
+}
+function passear(prox) {
+  const friso = raiz.querySelector('.passeio');
+  if (!prox || !friso) return;
+  const ids = idsMundo(mundoDe(prox)), fim = ids.indexOf(prox) / 4;
+  if (!window.IntersectionObserver) { friso.firstChild.irPara(fim); guardarCaminho(prox); return; }
+  const olho = new IntersectionObserver(v => {
+    if (!v.some(x => x.isIntersecting)) return;
+    olho.disconnect(); guardarCaminho(prox); setTimeout(() => friso.firstChild.irPara(fim), 350);
+  }, { threshold: .6 });
+  olho.observe(friso);
 }
 
 // ---------- o mapa: a parede da vila ----------
@@ -189,7 +215,7 @@ function secaoMundos(n) {
             h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
             h('p', { class: 'mundo-prog' }, completo(m) ? L('Painel completo', 'Panel complete') : aberto ? L(`${feitas} de ${ids.length} peças`, `${feitas} of ${ids.length} tiles`) : L('Ganha cor quando o lugar anterior ficar pronto', 'Gains colour once the previous place is done'))),
           h('div', { class: 'mundo-fiada' },
-            aqui ? h('div', { class: 'passeio', 'aria-hidden': 'true' }, centopeia({ n, marcas: marcasDe(C, feita), altura: 96, classe: 'viva', pos: pos / 4 })) : null,
+            aqui ? h('div', { class: 'passeio', 'aria-hidden': 'true' }, centopeia({ n, marcas: marcasDe(C, feita), altura: 96, classe: 'viva', pos: (aqui && prox ? deOnde(prox, ids) : pos) / 4 })) : null,
             aqui ? null : botaoLicoes(m, ids.length),
             h('ol', { class: 'trilha', id: `trilha-${m.numero}` }, ids.map(id => itemLicao(id, id === prox))))));
     })));
