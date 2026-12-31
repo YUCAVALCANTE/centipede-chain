@@ -11,6 +11,7 @@ import { azulejo } from './azulejo.js';
 import { impressaoDe, marcasDe } from './corrente.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
+import { vozDoBicho } from './voz.js';
 import * as E from './estado.js';
 import { conferirNumero, XP, nivelPorXP } from './logica.js';
 import { ev } from './metricas.js';
@@ -81,6 +82,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'));
   const contador = h('span', { class: 'foco-cont' });
   const bicho = centopeia({ n: 7, altura: 62, pelaCabeca: true, marcas: opts.C ? marcasDe(opts.C, E.concluida) : [], classe: 'foco-bicho' });
+  bicho.addEventListener('click', () => { bicho.reagir('feliz'); vozDoBicho(); });
   const sair = () => { if (!revisao && !fim) E.salvarPasso(def.id, pos); opts.aoSair?.(); };
   const topo = h('header', { class: 'foco-topo' },
     h('div', { class: 'envelope foco-topo-linha' },
@@ -351,6 +353,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); reagir(bicho, 'festa'); }, 120);
+    setTimeout(() => { if (bicho.isConnected) vozDoBicho(); }, 1900); // depois da música, o bicho comemora
     anunciar(L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));

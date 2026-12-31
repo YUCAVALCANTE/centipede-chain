@@ -107,6 +107,7 @@ h1:focus, h2:focus, p:focus, main:focus { outline: none; box-shadow: none; }
 .mundo h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 0 0 .3em; }
 .mundo-abertura { max-width: 44ch; }
 .mundo-prog { font-weight: 700; color: var(--fundo); margin: 0; }
+.palco-bicho canvas, .foco-bicho { cursor: pointer; }
 .passeio { height: calc(var(--peca) * 1.35 + 12px); padding-bottom: 12px; margin-bottom: 14px; background: url(../img/arte/friso.webp) 0 100% / auto 12px repeat-x; position: relative; z-index: 2; }
 .mundo.aqui .mundo-faixa { padding-top: calc(var(--peca) * .2); }
 .mundo.aqui .mundo-txt { padding-top: calc(var(--peca) * .25); }
