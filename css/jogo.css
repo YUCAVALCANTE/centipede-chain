@@ -687,3 +687,11 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 .mundo.recolhido .trilha { display: none; }
 .mundo.recolhido .mundo-faixa { align-items: center; padding-bottom: calc(var(--peca) * .5); }
 .abre-licoes { margin: 0 0 1rem; } .recolhido .abre-licoes { margin: 0; }
+
+/* conquista nova: o azulejo escorrega até a fileira e é batido com o cabo da colher até ficar no nível; uma vez só */
+.conq-nova-item > :first-child { animation: azulejo-assenta 1.05s ease-out 0.35s both; transform-origin: 0% 100%; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes azulejo-assenta { 0% { opacity: 0; transform: translateX(52px) rotate(7deg); } 42% { opacity: 1; transform: translateX(0) rotate(5deg); } 54% { transform: rotate(-3.5deg); } 62% { transform: rotate(-3.5deg); } 72% { transform: rotate(2deg); } 80% { transform: rotate(2deg); } 90%, 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
