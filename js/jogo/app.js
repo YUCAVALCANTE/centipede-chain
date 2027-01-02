@@ -1,6 +1,7 @@
 // Centipede.chain: entrada do jogo. O endereço raiz abre a vila: a paisagem em azulejo com a centopeia viva, o letreiro
 // "Começar a jornada" e a parede com os 10 lugares. Cada lição concluída vira uma peça pintada, encadeada na anterior.
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -333,7 +334,7 @@ function rota() {
   document.title = t('titulo');
   const sairPara = destino => { montarTopo(); location.hash = destino; };
   if (tela === 'licao' && C.licoes[id]) {
-    if (!liberada(id)) { location.replace('#/'); return; }
+    if (!liberada(id)) { aindaFechada(); location.replace('#/'); return; }
     const def = C.licoes[id], m = mundoDe(id), prox = C.ordem[C.ordem.indexOf(id) + 1];
     nome(tx(def.titulo));
     encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.lugar), cena: cena(m), aoSair: () => { mostrarMundo = m.numero; sairPara('#/'); }, proxima: prox ? () => sairPara(`#/licao/${prox}`) : null });
